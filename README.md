@@ -30,7 +30,8 @@ Probabilistic OCR and Vision LLMs routinely reach ~95% visual accuracy — and s
 | **Japan Qualified Invoices (QIS)** | 6 (`29–34`) | JPY (0-decimal) | 8% reduced + 10% standard dual tax splits (NTA one-rounding-per-rate), `T+13` check digits, **0.5 JPY precision trap**, **12-digit malformed T-Number trap** |
 | **Universal Accounting Red-Team Traps** | 6 (`35–40`) | USD | `$0.01` line math error, `$0.01` grand-total error, dropped-line subtotal mismatch, exact duplicate (`R5`), same-number conflicting-amount (`R5`), packing list |
 
-- **Total**: `40` PDFs (`29` valid invoices expected `VERIFIED`, `11` adversarial traps expected `NEEDS_REVIEW` or `DUPLICATE`, `13` PDFs with real PDF/A-3 `/Names/EmbeddedFiles` + `/AF` CII XML streams).
+- **Total**: `40` commercial-grade synthetic PDFs across 6 distinct regional templates (`29` valid invoices expected `VERIFIED`, `11` adversarial traps expected `NEEDS_REVIEW` or `DUPLICATE`, `13` hybrid PDF/A-3 files with real `/Names/EmbeddedFiles` + `/AF` CII XML streams, and `4` skewed & stamped scanned-image PDFs across US/UK/FR/JP).
+- **Zero PII / Zero Real Entities**: Every vendor name, street address, VAT ID (`DE000000001`, `FR00000000001`, `GB 000 0000 01`), IBAN (official ISO 13616 test IBANs `DE89 3704 0044 0532 0130 00` / `FR76 3000 6000 0112 3456 7890 189`), and Japan T-Number (`T8000000000001`–`T5000000000004`) is 100% fictional.
 
 ---
 

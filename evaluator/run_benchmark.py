@@ -4,10 +4,12 @@
 from __future__ import annotations
 
 import argparse
+import io
 import json
 import re
 import sys
 import xml.etree.ElementTree as ET
+import zlib
 from decimal import Decimal
 from pathlib import Path
 
@@ -23,31 +25,50 @@ def _extract_raw_cii_xml(pdf_bytes: bytes) -> bytes | None:
     return m.group(0) if m else None
 
 
+def _extract_visible_pdf_text(pdf_bytes: bytes, xml_bytes: bytes) -> str:
+    """Extract visible PDF text via pdfplumber if available, else stdlib FlateDecode fallback."""
+    try:
+        import pdfplumber
+
+        with pdfplumber.open(io.BytesIO(pdf_bytes)) as pdf:
+            return "\n".join((p.extract_text() or "") for p in pdf.pages)
+    except ImportError:
+        pass
+
+    # Pure-stdlib fallback: scan raw & Flate-decompressed content streams (excluding embedded XML)
+    pdf_no_xml = pdf_bytes.replace(xml_bytes, b"")
+    chunks: list[str] = []
+    for m in re.finditer(rb"stream\r?\n([\s\S]*?)\r?\nendstream", pdf_no_xml):
+        raw_stream = m.group(1)
+        try:
+            body = zlib.decompress(raw_stream)
+        except zlib.error:
+            body = raw_stream
+        for lit in re.findall(rb"\(([^()]*)\)", body):
+            chunks.append(lit.decode("latin-1", errors="ignore"))
+    return " ".join(chunks)
+
+
 def _check_embedded_xml_vs_pdf_text(pdf_bytes: bytes) -> list[str]:
     xml_bytes = _extract_raw_cii_xml(pdf_bytes)
     if not xml_bytes:
         return []
     root = ET.fromstring(xml_bytes)
 
-    def _find(local_name: str) -> str | None:
-        for el in root.iter():
-            if el.tag.rsplit("}", 1)[-1] == local_name and el.text and el.text.strip():
-                return el.text.strip()
-        return None
-
-    inv_no = _find("ID")
-    # Skip GuidelineSpecifiedDocumentContextParameter/ID by finding ExchangedDocument/ID
+    inv_no: str | None = None
+    grand: str | None = None
     for el in root.iter():
-        if el.tag.rsplit("}", 1)[-1] == "ExchangedDocument":
+        local = el.tag.rsplit("}", 1)[-1]
+        if local == "ExchangedDocument":
             for c in el:
                 if c.tag.rsplit("}", 1)[-1] == "ID" and c.text:
                     inv_no = c.text.strip()
                     break
-    grand = _find("GrandTotalAmount")
-    # Extract visible Tj string tokens from PDF content streams (excluding the embedded XML stream)
-    pdf_no_xml = pdf_bytes.replace(xml_bytes, b"")
-    visible_chunks = re.findall(rb"\(([^()]*)\)\s*Tj", pdf_no_xml)
-    visible_text = " ".join(c.decode("latin-1", errors="ignore") for c in visible_chunks)
+        elif local == "GrandTotalAmount" and el.text and el.text.strip():
+            grand = el.text.strip()
+
+    visible_text = _extract_visible_pdf_text(pdf_bytes, xml_bytes)
+    compact_text = re.sub(r"[\u00a0\u202f\s]+", " ", visible_text)
 
     codes: list[str] = []
     if inv_no and normalize_key(inv_no) not in normalize_key(visible_text):
@@ -64,7 +85,7 @@ def _check_embedded_xml_vs_pdf_text(pdf_bytes: bytes) -> list[str]:
                 w = w[:-3]
             rev = list(reversed(parts))
             variants |= {f"{','.join(rev)}.{frac}", f"{'.'.join(rev)},{frac}", f"{' '.join(rev)},{frac}"}
-        if not any(v in visible_text for v in variants):
+        if not any(v in compact_text for v in variants):
             codes.append("XML_VS_PDF_TOTAL_MISMATCH")
     return codes
 
@@ -105,7 +126,6 @@ def run(predictions_path: Path | None = None) -> int:
             else:
                 silent_false_greens += 1
         elif verdict.status == "VERIFIED":
-            # Confirm exact total, currency, and invoice number match ground truth (leading zeros preserved!)
             gt = entry["ground_truth"]
             if (
                 str(payload.get("invoice_number")) == str(gt["invoice_number"])
