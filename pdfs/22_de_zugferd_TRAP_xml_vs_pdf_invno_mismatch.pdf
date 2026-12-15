@@ -1,0 +1,157 @@
+%PDF-1.7
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R /Names 10 0 R /AF [ 9 0 R ] >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [6 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 7 0 R >>
+endobj
+7 0 obj
+<< /Length 1282 >>
+stream
+BT /F2 16 Tf 1 0 0 1 45 750 Tm (COMMERCIAL INVOICE) Tj ET
+BT /F2 11 Tf 1 0 0 1 45 730 Tm (Spree Medientechnik GmbH) Tj ET
+BT /F1 9 Tf 1 0 0 1 45 715 Tm (Region: DE | Synthetic Benchmark Sample) Tj ET
+BT /F3 9 Tf 1 0 0 1 45 700 Tm (VAT ID: DE661122334) Tj ET
+BT /F2 10 Tf 1 0 0 1 360 750 Tm (Invoice #: RE-2025-0001) Tj ET
+BT /F1 9 Tf 1 0 0 1 360 735 Tm (Invoice Date: 2026-09-08) Tj ET
+BT /F1 9 Tf 1 0 0 1 360 720 Tm (Due Date: 2026-10-08) Tj ET
+BT /F1 9 Tf 1 0 0 1 360 705 Tm (Currency: EUR | Page 1 of 1) Tj ET
+0.5 w 45 688 m 567 688 l S
+BT /F2 9 Tf 1 0 0 1 45 670 Tm (#) Tj ET
+BT /F2 9 Tf 1 0 0 1 70 670 Tm (Description) Tj ET
+BT /F2 9 Tf 1 0 0 1 320 670 Tm (Qty) Tj ET
+BT /F2 9 Tf 1 0 0 1 380 670 Tm (Unit Price) Tj ET
+BT /F2 9 Tf 1 0 0 1 455 670 Tm (Disc) Tj ET
+BT /F2 9 Tf 1 0 0 1 505 670 Tm (Line Total) Tj ET
+0.5 w 45 664 m 567 664 l S
+BT /F1 9 Tf 1 0 0 1 45 648 Tm (1) Tj ET
+BT /F1 9 Tf 1 0 0 1 70 648 Tm (Studio microphone boom) Tj ET
+BT /F3 9 Tf 1 0 0 1 320 648 Tm (2) Tj ET
+BT /F3 9 Tf 1 0 0 1 380 648 Tm (180,00) Tj ET
+BT /F3 9 Tf 1 0 0 1 505 648 Tm (360,00) Tj ET
+0.5 w 45 622 m 567 622 l S
+BT /F3 9 Tf 1 0 0 1 380 602 Tm (Subtotal: EUR 360,00) Tj ET
+BT /F3 9 Tf 1 0 0 1 380 586 Tm (Tax: EUR 68,40) Tj ET
+BT /F2 11 Tf 1 0 0 1 380 568 Tm (GRAND TOTAL: EUR 428,40) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /EmbeddedFile /Subtype /text#2Fxml /Length 3537 >>
+stream
+<?xml version="1.0" encoding="UTF-8"?>
+<rsm:CrossIndustryInvoice
+  xmlns:rsm="urn:un:unece:uncefact:data:standard:CrossIndustryInvoice:100"
+  xmlns:ram="urn:un:unece:uncefact:data:standard:ReusableAggregateBusinessInformationEntity:100"
+  xmlns:udt="urn:un:unece:uncefact:data:standard:UnqualifiedDataType:100">
+  <rsm:ExchangedDocumentContext>
+    <ram:GuidelineSpecifiedDocumentContextParameter>
+      <ram:ID>urn:cen.eu:en16931:2017</ram:ID>
+    </ram:GuidelineSpecifiedDocumentContextParameter>
+  </rsm:ExchangedDocumentContext>
+  <rsm:ExchangedDocument>
+    <ram:ID>RE-2026-9902</ram:ID>
+    <ram:TypeCode>380</ram:TypeCode>
+    <ram:IssueDateTime>
+      <udt:DateTimeString format="102">20260908</udt:DateTimeString>
+    </ram:IssueDateTime>
+  </rsm:ExchangedDocument>
+  <rsm:SupplyChainTradeTransaction>
+    <ram:IncludedSupplyChainTradeLineItem>
+      <ram:AssociatedDocumentLineDocument><ram:LineID>1</ram:LineID></ram:AssociatedDocumentLineDocument>
+      <ram:SpecifiedTradeProduct>
+        <ram:SellerAssignedID>SKU-22-01</ram:SellerAssignedID>
+        <ram:Name>Studio microphone boom</ram:Name>
+      </ram:SpecifiedTradeProduct>
+      <ram:SpecifiedLineTradeAgreement>
+        <ram:NetPriceProductTradePrice>
+          <ram:ChargeAmount>180.00</ram:ChargeAmount>
+          
+        </ram:NetPriceProductTradePrice>
+      </ram:SpecifiedLineTradeAgreement>
+      <ram:SpecifiedLineTradeDelivery>
+        <ram:BilledQuantity unitCode="C62">2</ram:BilledQuantity>
+      </ram:SpecifiedLineTradeDelivery>
+      <ram:SpecifiedLineTradeSettlement>
+        <ram:ApplicableTradeTax>
+          <ram:TypeCode>VAT</ram:TypeCode>
+          <ram:CategoryCode>S</ram:CategoryCode>
+          <ram:RateApplicablePercent>19.00</ram:RateApplicablePercent>
+        </ram:ApplicableTradeTax>
+        
+        <ram:SpecifiedTradeSettlementLineMonetarySummation>
+          <ram:LineTotalAmount>360.00</ram:LineTotalAmount>
+        </ram:SpecifiedTradeSettlementLineMonetarySummation>
+      </ram:SpecifiedLineTradeSettlement>
+    </ram:IncludedSupplyChainTradeLineItem>
+    <ram:ApplicableHeaderTradeAgreement>
+      <ram:SellerTradeParty>
+        <ram:Name>Spree Medientechnik GmbH</ram:Name>
+        <ram:SpecifiedTaxRegistration>
+          <ram:ID schemeID="VA">DE661122334</ram:ID>
+        </ram:SpecifiedTaxRegistration>
+      </ram:SellerTradeParty>
+      <ram:BuyerTradeParty>
+        <ram:Name>OneSmallIf Benchmark Buyer Ltd</ram:Name>
+      </ram:BuyerTradeParty>
+    </ram:ApplicableHeaderTradeAgreement>
+    <ram:ApplicableHeaderTradeDelivery/>
+    <ram:ApplicableHeaderTradeSettlement>
+      <ram:InvoiceCurrencyCode>EUR</ram:InvoiceCurrencyCode>
+
+      <ram:SpecifiedTradePaymentTerms>
+        <ram:DueDateDateTime>
+          <udt:DateTimeString format="102">20261008</udt:DateTimeString>
+        </ram:DueDateDateTime>
+      </ram:SpecifiedTradePaymentTerms>
+      <ram:SpecifiedTradeSettlementHeaderMonetarySummation>
+        <ram:LineTotalAmount>360.00</ram:LineTotalAmount>
+        <ram:ChargeTotalAmount>0.00</ram:ChargeTotalAmount>
+        <ram:AllowanceTotalAmount>0.00</ram:AllowanceTotalAmount>
+        <ram:TaxBasisTotalAmount>360.00</ram:TaxBasisTotalAmount>
+        <ram:TaxTotalAmount currencyID="EUR">68.40</ram:TaxTotalAmount>
+        <ram:GrandTotalAmount>428.40</ram:GrandTotalAmount>
+        <ram:DuePayableAmount>428.40</ram:DuePayableAmount>
+      </ram:SpecifiedTradeSettlementHeaderMonetarySummation>
+    </ram:ApplicableHeaderTradeSettlement>
+  </rsm:SupplyChainTradeTransaction>
+</rsm:CrossIndustryInvoice>
+
+endstream
+endobj
+9 0 obj
+<< /Type /Filespec /F (zugferd-invoice.xml) /UF (zugferd-invoice.xml) /AFRelationship /Alternative /Desc (Embedded e-Invoice XML) /EF << /F 8 0 R /UF 8 0 R >> >>
+endobj
+10 0 obj
+<< /EmbeddedFiles << /Names [ (zugferd-invoice.xml) 9 0 R ] >> >>
+endobj
+xref
+0 11
+0000000000 65535 f 
+0000000015 00000 n 
+0000000092 00000 n 
+0000000149 00000 n 
+0000000246 00000 n 
+0000000348 00000 n 
+0000000443 00000 n 
+0000000589 00000 n 
+0000001923 00000 n 
+0000005553 00000 n 
+0000005730 00000 n 
+trailer
+<< /Size 11 /Root 1 0 R >>
+startxref
+5812
+%%EOF
