@@ -43,7 +43,13 @@ def _cell_xml(col_idx: int, row_idx: int, val: Any, style_id: int = 0) -> str:
     return f'<c r="{ref}" t="inlineStr"{s_attr}><is><t>{txt}</t></is></c>'
 
 
-def _sheet_xml(rows: list[list[tuple[Any, int]]], col_widths: list[float], *, freeze_row: int = 1) -> str:
+def _sheet_xml(
+    rows: list[list[tuple[Any, int]]],
+    col_widths: list[float],
+    *,
+    freeze_row: int = 1,
+    conditional_formatting_xml: str = "",
+) -> str:
     cols_xml = "".join(
         f'<col min="{i}" max="{i}" width="{w}" customWidth="1"/>'
         for i, w in enumerate(col_widths, start=1)
@@ -67,17 +73,25 @@ def _sheet_xml(rows: list[list[tuple[Any, int]]], col_widths: list[float], *, fr
         f"{pane}"
         f"<cols>{cols_xml}</cols>"
         f"<sheetData>{''.join(rows_xml)}</sheetData>"
+        f"{conditional_formatting_xml}"
         "</worksheet>"
     )
 
 
 def _styles_xml() -> str:
-    # Style IDs:
+    # Cell style IDs (cellXfs):
     # 0 = default body
     # 1 = dark navy bold header (white text)
     # 2 = bold title / section banner
     # 3 = currency / 2-dec numeric
     # 4 = soft highlight (inputs / editable cells)
+    #
+    # Differential formatting IDs (dxfs) for conditionalFormatting:
+    # dxf 0 = Red Alert badge (#FCE8E6 bg, bold #A50E0E text)
+    # dxf 1 = Amber Duplicate badge (#FEF3C7 bg, bold #92400E text)
+    # dxf 2 = Green Verified/OK badge (#E6F4EA bg, bold #137333 text)
+    # dxf 3 = Soft Rose full-row tint (#FFF1F2 bg, #881337 text)
+    # dxf 4 = Soft Amber full-row tint (#FFFBEB bg, #78350F text)
     return """<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
   <fonts count="3">
@@ -108,6 +122,13 @@ def _styles_xml() -> str:
     <xf numFmtId="4" fontId="0" fillId="0" borderId="1" xfId="0"/>
     <xf numFmtId="0" fontId="0" fillId="3" borderId="1" xfId="0"/>
   </cellXfs>
+  <dxfs count="5">
+    <dxf><font><b/><color rgb="FFA50E0E"/></font><fill><patternFill patternType="solid"><fgColor rgb="FFFCE8E6"/><bgColor rgb="FFFCE8E6"/></patternFill></fill></dxf>
+    <dxf><font><b/><color rgb="FF92400E"/></font><fill><patternFill patternType="solid"><fgColor rgb="FFFEF3C7"/><bgColor rgb="FFFEF3C7"/></patternFill></fill></dxf>
+    <dxf><font><b/><color rgb="FF137333"/></font><fill><patternFill patternType="solid"><fgColor rgb="FFE6F4EA"/><bgColor rgb="FFE6F4EA"/></patternFill></fill></dxf>
+    <dxf><font><color rgb="FF881337"/></font><fill><patternFill patternType="solid"><fgColor rgb="FFFFF1F2"/><bgColor rgb="FFFFF1F2"/></patternFill></fill></dxf>
+    <dxf><font><color rgb="FF78350F"/></font><fill><patternFill patternType="solid"><fgColor rgb="FFFFFBEB"/><bgColor rgb="FFFFFBEB"/></patternFill></fill></dxf>
+  </dxfs>
 </styleSheet>"""
 
 
@@ -251,11 +272,50 @@ def build_workbook() -> None:
     ]
     calc_widths = [54, 18, 54]
 
+    inv_cf = """
+  <conditionalFormatting sqref="O2:S500">
+    <cfRule type="expression" dxfId="0" priority="1"><formula>OR(O2="NEEDS_REVIEW",O2="TOTAL_DRIFT",O2="LINE_SUM_DRIFT",O2="BAD_T_NUMBER",O2="INV_NO_CONFLICT",O2="NO_LINES")</formula></cfRule>
+    <cfRule type="expression" dxfId="1" priority="2"><formula>O2="DUPLICATE"</formula></cfRule>
+    <cfRule type="expression" dxfId="2" priority="3"><formula>OR(O2="VERIFIED",O2="OK",O2="FORMAT_OK")</formula></cfRule>
+  </conditionalFormatting>
+  <conditionalFormatting sqref="A2:N500">
+    <cfRule type="expression" dxfId="3" priority="4"><formula>$S2="NEEDS_REVIEW"</formula></cfRule>
+    <cfRule type="expression" dxfId="4" priority="5"><formula>$S2="DUPLICATE"</formula></cfRule>
+  </conditionalFormatting>"""
+
+    li_cf = """
+  <conditionalFormatting sqref="K2:K500">
+    <cfRule type="expression" dxfId="0" priority="1"><formula>K2="LINE_MATH_ERR"</formula></cfRule>
+    <cfRule type="expression" dxfId="2" priority="2"><formula>K2="OK"</formula></cfRule>
+  </conditionalFormatting>
+  <conditionalFormatting sqref="A2:J500">
+    <cfRule type="expression" dxfId="3" priority="3"><formula>$K2="LINE_MATH_ERR"</formula></cfRule>
+  </conditionalFormatting>"""
+
+    dash_cf = """
+  <conditionalFormatting sqref="B4">
+    <cfRule type="expression" dxfId="2" priority="1"><formula>B4&gt;0</formula></cfRule>
+  </conditionalFormatting>
+  <conditionalFormatting sqref="B5">
+    <cfRule type="expression" dxfId="0" priority="2"><formula>B5&gt;0</formula></cfRule>
+  </conditionalFormatting>
+  <conditionalFormatting sqref="B6">
+    <cfRule type="expression" dxfId="1" priority="3"><formula>B6&gt;0</formula></cfRule>
+  </conditionalFormatting>
+  <conditionalFormatting sqref="B7">
+    <cfRule type="expression" dxfId="0" priority="4"><formula>B7&gt;0</formula></cfRule>
+  </conditionalFormatting>"""
+
+    calc_cf = """
+  <conditionalFormatting sqref="B11">
+    <cfRule type="expression" dxfId="2" priority="1"><formula>B11&gt;0</formula></cfRule>
+  </conditionalFormatting>"""
+
     sheets = [
-        ("Invoices", _sheet_xml(inv_rows, inv_widths, freeze_row=1)),
-        ("Invoice_Line_Items", _sheet_xml(li_rows, li_widths, freeze_row=1)),
-        ("Exception_Dashboard", _sheet_xml(dash_rows, dash_widths, freeze_row=0)),
-        ("Cost_Calculator", _sheet_xml(calc_rows, calc_widths, freeze_row=0)),
+        ("Invoices", _sheet_xml(inv_rows, inv_widths, freeze_row=1, conditional_formatting_xml=inv_cf)),
+        ("Invoice_Line_Items", _sheet_xml(li_rows, li_widths, freeze_row=1, conditional_formatting_xml=li_cf)),
+        ("Exception_Dashboard", _sheet_xml(dash_rows, dash_widths, freeze_row=0, conditional_formatting_xml=dash_cf)),
+        ("Cost_Calculator", _sheet_xml(calc_rows, calc_widths, freeze_row=0, conditional_formatting_xml=calc_cf)),
     ]
 
     content_types = (
