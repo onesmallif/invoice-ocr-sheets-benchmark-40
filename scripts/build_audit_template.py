@@ -143,10 +143,10 @@ def build_workbook() -> None:
         )
         # P (Check_Grand_Total): Subtotal + Tax + Shipping + Other - Discount == Grand_Total (exact 0-cent tolerance)
         f_grand = f'=IF(ROUND(ABS((G{idx}+H{idx}+I{idx}+J{idx}-K{idx})-L{idx})*100,0)=0,"OK","TOTAL_DRIFT")'
-        # Q (Check_Duplicate): flags exact duplicate (Vendor + Invoice# + Currency + Grand_Total) OR same-number amount conflict
+        # Q (Check_Duplicate): flags ONLY subsequent repeat entries (prior rows $2..current row) so the original stays VERIFIED!
         f_dup = (
-            f'=IF(COUNTIFS($B$2:$B$500,B{idx},$C$2:$C$500,C{idx},$F$2:$F$500,F{idx},$L$2:$L$500,L{idx})>1,"DUPLICATE",'
-            f'IF(COUNTIFS($B$2:$B$500,B{idx},$C$2:$C$500,C{idx})>1,"INV_NO_CONFLICT","OK"))'
+            f'=IF(COUNTIFS($B$2:B{idx},B{idx},$C$2:C{idx},C{idx},$F$2:F{idx},F{idx},$L$2:L{idx},L{idx})>1,"DUPLICATE",'
+            f'IF(COUNTIFS($B$2:B{idx},B{idx},$C$2:C{idx},C{idx})>1,"INV_NO_CONFLICT","OK"))'
         )
         # R (Check_JP_T_Num): if JP T-Number is provided, verifies starts with "T" + 13 digits (length 14, numeric tail)
         f_jp = (
@@ -175,8 +175,8 @@ def build_workbook() -> None:
         )
         f_grand = f'=IF(A{idx}="","",IF(ROUND(ABS((G{idx}+H{idx}+I{idx}+J{idx}-K{idx})-L{idx})*100,0)=0,"OK","TOTAL_DRIFT"))'
         f_dup = (
-            f'=IF(A{idx}="","",IF(COUNTIFS($B$2:$B$500,B{idx},$C$2:$C$500,C{idx},$F$2:$F$500,F{idx},$L$2:$L$500,L{idx})>1,"DUPLICATE",'
-            f'IF(COUNTIFS($B$2:$B$500,B{idx},$C$2:$C$500,C{idx})>1,"INV_NO_CONFLICT","OK")))'
+            f'=IF(A{idx}="","",IF(COUNTIFS($B$2:B{idx},B{idx},$C$2:C{idx},C{idx},$F$2:F{idx},F{idx},$L$2:L{idx},L{idx})>1,"DUPLICATE",'
+            f'IF(COUNTIFS($B$2:B{idx},B{idx},$C$2:C{idx},C{idx})>1,"INV_NO_CONFLICT","OK")))'
         )
         f_jp = (
             f'=IF(A{idx}="","",IF(N{idx}="","N/A",'

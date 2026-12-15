@@ -26,10 +26,10 @@ Assuming `G` = Subtotal, `H` = Tax, `I` = Shipping, `J` = Other_Charges, `K` = D
 ```
 
 ## 4. Exact Duplicate & Invoice-Number Conflict Detector
-Assuming `B` = Vendor_Name, `C` = Invoice_Number (stored as **Plain Text** so leading zeros like `000412` stay intact!), `F` = Currency, `L` = Grand_Total:
+Assuming `B` = Vendor_Name, `C` = Invoice_Number (stored as **Plain Text** so leading zeros like `000412` stay intact!), `F` = Currency, `L` = Grand_Total (uses an expanding `$2:row` window so the original entry stays `OK` and only subsequent repeats flag `DUPLICATE`):
 ```excel
-=IF(COUNTIFS($B$2:$B$500,B2,$C$2:$C$500,C2,$F$2:$F$500,F2,$L$2:$L$500,L2)>1, "DUPLICATE",
-  IF(COUNTIFS($B$2:$B$500,B2,$C$2:$C$500,C2)>1, "INV_NO_CONFLICT", "OK"))
+=IF(COUNTIFS($B$2:B2,B2,$C$2:C2,C2,$F$2:F2,F2,$L$2:L2,L2)>1, "DUPLICATE",
+  IF(COUNTIFS($B$2:B2,B2,$C$2:C2,C2)>1, "INV_NO_CONFLICT", "OK"))
 ```
 
 ## 5. European Comma-Decimal Sanitizer (`1.234,56` → `1234.56`)

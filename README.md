@@ -3,7 +3,7 @@
 **40 commercial-grade synthetic invoices. 7 countries. 11 accounting traps.**  
 Test whether your invoice-to-Sheets workflow silently accepts wrong totals, dropped line items, duplicate bills, European comma-decimal corruption, or conflicting ZUGFeRD / Factur-X XML before bad numbers hit your books.
 
-- **[Download Free Google Sheets™ Invoice Audit Template (`templates/`)](./templates/README.md)** — open in Google Sheets™ in 60 seconds, zero coding required
+- **[Copy the Free Google Sheets™ Invoice Audit Template (1-Click Copy)](https://docs.google.com/spreadsheets/d/1U7lNbaljre0F-g5C7KugLqrL6_RzCDmfcxApA2Ehxgk/copy)** — opens directly in your Google Drive in 1 click (or download offline `.xlsx` in [`templates/`](./templates/README.md))
 - **[Browse All 40 Synthetic Test PDFs (`pdfs/`)](./pdfs/)** — US, UK, AU, CA, Germany (ZUGFeRD), France (Factur-X), Japan (Qualified Invoice)
 - **[Run the Strict Evaluator (`evaluator/run_benchmark.py`)](#reproducible-evaluation-two-tracks)** — verifies full fields, line items, and exact trap codes (zero silent score inflation)
 
@@ -46,8 +46,9 @@ All 40 PDFs are rendered from 6 distinct regional commercial invoice templates �
 
 ## Free Google Sheets™ Invoice Audit Template (For Bookkeepers)
 
-Don't write Python? Start with our ready-to-import spreadsheet template in **[`templates/`](./templates/README.md)**:
-- **[`templates/invoice-audit-template.xlsx`](./templates/invoice-audit-template.xlsx)** — upload via Google Sheets™ **File → Import → Upload** (4 live tabs: `Invoices`, `Invoice_Line_Items`, `Exception_Dashboard`, `Cost_Calculator`)
+Don't write Python? Start with our ready-to-use spreadsheet template in **[`templates/`](./templates/README.md)**:
+- **[Make a 1-Click Copy in Google Sheets™](https://docs.google.com/spreadsheets/d/1U7lNbaljre0F-g5C7KugLqrL6_RzCDmfcxApA2Ehxgk/copy)** (4 live formula tabs: `Invoices`, `Invoice_Line_Items`, `Exception_Dashboard`, `Cost_Calculator`)
+- **[Offline Excel Download (`templates/invoice-audit-template.xlsx`)](./templates/invoice-audit-template.xlsx)** — for Microsoft Excel or manual import
 - **[`templates/google-sheets-formulas.md`](./templates/google-sheets-formulas.md)** — copy-paste formulas for line math, total closure, duplicate detection, EU comma cleanup, and Japan `T+13` regex validation
 - Uses the **exact same column layout** as **[InvoiceImport for Google Sheets™](https://invoice.onesmallif.com/?utm_source=github&utm_medium=readme&utm_content=sheets_template)** so you can audit manually today and automate batch PDF imports whenever you're ready.
 
