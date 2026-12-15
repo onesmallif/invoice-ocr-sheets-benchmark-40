@@ -1,0 +1,316 @@
+#!/usr/bin/env python3
+"""Generate a clean, formula-driven .xlsx Invoice Audit Template (zero external dependencies).
+
+Produces ``templates/invoice-audit-template.xlsx`` compatible with both Google Sheets™
+(File -> Import -> Upload) and Microsoft Excel, with 4 live worksheets:
+  1. Invoices              — header ledger with live R1-R5 formula checks & Audit_Status
+  2. Invoice_Line_Items    — line-item detail with Qty*Price-Discount = Line_Total verification
+  3. Exception_Dashboard   — live COUNTIF KPI summary & month-end review checklist
+  4. Cost_Calculator       — monthly bookkeeper cost comparison (Dext / AutoEntry vs shared page pools)
+"""
+
+from __future__ import annotations
+
+import xml.sax.saxutils as sax
+import zipfile
+from pathlib import Path
+from typing import Any
+
+ROOT = Path(__file__).resolve().parents[1]
+OUT_XLSX = ROOT / "templates" / "invoice-audit-template.xlsx"
+
+
+def _col_letter(col_idx: int) -> str:
+    res = ""
+    n = col_idx
+    while n > 0:
+        n, rem = divmod(n - 1, 26)
+        res = chr(65 + rem) + res
+    return res
+
+
+def _cell_xml(col_idx: int, row_idx: int, val: Any, style_id: int = 0) -> str:
+    ref = f"{_col_letter(col_idx)}{row_idx}"
+    s_attr = f' s="{style_id}"' if style_id else ""
+    if val is None or val == "":
+        return f'<c r="{ref}"{s_attr}/>'
+    if isinstance(val, str) and val.startswith("="):
+        expr = sax.escape(val[1:])
+        return f'<c r="{ref}"{s_attr}><f>{expr}</f></c>'
+    if isinstance(val, (int, float)) and not isinstance(val, bool):
+        return f'<c r="{ref}"{s_attr}><v>{val}</v></c>'
+    txt = sax.escape(str(val))
+    return f'<c r="{ref}" t="inlineStr"{s_attr}><is><t>{txt}</t></is></c>'
+
+
+def _sheet_xml(rows: list[list[tuple[Any, int]]], col_widths: list[float], *, freeze_row: int = 1) -> str:
+    cols_xml = "".join(
+        f'<col min="{i}" max="{i}" width="{w}" customWidth="1"/>'
+        for i, w in enumerate(col_widths, start=1)
+    )
+    rows_xml: list[str] = []
+    for r_idx, row in enumerate(rows, start=1):
+        cells = "".join(_cell_xml(c_idx, r_idx, val, style) for c_idx, (val, style) in enumerate(row, start=1))
+        ht = ' ht="24" customHeight="1"' if r_idx == 1 else ""
+        rows_xml.append(f'<row r="{r_idx}"{ht}>{cells}</row>')
+
+    pane = (
+        f'<sheetViews><sheetView workbookViewId="0">'
+        f'<pane ySplit="{freeze_row}" topLeftCell="A{freeze_row + 1}" activePane="bottomLeft" state="frozen"/>'
+        f"</sheetView></sheetViews>"
+        if freeze_row > 0
+        else '<sheetViews><sheetView workbookViewId="0"/></sheetViews>'
+    )
+    return (
+        '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+        '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'
+        f"{pane}"
+        f"<cols>{cols_xml}</cols>"
+        f"<sheetData>{''.join(rows_xml)}</sheetData>"
+        "</worksheet>"
+    )
+
+
+def _styles_xml() -> str:
+    # Style IDs:
+    # 0 = default body
+    # 1 = dark navy bold header (white text)
+    # 2 = bold title / section banner
+    # 3 = currency / 2-dec numeric
+    # 4 = soft highlight (inputs / editable cells)
+    return """<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+  <fonts count="3">
+    <font><sz val="10"/><color rgb="FF111827"/><name val="Calibri"/></font>
+    <font><b/><sz val="10"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font>
+    <font><b/><sz val="11"/><color rgb="FF0F172A"/><name val="Calibri"/></font>
+  </fonts>
+  <fills count="4">
+    <fill><patternFill patternType="none"/></fill>
+    <fill><patternFill patternType="gray125"/></fill>
+    <fill><patternFill patternType="solid"><fgColor rgb="FF1E3A8A"/></patternFill></fill>
+    <fill><patternFill patternType="solid"><fgColor rgb="FFEFF6FF"/></patternFill></fill>
+  </fills>
+  <borders count="2">
+    <border><left/><right/><top/><bottom/><diagonal/></border>
+    <border>
+      <left style="thin"><color rgb="FFD1D5DB"/></left>
+      <right style="thin"><color rgb="FFD1D5DB"/></right>
+      <top style="thin"><color rgb="FFD1D5DB"/></top>
+      <bottom style="thin"><color rgb="FFD1D5DB"/></bottom>
+    </border>
+  </borders>
+  <cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>
+  <cellXfs count="5">
+    <xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0"/>
+    <xf numFmtId="0" fontId="1" fillId="2" borderId="1" xfId="0"><alignment vertical="center"/></xf>
+    <xf numFmtId="0" fontId="2" fillId="3" borderId="1" xfId="0"><alignment vertical="center"/></xf>
+    <xf numFmtId="4" fontId="0" fillId="0" borderId="1" xfId="0"/>
+    <xf numFmtId="0" fontId="0" fillId="3" borderId="1" xfId="0"/>
+  </cellXfs>
+</styleSheet>"""
+
+
+def build_workbook() -> None:
+    # === Tab 1: Invoices ===
+    inv_headers = [
+        "Import_ID", "Vendor_Name", "Invoice_Number", "Invoice_Date", "Due_Date",
+        "Currency", "Subtotal", "Tax", "Shipping", "Other_Charges", "Discount",
+        "Grand_Total", "Tax_Mode", "JP_T_Number",
+        "Check_Line_Sum", "Check_Grand_Total", "Check_Duplicate", "Check_JP_T_Num", "Audit_Status",
+    ]
+    inv_rows: list[list[tuple[Any, int]]] = [[(h, 1) for h in inv_headers]]
+
+    sample_invoices = [
+        ("IMP-001", "Northwind Test Logistics LLC", "000412", "2026-08-05", "2026-09-04", "USD", 1040.00, 87.04, 35.00, 0.00, 20.00, 1142.04, "exclusive", ""),
+        ("IMP-002", "Alpenmuster Großhandel GmbH", "RE-2026-1002", "2026-09-02", "2026-10-02", "EUR", 750.00, 52.05, 18.50, 0.00, 25.00, 795.55, "exclusive", ""),
+        ("IMP-003", "Osaka Sample Foods KK", "JP-2026-002", "2026-09-16", "2026-10-31", "JPY", 29500, 2530, 0, 0, 0, 32030, "exclusive", "T7000000000002"),
+        # Deliberate $0.01 grand-total error (RedTeam inv_36): 420 + 33.60 = 453.60 != 453.61
+        ("IMP-004", "RedTeam Example Office Corp", "RT-2026-02", "2026-09-22", "2026-10-22", "USD", 420.00, 33.60, 0.00, 0.00, 0.00, 453.61, "exclusive", ""),
+        # Deliberate exact duplicate of IMP-001 (RedTeam inv_38)
+        ("IMP-005", "Northwind Test Logistics LLC", "000412", "2026-08-05", "2026-09-04", "USD", 1040.00, 87.04, 35.00, 0.00, 20.00, 1142.04, "exclusive", ""),
+        # Deliberate malformed 12-digit Japan T-Number (RedTeam inv_34)
+        ("IMP-006", "Fukuoka Sample Trade KK", "JP-2026-902", "2026-09-20", "2026-10-31", "JPY", 25000, 2500, 0, 0, 0, 27500, "exclusive", "T800000000001"),
+    ]
+
+    for idx, row_vals in enumerate(sample_invoices, start=2):
+        # Formulas (standard Excel + Google Sheets compatible — no Google-only functions inside .xlsx):
+        # O (Check_Line_Sum): compares SUMIF(Invoice_Line_Items) against Subtotal (or Subtotal+Tax if inclusive)
+        f_line = (
+            f'=IF(COUNTIF(Invoice_Line_Items!$A$2:$A$500,A{idx})=0,"NO_LINES",'
+            f'IF(ROUND(ABS(SUMIF(Invoice_Line_Items!$A$2:$A$500,A{idx},Invoice_Line_Items!$J$2:$J$500)'
+            f'-IF(M{idx}="inclusive",G{idx}+H{idx},G{idx}))*100,0)=0,"OK","LINE_SUM_DRIFT"))'
+        )
+        # P (Check_Grand_Total): Subtotal + Tax + Shipping + Other - Discount == Grand_Total (exact 0-cent tolerance)
+        f_grand = f'=IF(ROUND(ABS((G{idx}+H{idx}+I{idx}+J{idx}-K{idx})-L{idx})*100,0)=0,"OK","TOTAL_DRIFT")'
+        # Q (Check_Duplicate): flags exact duplicate (Vendor + Invoice# + Currency + Grand_Total) OR same-number amount conflict
+        f_dup = (
+            f'=IF(COUNTIFS($B$2:$B$500,B{idx},$C$2:$C$500,C{idx},$F$2:$F$500,F{idx},$L$2:$L$500,L{idx})>1,"DUPLICATE",'
+            f'IF(COUNTIFS($B$2:$B$500,B{idx},$C$2:$C$500,C{idx})>1,"INV_NO_CONFLICT","OK"))'
+        )
+        # R (Check_JP_T_Num): if JP T-Number is provided, verifies starts with "T" + 13 digits (length 14, numeric tail)
+        f_jp = (
+            f'=IF(N{idx}="","N/A",'
+            f'IF(AND(LEFT(N{idx},1)="T",LEN(N{idx})=14,ISNUMBER(VALUE(RIGHT(N{idx},13)))),"FORMAT_OK","BAD_T_NUMBER"))'
+        )
+        # S (Audit_Status): unified status roll-up
+        f_status = (
+            f'=IF(Q{idx}="DUPLICATE","DUPLICATE",'
+            f'IF(AND(O{idx}="OK",P{idx}="OK",Q{idx}="OK",OR(R{idx}="N/A",R{idx}="FORMAT_OK")),"VERIFIED","NEEDS_REVIEW"))'
+        )
+
+        cells: list[tuple[Any, int]] = []
+        for c_i, val in enumerate(row_vals):
+            style = 3 if c_i in {6, 7, 8, 9, 10, 11} else 0
+            cells.append((val, style))
+        cells.extend([(f_line, 0), (f_grand, 0), (f_dup, 0), (f_jp, 0), (f_status, 2)])
+        inv_rows.append(cells)
+
+    # Add 15 blank ready-to-type formula rows (rows 8..22)
+    for idx in range(len(sample_invoices) + 2, len(sample_invoices) + 17):
+        f_line = (
+            f'=IF(A{idx}="","",IF(COUNTIF(Invoice_Line_Items!$A$2:$A$500,A{idx})=0,"NO_LINES",'
+            f'IF(ROUND(ABS(SUMIF(Invoice_Line_Items!$A$2:$A$500,A{idx},Invoice_Line_Items!$J$2:$J$500)'
+            f'-IF(M{idx}="inclusive",G{idx}+H{idx},G{idx}))*100,0)=0,"OK","LINE_SUM_DRIFT")))'
+        )
+        f_grand = f'=IF(A{idx}="","",IF(ROUND(ABS((G{idx}+H{idx}+I{idx}+J{idx}-K{idx})-L{idx})*100,0)=0,"OK","TOTAL_DRIFT"))'
+        f_dup = (
+            f'=IF(A{idx}="","",IF(COUNTIFS($B$2:$B$500,B{idx},$C$2:$C$500,C{idx},$F$2:$F$500,F{idx},$L$2:$L$500,L{idx})>1,"DUPLICATE",'
+            f'IF(COUNTIFS($B$2:$B$500,B{idx},$C$2:$C$500,C{idx})>1,"INV_NO_CONFLICT","OK")))'
+        )
+        f_jp = (
+            f'=IF(A{idx}="","",IF(N{idx}="","N/A",'
+            f'IF(AND(LEFT(N{idx},1)="T",LEN(N{idx})=14,ISNUMBER(VALUE(RIGHT(N{idx},13)))),"FORMAT_OK","BAD_T_NUMBER")))'
+        )
+        f_status = (
+            f'=IF(A{idx}="","",IF(Q{idx}="DUPLICATE","DUPLICATE",'
+            f'IF(AND(O{idx}="OK",P{idx}="OK",Q{idx}="OK",OR(R{idx}="N/A",R{idx}="FORMAT_OK")),"VERIFIED","NEEDS_REVIEW")))'
+        )
+        blank = [("", 0)] * 14 + [(f_line, 0), (f_grand, 0), (f_dup, 0), (f_jp, 0), (f_status, 0)]
+        inv_rows.append(blank)
+
+    inv_widths = [12, 28, 16, 13, 13, 10, 12, 11, 11, 13, 11, 13, 11, 17, 16, 17, 16, 15, 16]
+
+    # === Tab 2: Invoice_Line_Items ===
+    li_headers = [
+        "Import_ID", "Vendor_Name", "Invoice_Number", "Currency", "Line_Number",
+        "Description", "Quantity", "Unit_Price", "Line_Discount", "Line_Total", "Line_Math_Check",
+    ]
+    li_rows: list[list[tuple[Any, int]]] = [[(h, 1) for h in li_headers]]
+    sample_lines = [
+        ("IMP-001", "Northwind Test Logistics LLC", "000412", "USD", 1, "Warehouse pallet storage (Zone A)", 12, 45.00, 0.00, 540.00),
+        ("IMP-001", "Northwind Test Logistics LLC", "000412", "USD", 2, "Outbound freight handling", 4, 125.00, 0.00, 500.00),
+        ("IMP-002", "Alpenmuster Großhandel GmbH", "RE-2026-1002", "EUR", 1, "Kaffeebohnen Bio 1 kg", 30, 14.20, 12.00, 414.00),
+        ("IMP-002", "Alpenmuster Großhandel GmbH", "RE-2026-1002", "EUR", 2, "Haferdrink Barista 12er Karton", 15, 22.40, 0.00, 336.00),
+        ("IMP-003", "Osaka Sample Foods KK", "JP-2026-002", "JPY", 1, "業務用緑茶 10kg (8% reduced)", 5, 4200, 0, 21000),
+        ("IMP-003", "Osaka Sample Foods KK", "JP-2026-002", "JPY", 2, "発送用ダンボール箱 (10% standard)", 10, 850, 0, 8500),
+        ("IMP-004", "RedTeam Example Office Corp", "RT-2026-02", "USD", 1, "Copy paper cases (10-ream)", 10, 42.00, 0.00, 420.00),
+        ("IMP-005", "Northwind Test Logistics LLC", "000412", "USD", 1, "Warehouse pallet storage (Zone A)", 12, 45.00, 0.00, 540.00),
+        ("IMP-005", "Northwind Test Logistics LLC", "000412", "USD", 2, "Outbound freight handling", 4, 125.00, 0.00, 500.00),
+        ("IMP-006", "Fukuoka Sample Trade KK", "JP-2026-902", "JPY", 1, "物流コンサルティング業務", 1, 25000, 0, 25000),
+    ]
+    for idx, vals in enumerate(sample_lines, start=2):
+        f_chk = f'=IF(ROUND(ABS((G{idx}*H{idx}-I{idx})-J{idx})*100,0)=0,"OK","LINE_MATH_ERR")'
+        cells = [(v, 3 if ci in {7, 8, 9} else 0) for ci, v in enumerate(vals)] + [(f_chk, 0)]
+        li_rows.append(cells)
+
+    for idx in range(len(sample_lines) + 2, len(sample_lines) + 22):
+        f_chk = f'=IF(A{idx}="","",IF(ROUND(ABS((G{idx}*H{idx}-I{idx})-J{idx})*100,0)=0,"OK","LINE_MATH_ERR"))'
+        li_rows.append([("", 0)] * 10 + [(f_chk, 0)])
+
+    li_widths = [12, 28, 16, 10, 12, 34, 10, 12, 13, 13, 16]
+
+    # === Tab 3: Exception_Dashboard ===
+    dash_rows: list[list[tuple[Any, int]]] = [
+        [("Invoice Audit Exception Dashboard — OneSmallIf Free Template", 1), ("", 1), ("", 1)],
+        [("Metric", 2), ("Count / Value", 2), ("Action", 2)],
+        [("Total Invoices Logged", 0), ('=COUNTA(Invoices!A2:A500)', 0), ("All rows entered in Invoices tab", 0)],
+        [("VERIFIED (Math & Dedup Clean)", 0), ('=COUNTIF(Invoices!S2:S500,"VERIFIED")', 0), ("Safe to post to month-end ledger", 0)],
+        [("NEEDS_REVIEW (Math / Tax / T-Num Drift)", 0), ('=COUNTIF(Invoices!S2:S500,"NEEDS_REVIEW")', 0), ("Inspect red rows before payment!", 0)],
+        [("DUPLICATE (Exact Repeat Invoice)", 0), ('=COUNTIF(Invoices!S2:S500,"DUPLICATE")', 0), ("Block double payment immediately", 0)],
+        [("Line-Item Math Errors", 0), ('=COUNTIF(Invoice_Line_Items!K2:K500,"LINE_MATH_ERR")', 0), ("Check Quantity x Unit_Price - Discount", 0)],
+        [("", 0), ("", 0), ("", 0)],
+        [("Skip Manual Typing", 2), ("InvoiceImport for Google Sheets™", 2), ("https://invoice.onesmallif.com/?utm_source=github&utm_medium=template&utm_content=dashboard", 4)],
+        [("Matching Schema", 0), ("100% compatible columns", 0), ("Auto-import PDFs, scans & ZUGFeRD/Factur-X XML into these exact tabs", 0)],
+    ]
+    dash_widths = [38, 28, 62]
+
+    # === Tab 4: Cost_Calculator ===
+    calc_rows: list[list[tuple[Any, int]]] = [
+        [("Bookkeeper Monthly Invoice Processing Cost Calculator", 1), ("", 1), ("", 1)],
+        [("Your Practice Inputs (Edit Blue Cells)", 2), ("Value", 2), ("Notes", 2)],
+        [("Number of Active Clients", 0), (8, 4), ("Typical solo bookkeeper: 5-30 micro-clients", 0)],
+        [("Monthly Invoices with Line Items", 0), (250, 4), ("Avg ~1.5 pages per invoice", 0)],
+        [("Total Monthly Pages", 0), ("=B4*1.5", 0), ("Estimated page volume across all clients", 0)],
+        [("", 0), ("", 0), ("", 0)],
+        [("Pricing Model Comparison (USD / Month)", 2), ("Est. Monthly Cost", 2), ("Basis / Public Anchor", 2)],
+        [("Per-Client Practice Floor (e.g. Dext 10-client min @ $20/client)", 0), ("=MAX(10,B3)*20", 3), ("10-client minimum penalizes <10 client practices", 0)],
+        [("2x Line-Item Credit Model (e.g. AutoEntry @ $0.22/credit x 2)", 0), ("=B4*2*0.22", 3), ("Line-item extraction consumes 2 credits per invoice", 0)],
+        [("Shared Flat Page Pool (Starter $29 / Pro $49 / Firm $99)", 0), ("=IF(B5<=300,29,IF(B5<=800,49,99))", 3), ("Unlimited clients, zero per-client tax (InvoiceImport V2 target)", 0)],
+        [("Estimated Monthly Savings vs Per-Client Floor", 2), ("=B8-B10", 3), ("Positive = monthly savings kept by your practice", 0)],
+    ]
+    calc_widths = [54, 18, 54]
+
+    sheets = [
+        ("Invoices", _sheet_xml(inv_rows, inv_widths, freeze_row=1)),
+        ("Invoice_Line_Items", _sheet_xml(li_rows, li_widths, freeze_row=1)),
+        ("Exception_Dashboard", _sheet_xml(dash_rows, dash_widths, freeze_row=0)),
+        ("Cost_Calculator", _sheet_xml(calc_rows, calc_widths, freeze_row=0)),
+    ]
+
+    content_types = (
+        '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+        '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'
+        '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>'
+        '<Default Extension="xml" ContentType="application/xml"/>'
+        '<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>'
+        '<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>'
+        + "".join(
+            f'<Override PartName="/xl/worksheets/sheet{i}.xml" '
+            f'ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>'
+            for i in range(1, len(sheets) + 1)
+        )
+        + "</Types>"
+    )
+    root_rels = (
+        '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+        '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+        '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>'
+        "</Relationships>"
+    )
+    wb_xml = (
+        '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+        '<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" '
+        'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>'
+        + "".join(
+            f'<sheet name="{sax.escape(name)}" sheetId="{i}" r:id="rId{i}"/>'
+            for i, (name, _) in enumerate(sheets, start=1)
+        )
+        + "</sheets></workbook>"
+    )
+    wb_rels = (
+        '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+        '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+        + "".join(
+            f'<Relationship Id="rId{i}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet{i}.xml"/>'
+            for i in range(1, len(sheets) + 1)
+        )
+        + f'<Relationship Id="rId{len(sheets) + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>'
+        + "</Relationships>"
+    )
+
+    OUT_XLSX.parent.mkdir(parents=True, exist_ok=True)
+    with zipfile.ZipFile(OUT_XLSX, "w", compression=zipfile.ZIP_DEFLATED) as zf:
+        zf.writestr("[Content_Types].xml", content_types)
+        zf.writestr("_rels/.rels", root_rels)
+        zf.writestr("xl/workbook.xml", wb_xml)
+        zf.writestr("xl/_rels/workbook.xml.rels", wb_rels)
+        zf.writestr("xl/styles.xml", _styles_xml())
+        for i, (_, xml_body) in enumerate(sheets, start=1):
+            zf.writestr(f"xl/worksheets/sheet{i}.xml", xml_body)
+
+    print(f"Built {OUT_XLSX} ({OUT_XLSX.stat().st_size:,} bytes, {len(sheets)} tabs).")
+
+
+if __name__ == "__main__":
+    build_workbook()

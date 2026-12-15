@@ -783,6 +783,7 @@ def main() -> int:
                     "other_charges": spec["other_charges"],
                     "discount": spec["discount"],
                     "grand_total": spec["grand_total"],
+                    "t_number": spec.get("t_number"),
                     "line_items": [
                         {k: v for k, v in item.items() if k != "xml_basis_qty"}
                         for item in spec["line_items"]

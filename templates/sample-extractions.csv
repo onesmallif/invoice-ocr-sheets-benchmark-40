@@ -1,0 +1,7 @@
+Import_ID,Vendor_Name,Invoice_Number,Invoice_Date,Due_Date,Currency,Subtotal,Tax,Shipping,Other_Charges,Discount,Grand_Total,Tax_Mode,JP_T_Number
+IMP-001,Northwind Test Logistics LLC,000412,2026-08-05,2026-09-04,USD,1040.00,87.04,35.00,0.00,20.00,1142.04,exclusive,
+IMP-002,Alpenmuster Großhandel GmbH,RE-2026-1002,2026-09-02,2026-10-02,EUR,750.00,52.05,18.50,0.00,25.00,795.55,exclusive,
+IMP-003,Osaka Sample Foods KK,JP-2026-002,2026-09-16,2026-10-31,JPY,29500,2530,0,0,0,32030,exclusive,T7000000000002
+IMP-004,RedTeam Example Office Corp,RT-2026-02,2026-09-22,2026-10-22,USD,420.00,33.60,0.00,0.00,0.00,453.61,exclusive,
+IMP-005,Northwind Test Logistics LLC,000412,2026-08-05,2026-09-04,USD,1040.00,87.04,35.00,0.00,20.00,1142.04,exclusive,
+IMP-006,Fukuoka Sample Trade KK,JP-2026-902,2026-09-20,2026-10-31,JPY,25000,2500,0,0,0,27500,exclusive,T800000000001
