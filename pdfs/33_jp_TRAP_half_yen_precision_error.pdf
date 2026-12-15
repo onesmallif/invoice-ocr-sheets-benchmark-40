@@ -1,0 +1,65 @@
+%PDF-1.7
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [6 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 7 0 R >>
+endobj
+7 0 obj
+<< /Length 1312 >>
+stream
+BT /F2 16 Tf 1 0 0 1 45 750 Tm (COMMERCIAL INVOICE) Tj ET
+BT /F2 11 Tf 1 0 0 1 45 730 Tm (Nagoya Parts Co) Tj ET
+BT /F1 9 Tf 1 0 0 1 45 715 Tm (Region: JP | Synthetic Benchmark Sample) Tj ET
+BT /F3 9 Tf 1 0 0 1 45 700 Tm (JP QIS Registration No \(Qualified Invoice\): T7000012050002) Tj ET
+BT /F2 10 Tf 1 0 0 1 360 750 Tm (Invoice #: JP-2026-901) Tj ET
+BT /F1 9 Tf 1 0 0 1 360 735 Tm (Invoice Date: 2026-09-19) Tj ET
+BT /F1 9 Tf 1 0 0 1 360 720 Tm (Due Date: 2026-10-31) Tj ET
+BT /F1 9 Tf 1 0 0 1 360 705 Tm (Currency: JPY | Page 1 of 1) Tj ET
+0.5 w 45 688 m 567 688 l S
+BT /F2 9 Tf 1 0 0 1 45 670 Tm (#) Tj ET
+BT /F2 9 Tf 1 0 0 1 70 670 Tm (Description) Tj ET
+BT /F2 9 Tf 1 0 0 1 320 670 Tm (Qty) Tj ET
+BT /F2 9 Tf 1 0 0 1 380 670 Tm (Unit Price) Tj ET
+BT /F2 9 Tf 1 0 0 1 455 670 Tm (Disc) Tj ET
+BT /F2 9 Tf 1 0 0 1 505 670 Tm (Line Total) Tj ET
+0.5 w 45 664 m 567 664 l S
+BT /F1 9 Tf 1 0 0 1 45 648 Tm (1) Tj ET
+BT /F1 9 Tf 1 0 0 1 70 648 Tm (Precision Washer) Tj ET
+BT /F3 9 Tf 1 0 0 1 320 648 Tm (3) Tj ET
+BT /F3 9 Tf 1 0 0 1 380 648 Tm (5,555) Tj ET
+BT /F3 9 Tf 1 0 0 1 505 648 Tm (16,666.5) Tj ET
+0.5 w 45 622 m 567 622 l S
+BT /F3 9 Tf 1 0 0 1 380 602 Tm (Subtotal: JPY 16,666.5) Tj ET
+BT /F3 9 Tf 1 0 0 1 380 586 Tm (Tax: JPY 1,666.5) Tj ET
+BT /F2 11 Tf 1 0 0 1 380 568 Tm (GRAND TOTAL: JPY 18,333) Tj ET
+endstream
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000121 00000 n 
+0000000218 00000 n 
+0000000320 00000 n 
+0000000415 00000 n 
+0000000561 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R >>
+startxref
+1925
+%%EOF

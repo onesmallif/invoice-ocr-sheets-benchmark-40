@@ -1,0 +1,189 @@
+%PDF-1.7
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R /Names 10 0 R /AF [ 9 0 R ] >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [6 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 7 0 R >>
+endobj
+7 0 obj
+<< /Length 1523 >>
+stream
+BT /F2 16 Tf 1 0 0 1 45 750 Tm (COMMERCIAL INVOICE) Tj ET
+BT /F2 11 Tf 1 0 0 1 45 730 Tm (Elbe Stahlbau AG) Tj ET
+BT /F1 9 Tf 1 0 0 1 45 715 Tm (Region: DE | Synthetic Benchmark Sample) Tj ET
+BT /F3 9 Tf 1 0 0 1 45 700 Tm (VAT ID: DE556677889) Tj ET
+BT /F2 10 Tf 1 0 0 1 360 750 Tm (Invoice #: RE-2026-1003) Tj ET
+BT /F1 9 Tf 1 0 0 1 360 735 Tm (Invoice Date: 2026-09-03) Tj ET
+BT /F1 9 Tf 1 0 0 1 360 720 Tm (Due Date: 2026-10-03) Tj ET
+BT /F1 9 Tf 1 0 0 1 360 705 Tm (Currency: EUR | Page 1 of 1) Tj ET
+0.5 w 45 688 m 567 688 l S
+BT /F2 9 Tf 1 0 0 1 45 670 Tm (#) Tj ET
+BT /F2 9 Tf 1 0 0 1 70 670 Tm (Description) Tj ET
+BT /F2 9 Tf 1 0 0 1 320 670 Tm (Qty) Tj ET
+BT /F2 9 Tf 1 0 0 1 380 670 Tm (Unit Price) Tj ET
+BT /F2 9 Tf 1 0 0 1 455 670 Tm (Disc) Tj ET
+BT /F2 9 Tf 1 0 0 1 505 670 Tm (Line Total) Tj ET
+0.5 w 45 664 m 567 664 l S
+BT /F1 9 Tf 1 0 0 1 45 648 Tm (1) Tj ET
+BT /F1 9 Tf 1 0 0 1 70 648 Tm (Edelstahlschrauben M8 \(Preis je 10 Stk\)) Tj ET
+BT /F3 9 Tf 1 0 0 1 320 648 Tm (25) Tj ET
+BT /F3 9 Tf 1 0 0 1 380 648 Tm (10,00) Tj ET
+BT /F3 9 Tf 1 0 0 1 505 648 Tm (250,00) Tj ET
+BT /F1 9 Tf 1 0 0 1 45 630 Tm (2) Tj ET
+BT /F1 9 Tf 1 0 0 1 70 630 Tm (Unterlegscheiben M8) Tj ET
+BT /F3 9 Tf 1 0 0 1 320 630 Tm (50) Tj ET
+BT /F3 9 Tf 1 0 0 1 380 630 Tm (2,40) Tj ET
+BT /F3 9 Tf 1 0 0 1 505 630 Tm (120,00) Tj ET
+0.5 w 45 604 m 567 604 l S
+BT /F3 9 Tf 1 0 0 1 380 584 Tm (Subtotal: EUR 370,00) Tj ET
+BT /F3 9 Tf 1 0 0 1 380 568 Tm (Tax: EUR 70,30) Tj ET
+BT /F2 11 Tf 1 0 0 1 380 550 Tm (GRAND TOTAL: EUR 440,30) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /EmbeddedFile /Subtype /text#2Fxml /Length 4836 >>
+stream
+<?xml version="1.0" encoding="UTF-8"?>
+<rsm:CrossIndustryInvoice
+  xmlns:rsm="urn:un:unece:uncefact:data:standard:CrossIndustryInvoice:100"
+  xmlns:ram="urn:un:unece:uncefact:data:standard:ReusableAggregateBusinessInformationEntity:100"
+  xmlns:udt="urn:un:unece:uncefact:data:standard:UnqualifiedDataType:100">
+  <rsm:ExchangedDocumentContext>
+    <ram:GuidelineSpecifiedDocumentContextParameter>
+      <ram:ID>urn:cen.eu:en16931:2017</ram:ID>
+    </ram:GuidelineSpecifiedDocumentContextParameter>
+  </rsm:ExchangedDocumentContext>
+  <rsm:ExchangedDocument>
+    <ram:ID>RE-2026-1003</ram:ID>
+    <ram:TypeCode>380</ram:TypeCode>
+    <ram:IssueDateTime>
+      <udt:DateTimeString format="102">20260903</udt:DateTimeString>
+    </ram:IssueDateTime>
+  </rsm:ExchangedDocument>
+  <rsm:SupplyChainTradeTransaction>
+    <ram:IncludedSupplyChainTradeLineItem>
+      <ram:AssociatedDocumentLineDocument><ram:LineID>1</ram:LineID></ram:AssociatedDocumentLineDocument>
+      <ram:SpecifiedTradeProduct>
+        <ram:SellerAssignedID>SKU-17-01</ram:SellerAssignedID>
+        <ram:Name>Edelstahlschrauben M8 (Preis je 10 Stk)</ram:Name>
+      </ram:SpecifiedTradeProduct>
+      <ram:SpecifiedLineTradeAgreement>
+        <ram:NetPriceProductTradePrice>
+          <ram:ChargeAmount>100.00</ram:ChargeAmount>
+          <ram:BasisQuantity>10</ram:BasisQuantity>
+        </ram:NetPriceProductTradePrice>
+      </ram:SpecifiedLineTradeAgreement>
+      <ram:SpecifiedLineTradeDelivery>
+        <ram:BilledQuantity unitCode="C62">25</ram:BilledQuantity>
+      </ram:SpecifiedLineTradeDelivery>
+      <ram:SpecifiedLineTradeSettlement>
+        <ram:ApplicableTradeTax>
+          <ram:TypeCode>VAT</ram:TypeCode>
+          <ram:CategoryCode>S</ram:CategoryCode>
+          <ram:RateApplicablePercent>19.00</ram:RateApplicablePercent>
+        </ram:ApplicableTradeTax>
+        
+        <ram:SpecifiedTradeSettlementLineMonetarySummation>
+          <ram:LineTotalAmount>250.00</ram:LineTotalAmount>
+        </ram:SpecifiedTradeSettlementLineMonetarySummation>
+      </ram:SpecifiedLineTradeSettlement>
+    </ram:IncludedSupplyChainTradeLineItem>
+    <ram:IncludedSupplyChainTradeLineItem>
+      <ram:AssociatedDocumentLineDocument><ram:LineID>2</ram:LineID></ram:AssociatedDocumentLineDocument>
+      <ram:SpecifiedTradeProduct>
+        <ram:SellerAssignedID>SKU-17-02</ram:SellerAssignedID>
+        <ram:Name>Unterlegscheiben M8</ram:Name>
+      </ram:SpecifiedTradeProduct>
+      <ram:SpecifiedLineTradeAgreement>
+        <ram:NetPriceProductTradePrice>
+          <ram:ChargeAmount>2.40</ram:ChargeAmount>
+          
+        </ram:NetPriceProductTradePrice>
+      </ram:SpecifiedLineTradeAgreement>
+      <ram:SpecifiedLineTradeDelivery>
+        <ram:BilledQuantity unitCode="C62">50</ram:BilledQuantity>
+      </ram:SpecifiedLineTradeDelivery>
+      <ram:SpecifiedLineTradeSettlement>
+        <ram:ApplicableTradeTax>
+          <ram:TypeCode>VAT</ram:TypeCode>
+          <ram:CategoryCode>S</ram:CategoryCode>
+          <ram:RateApplicablePercent>19.00</ram:RateApplicablePercent>
+        </ram:ApplicableTradeTax>
+        
+        <ram:SpecifiedTradeSettlementLineMonetarySummation>
+          <ram:LineTotalAmount>120.00</ram:LineTotalAmount>
+        </ram:SpecifiedTradeSettlementLineMonetarySummation>
+      </ram:SpecifiedLineTradeSettlement>
+    </ram:IncludedSupplyChainTradeLineItem>
+    <ram:ApplicableHeaderTradeAgreement>
+      <ram:SellerTradeParty>
+        <ram:Name>Elbe Stahlbau AG</ram:Name>
+        <ram:SpecifiedTaxRegistration>
+          <ram:ID schemeID="VA">DE556677889</ram:ID>
+        </ram:SpecifiedTaxRegistration>
+      </ram:SellerTradeParty>
+      <ram:BuyerTradeParty>
+        <ram:Name>OneSmallIf Benchmark Buyer Ltd</ram:Name>
+      </ram:BuyerTradeParty>
+    </ram:ApplicableHeaderTradeAgreement>
+    <ram:ApplicableHeaderTradeDelivery/>
+    <ram:ApplicableHeaderTradeSettlement>
+      <ram:InvoiceCurrencyCode>EUR</ram:InvoiceCurrencyCode>
+
+      <ram:SpecifiedTradePaymentTerms>
+        <ram:DueDateDateTime>
+          <udt:DateTimeString format="102">20261003</udt:DateTimeString>
+        </ram:DueDateDateTime>
+      </ram:SpecifiedTradePaymentTerms>
+      <ram:SpecifiedTradeSettlementHeaderMonetarySummation>
+        <ram:LineTotalAmount>370.00</ram:LineTotalAmount>
+        <ram:ChargeTotalAmount>0.00</ram:ChargeTotalAmount>
+        <ram:AllowanceTotalAmount>0.00</ram:AllowanceTotalAmount>
+        <ram:TaxBasisTotalAmount>370.00</ram:TaxBasisTotalAmount>
+        <ram:TaxTotalAmount currencyID="EUR">70.30</ram:TaxTotalAmount>
+        <ram:GrandTotalAmount>440.30</ram:GrandTotalAmount>
+        <ram:DuePayableAmount>440.30</ram:DuePayableAmount>
+      </ram:SpecifiedTradeSettlementHeaderMonetarySummation>
+    </ram:ApplicableHeaderTradeSettlement>
+  </rsm:SupplyChainTradeTransaction>
+</rsm:CrossIndustryInvoice>
+
+endstream
+endobj
+9 0 obj
+<< /Type /Filespec /F (zugferd-invoice.xml) /UF (zugferd-invoice.xml) /AFRelationship /Alternative /Desc (Embedded e-Invoice XML) /EF << /F 8 0 R /UF 8 0 R >> >>
+endobj
+10 0 obj
+<< /EmbeddedFiles << /Names [ (zugferd-invoice.xml) 9 0 R ] >> >>
+endobj
+xref
+0 11
+0000000000 65535 f 
+0000000015 00000 n 
+0000000092 00000 n 
+0000000149 00000 n 
+0000000246 00000 n 
+0000000348 00000 n 
+0000000443 00000 n 
+0000000589 00000 n 
+0000002164 00000 n 
+0000007093 00000 n 
+0000007270 00000 n 
+trailer
+<< /Size 11 /Root 1 0 R >>
+startxref
+7352
+%%EOF
