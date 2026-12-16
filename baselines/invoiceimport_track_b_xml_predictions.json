@@ -649,28 +649,6 @@
     }
   },
   {
-    "id": "inv_26",
-    "filename": "26_fr_facturx_basicwl_header_only.pdf",
-    "extraction_mode": "embedded_xml",
-    "llm_tokens_used": 0,
-    "prediction": {
-      "document_type": "invoice",
-      "tax_mode": "exclusive",
-      "vendor_name": "Marseille Démo Conseil SARL",
-      "invoice_number": "FA-2026-0304",
-      "invoice_date": "2026-09-12",
-      "due_date": "2026-10-12",
-      "currency": "EUR",
-      "subtotal": "1450.00",
-      "tax": "290.00",
-      "shipping": "0.00",
-      "other_charges": "0.00",
-      "discount": "0.00",
-      "grand_total": "1740.00",
-      "line_items": []
-    }
-  },
-  {
     "id": "inv_28",
     "filename": "28_fr_facturx_en16931_credit_note_381.pdf",
     "extraction_mode": "embedded_xml",

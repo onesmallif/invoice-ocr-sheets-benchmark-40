@@ -97,9 +97,9 @@ We do not publish unverified competitor estimates or mix direct XML parsing into
 |---|---:|---:|---:|---:|
 | **InvoiceImport for Google Sheets™** | **9 / 9 (100%)** | **3 / 3 (100%)** | **0** | **0 / 12 (0.00%)** |
 
-Reproduce directly from the committed raw JSON baseline ([`baselines/invoiceimport_track_b_xml_predictions.json`](./baselines/invoiceimport_track_b_xml_predictions.json), 13 embedded-CII fixtures including header-only `BASIC-WL` `inv_25`):
+Reproduce directly from the committed raw JSON baseline ([`baselines/invoiceimport_track_b_xml_predictions.json`](./baselines/invoiceimport_track_b_xml_predictions.json), covering all 12 line-bearing EN16931 ZUGFeRD/Factur-X fixtures; header-only `BASIC-WL` `inv_26` omits XML line items by standard and falls back to Track A visual extraction):
 ```bash
-python3 evaluator/run_benchmark.py --predictions baselines/invoiceimport_track_b_xml_predictions.json
+python3 evaluator/run_benchmark.py --predictions baselines/invoiceimport_track_b_xml_predictions.json --subset track-b-xml
 ```
 
 Track A full 40-PDF visual-only multi-model runs (with raw prediction JSON, exact model versions, prompts, latency, and per-100-invoice cost) are tracked for `v1.1.0`.

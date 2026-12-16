@@ -159,12 +159,24 @@ def evaluate(
     *,
     self_test: bool = False,
     check_xml_visual: bool = True,
+    subset: str = "all",
 ) -> BenchmarkScore:
     """Evaluate predictions strictly against ground_truth/manifest.json."""
     if not self_test and predictions_list is None:
         raise ValueError("Provide either predictions_list or self_test=True.")
 
     manifest = json.loads((ROOT / "ground_truth" / "manifest.json").read_text(encoding="utf-8"))
+    if subset == "all":
+        entries = manifest["invoices"]
+    elif subset == "track-b-xml":
+        entries = [
+            e
+            for e in manifest["invoices"]
+            if e.get("has_embedded_xml") and "basicwl" not in str(e.get("filename", "")).lower()
+        ]
+    else:
+        raise ValueError(f"Unsupported subset: {subset!r}")
+
     preds_by_id: dict[str, dict[str, Any]] = {}
     if predictions_list is not None:
         for item in predictions_list:
@@ -182,14 +194,17 @@ def evaluate(
     native_reported = 0
     native_sfg = 0
 
+    valid_expected_count = 0
     traps_expected_count = 0
-    for entry in manifest["invoices"]:
+    for entry in entries:
         inv_id = entry["id"]
         gt = entry["ground_truth"]
         expected = entry["expected_verdict"]
         expected_codes = set(entry.get("expected_failure_codes") or [])
         xml_only_trap = bool(expected_codes) and all(c.startswith("XML_VS_PDF_") for c in expected_codes)
-        if expected != "VERIFIED" and (check_xml_visual or not xml_only_trap):
+        if expected == "VERIFIED":
+            valid_expected_count += 1
+        elif check_xml_visual or not xml_only_trap:
             traps_expected_count += 1
 
         if self_test:
@@ -265,9 +280,9 @@ def evaluate(
                 false_positives_on_valid += 1
 
     return BenchmarkScore(
-        mode="self_test (manifest ground truth)" if self_test else "predictions",
-        total_invoices=manifest["total_invoices"],
-        valid_expected=manifest["verified_expected_count"],
+        mode="self_test (manifest ground truth)" if self_test else f"predictions ({subset})",
+        total_invoices=len(entries),
+        valid_expected=valid_expected_count,
         traps_expected=traps_expected_count,
         missing_predictions=missing,
         valid_exact_matches=valid_exact,
@@ -301,6 +316,12 @@ def main() -> int:
         action="store_true",
         help="Disable embedded XML vs visual PDF cross-check (Track A visual-only evaluation).",
     )
+    parser.add_argument(
+        "--subset",
+        choices=("all", "track-b-xml"),
+        default="all",
+        help="Evaluate all 40 invoices (default) or only the 12 line-bearing EN16931 Track B XML fixtures.",
+    )
     args = parser.parse_args()
 
     preds = json.loads(args.predictions.read_text(encoding="utf-8")) if args.predictions else None
@@ -308,6 +329,7 @@ def main() -> int:
         preds,
         self_test=args.self_test,
         check_xml_visual=not args.no_xml_visual_check,
+        subset=args.subset,
     )
 
     label = args.predictions.name if args.predictions else score.mode
