@@ -12,7 +12,7 @@
     {
       "id": "inv_01",
       "filename": "01_us_standard_services.pdf",
-      "sha256": "944270c075c3407678ae1e954002538de313c1a494d542937ebc5f723f1f3862",
+      "sha256": "967f053a7b4bbf03c3ff7080697a1599f2198292d50722a34b372ff108e00eba",
       "page_count": 1,
       "region": "US",
       "is_scanned": false,
@@ -37,6 +37,7 @@
         "other_charges": "0.00",
         "discount": "20.00",
         "grand_total": "1142.04",
+        "t_number": null,
         "line_items": [
           {
             "line_number": 1,
@@ -58,14 +59,13 @@
             "line_discount_percent": "0",
             "line_total": "500.00"
           }
-        ],
-        "t_number": null
+        ]
       }
     },
     {
       "id": "inv_02",
       "filename": "02_us_fractional_qty_3dec.pdf",
-      "sha256": "72dd054d36647b45d1e4e8858c6782774bdb895414166b50d12905f6a7abe612",
+      "sha256": "61e9eedc8730f1adb94376396275ea59cbc0dd9a64ed103d8f17317858e09611",
       "page_count": 1,
       "region": "US",
       "is_scanned": false,
@@ -90,6 +90,7 @@
         "other_charges": "15.00",
         "discount": "0.00",
         "grand_total": "389.00",
+        "t_number": null,
         "line_items": [
           {
             "line_number": 1,
@@ -111,14 +112,13 @@
             "line_discount_percent": "0",
             "line_total": "275.00"
           }
-        ],
-        "t_number": null
+        ]
       }
     },
     {
       "id": "inv_03",
       "filename": "03_us_line_discounts_and_shipping.pdf",
-      "sha256": "5ce9f59b29d22e4c27bbe2724dc4238d941072cfe3697e7ee85167a16a6bfd51",
+      "sha256": "49ead9d384c4ef3cd68e00fdf96af61c40ba4326f483026f9bf15acc7d1b4394",
       "page_count": 1,
       "region": "US",
       "is_scanned": false,
@@ -143,6 +143,7 @@
         "other_charges": "0.00",
         "discount": "0.00",
         "grand_total": "510.93",
+        "t_number": null,
         "line_items": [
           {
             "line_number": 1,
@@ -164,14 +165,13 @@
             "line_discount_percent": "0",
             "line_total": "275.00"
           }
-        ],
-        "t_number": null
+        ]
       }
     },
     {
       "id": "inv_04",
       "filename": "04_us_multipage_2p_26_lines.pdf",
-      "sha256": "a7dacb8316a0a6fe54110196ab83b9de84e5e71b8c9d769e03d56d8406c6f4cf",
+      "sha256": "c3e5ddb8ae3b3a58aa8d3d93a64bd5f0cb7bb47ea6e193468ea501a7db32fbbd",
       "page_count": 2,
       "region": "US",
       "is_scanned": false,
@@ -196,6 +196,7 @@
         "other_charges": "0.00",
         "discount": "0.00",
         "grand_total": "2198.97",
+        "t_number": null,
         "line_items": [
           {
             "line_number": 1,
@@ -457,14 +458,13 @@
             "line_discount_percent": "0",
             "line_total": "77.00"
           }
-        ],
-        "t_number": null
+        ]
       }
     },
     {
       "id": "inv_05",
       "filename": "05_us_multipage_3p_40_lines.pdf",
-      "sha256": "4809fd53d619ecc9b9b7605cf8e5d50513f3a55fe8cf0a6eaf424b32744091b3",
+      "sha256": "d5f593cca6e6c6e6c0482b3899983f74518a8e92a8c3f922a8e4cbfcae615d08",
       "page_count": 3,
       "region": "US",
       "is_scanned": false,
@@ -489,6 +489,7 @@
         "other_charges": "0.00",
         "discount": "0.00",
         "grand_total": "1473.00",
+        "t_number": null,
         "line_items": [
           {
             "line_number": 1,
@@ -890,14 +891,13 @@
             "line_discount_percent": "0",
             "line_total": "20.50"
           }
-        ],
-        "t_number": null
+        ]
       }
     },
     {
       "id": "inv_06",
       "filename": "06_us_zero_tax_b2b_resale.pdf",
-      "sha256": "97c92b13ac7f8bc0a0df1d8d98a19ab8a2043e7d6392517f455fb3101738d7e8",
+      "sha256": "db1c776da4e2a3ef6cd6c7b247534b6b66ed399e7d9c0225931e3d5905af3b1e",
       "page_count": 1,
       "region": "US",
       "is_scanned": false,
@@ -922,6 +922,7 @@
         "other_charges": "0.00",
         "discount": "0.00",
         "grand_total": "1680.00",
+        "t_number": null,
         "line_items": [
           {
             "line_number": 1,
@@ -943,14 +944,13 @@
             "line_discount_percent": "0",
             "line_total": "345.00"
           }
-        ],
-        "t_number": null
+        ]
       }
     },
     {
       "id": "inv_07",
       "filename": "07_us_prepaid_deposit_balance_due.pdf",
-      "sha256": "bdd24932c5bd24ba804c6beb805e0fbe23f413e3c11b8850782a638f2622accd",
+      "sha256": "3876018689874a1306df6835fe2b9d6c7bcdc0dee67cf2dbdfeeef1177dfaa85",
       "page_count": 1,
       "region": "US",
       "is_scanned": false,
@@ -975,6 +975,7 @@
         "other_charges": "0.00",
         "discount": "0.00",
         "grand_total": "3832.50",
+        "t_number": null,
         "line_items": [
           {
             "line_number": 1,
@@ -996,8 +997,7 @@
             "line_discount_percent": "0",
             "line_total": "450.00"
           }
-        ],
-        "t_number": null
+        ]
       }
     },
     {
@@ -1028,6 +1028,7 @@
         "other_charges": "320.00",
         "discount": "0.00",
         "grand_total": "13625.00",
+        "t_number": null,
         "line_items": [
           {
             "line_number": 1,
@@ -1049,14 +1050,13 @@
             "line_discount_percent": "0",
             "line_total": "555.00"
           }
-        ],
-        "t_number": null
+        ]
       }
     },
     {
       "id": "inv_09",
       "filename": "09_uk_vat_20_exclusive.pdf",
-      "sha256": "36a2cce2588c2dee3fcfd1c2b6c46fafbf0ab203733a47bc2b4353d9ab479c17",
+      "sha256": "2f68be8adef25397ef98af9e606e22dbd043c9b55c3ffc5006c61635143de79d",
       "page_count": 1,
       "region": "UK",
       "is_scanned": false,
@@ -1081,6 +1081,7 @@
         "other_charges": "0.00",
         "discount": "0.00",
         "grand_total": "1320.00",
+        "t_number": null,
         "line_items": [
           {
             "line_number": 1,
@@ -1102,14 +1103,13 @@
             "line_discount_percent": "0",
             "line_total": "250.00"
           }
-        ],
-        "t_number": null
+        ]
       }
     },
     {
       "id": "inv_10",
       "filename": "10_uk_vat_20_inclusive.pdf",
-      "sha256": "01db81361506197a98caa326ee53a990b7aba65ec9ca52c27b9583bc9f814fe3",
+      "sha256": "3cee9319b25aab885cb1028e82fa2d847de04390429bd3f2b979efbf9b7134e9",
       "page_count": 1,
       "region": "UK",
       "is_scanned": false,
@@ -1134,6 +1134,7 @@
         "other_charges": "0.00",
         "discount": "0.00",
         "grand_total": "1200.00",
+        "t_number": null,
         "line_items": [
           {
             "line_number": 1,
@@ -1155,14 +1156,13 @@
             "line_discount_percent": "0",
             "line_total": "240.00"
           }
-        ],
-        "t_number": null
+        ]
       }
     },
     {
       "id": "inv_11",
       "filename": "11_uk_zero_rated_export.pdf",
-      "sha256": "0ca07f6fc48bb2e5bb085a7c19a41e98a64871c0024dc5c443a6ce6f2c121c5c",
+      "sha256": "6d9b1cc3944f36c4fb1e83b19cb036d9b804a33e6c6c69b731d797bd26975cca",
       "page_count": 1,
       "region": "UK",
       "is_scanned": false,
@@ -1187,6 +1187,7 @@
         "other_charges": "0.00",
         "discount": "0.00",
         "grand_total": "1615.00",
+        "t_number": null,
         "line_items": [
           {
             "line_number": 1,
@@ -1198,14 +1199,13 @@
             "line_discount_percent": "0",
             "line_total": "1550.00"
           }
-        ],
-        "t_number": null
+        ]
       }
     },
     {
       "id": "inv_12",
       "filename": "12_au_gst_10_inclusive.pdf",
-      "sha256": "8ce0a6f07e182995fba2e36c5b146b31e00b724516b41ed1466ae341a1ea7548",
+      "sha256": "ff76d9382a0b4287377270d24dc8653c89081c9262b8f142ff4deae9313236c6",
       "page_count": 1,
       "region": "AU",
       "is_scanned": false,
@@ -1230,6 +1230,7 @@
         "other_charges": "0.00",
         "discount": "0.00",
         "grand_total": "880.00",
+        "t_number": null,
         "line_items": [
           {
             "line_number": 1,
@@ -1251,14 +1252,13 @@
             "line_discount_percent": "0",
             "line_total": "220.00"
           }
-        ],
-        "t_number": null
+        ]
       }
     },
     {
       "id": "inv_13",
       "filename": "13_ca_hst_13_ontario.pdf",
-      "sha256": "7f0fb807538c696600ffb4f143734e5258035124ed74cc027ccb7bfc723da307",
+      "sha256": "c8ee3a07ab3f54d5638814b960608f32af9dc5f6431d82cfdb253dd7fd1aaa63",
       "page_count": 1,
       "region": "CA",
       "is_scanned": false,
@@ -1283,6 +1283,7 @@
         "other_charges": "0.00",
         "discount": "0.00",
         "grand_total": "3164.00",
+        "t_number": null,
         "line_items": [
           {
             "line_number": 1,
@@ -1304,8 +1305,7 @@
             "line_discount_percent": "0",
             "line_total": "480.00"
           }
-        ],
-        "t_number": null
+        ]
       }
     },
     {
@@ -1336,6 +1336,7 @@
         "other_charges": "0.00",
         "discount": "0.00",
         "grand_total": "750.00",
+        "t_number": null,
         "line_items": [
           {
             "line_number": 1,
@@ -1357,14 +1358,13 @@
             "line_discount_percent": "0",
             "line_total": "130.00"
           }
-        ],
-        "t_number": null
+        ]
       }
     },
     {
       "id": "inv_15",
       "filename": "15_de_zugferd_en16931_standard.pdf",
-      "sha256": "17cd150892f1ff56f9ae7d5ae0e64a883c4cad4c6bc3f350cbd81356a1e96560",
+      "sha256": "dfdaf183b8ba4fc54a0ac36154de5436565820a19106e4175e37f1ff3428fde2",
       "page_count": 1,
       "region": "DE",
       "is_scanned": false,
@@ -1389,6 +1389,7 @@
         "other_charges": "0.00",
         "discount": "0.00",
         "grand_total": "1532.72",
+        "t_number": null,
         "line_items": [
           {
             "line_number": 1,
@@ -1410,14 +1411,13 @@
             "line_discount_percent": "0",
             "line_total": "308.00"
           }
-        ],
-        "t_number": null
+        ]
       }
     },
     {
       "id": "inv_16",
       "filename": "16_de_zugferd_en16931_rabatte_prepaid.pdf",
-      "sha256": "b07db3469592e044836d052596043ea7201044c0d0e5f612f70b7b14e80dcb02",
+      "sha256": "a957ed69cde3337874f1b6136290f4bcbceb8c53e2c40f8db9cd54914a0a6bf0",
       "page_count": 1,
       "region": "DE",
       "is_scanned": false,
@@ -1442,6 +1442,7 @@
         "other_charges": "0.00",
         "discount": "25.00",
         "grand_total": "795.55",
+        "t_number": null,
         "line_items": [
           {
             "line_number": 1,
@@ -1463,14 +1464,13 @@
             "line_discount_percent": "0",
             "line_total": "336.00"
           }
-        ],
-        "t_number": null
+        ]
       }
     },
     {
       "id": "inv_17",
       "filename": "17_de_zugferd_en16931_basis_qty_10.pdf",
-      "sha256": "e2ec1955f5e88ae28d00b70378ee9b109a47634f580cf372975b797a11134601",
+      "sha256": "f2f681826b6eec525fc526330741d21f1761f67003452e81e961a1f70e0e1aae",
       "page_count": 1,
       "region": "DE",
       "is_scanned": false,
@@ -1495,6 +1495,7 @@
         "other_charges": "0.00",
         "discount": "0.00",
         "grand_total": "440.30",
+        "t_number": null,
         "line_items": [
           {
             "line_number": 1,
@@ -1516,14 +1517,13 @@
             "line_discount_percent": "0",
             "line_total": "120.00"
           }
-        ],
-        "t_number": null
+        ]
       }
     },
     {
       "id": "inv_18",
       "filename": "18_de_zugferd_en16931_eu_comma_date_trap.pdf",
-      "sha256": "217d17f76e6512958d5a954b05185549bb6f13500fb0dfc20db1f46ca3185ff0",
+      "sha256": "28def9ea5b8d3eb096ab50875466bb8bd9aebb719f581972ce56f02ec880bd88",
       "page_count": 1,
       "region": "DE",
       "is_scanned": false,
@@ -1548,6 +1548,7 @@
         "other_charges": "0.00",
         "discount": "0.00",
         "grand_total": "1469.73",
+        "t_number": null,
         "line_items": [
           {
             "line_number": 1,
@@ -1569,14 +1570,13 @@
             "line_discount_percent": "0",
             "line_total": "1.07"
           }
-        ],
-        "t_number": null
+        ]
       }
     },
     {
       "id": "inv_19",
       "filename": "19_de_zugferd_en16931_self_billed_389.pdf",
-      "sha256": "6607e467f957a94ff49873bcbe7bb44787b302743b334023290e14becfc13df5",
+      "sha256": "c30950050235c335eb7ac90c517ebecff03b1ebf77613499ac7a50d4c1f2275e",
       "page_count": 1,
       "region": "DE",
       "is_scanned": false,
@@ -1601,6 +1601,7 @@
         "other_charges": "0.00",
         "discount": "0.00",
         "grand_total": "2000.00",
+        "t_number": null,
         "line_items": [
           {
             "line_number": 1,
@@ -1612,14 +1613,13 @@
             "line_discount_percent": "0",
             "line_total": "2000.00"
           }
-        ],
-        "t_number": null
+        ]
       }
     },
     {
       "id": "inv_20",
       "filename": "20_de_zugferd_en16931_multipage_2p.pdf",
-      "sha256": "9d4baecaea493be45d5bfa936f0c0f333b6a48d7069b152a9d9280c7acd85aa5",
+      "sha256": "dc0e9ef56ea4c865e8468200d4fc914064c707579c3456bf7bd2c86c8e6cb381",
       "page_count": 2,
       "region": "DE",
       "is_scanned": false,
@@ -1644,6 +1644,7 @@
         "other_charges": "0.00",
         "discount": "0.00",
         "grand_total": "1999.20",
+        "t_number": null,
         "line_items": [
           {
             "line_number": 1,
@@ -1845,14 +1846,13 @@
             "line_discount_percent": "0",
             "line_total": "103.00"
           }
-        ],
-        "t_number": null
+        ]
       }
     },
     {
       "id": "inv_21",
       "filename": "21_de_zugferd_TRAP_xml_vs_pdf_total_tampered.pdf",
-      "sha256": "56c647d050923bcda12f1620a41059befdf267a8e2f9fbe5dc175415661e0a60",
+      "sha256": "9b4f3fa93dcea1fbccbd710b5fa35e5ae830c3a3c2c20603a2a95c6570d390d4",
       "page_count": 1,
       "region": "DE",
       "is_scanned": false,
@@ -1879,6 +1879,7 @@
         "other_charges": "0.00",
         "discount": "0.00",
         "grand_total": "595.00",
+        "t_number": null,
         "line_items": [
           {
             "line_number": 1,
@@ -1890,14 +1891,13 @@
             "line_discount_percent": "0",
             "line_total": "500.00"
           }
-        ],
-        "t_number": null
+        ]
       }
     },
     {
       "id": "inv_22",
       "filename": "22_de_zugferd_TRAP_xml_vs_pdf_invno_mismatch.pdf",
-      "sha256": "5e1052584a424247c797e1bd0341f3ec1b31460b3c78a453052cffd88920dae4",
+      "sha256": "7d6d116ebba5c7c20f4af6ed3366d7c194b2554a305b91f864368f8af5686a63",
       "page_count": 1,
       "region": "DE",
       "is_scanned": false,
@@ -1924,6 +1924,7 @@
         "other_charges": "0.00",
         "discount": "0.00",
         "grand_total": "428.40",
+        "t_number": null,
         "line_items": [
           {
             "line_number": 1,
@@ -1935,14 +1936,13 @@
             "line_discount_percent": "0",
             "line_total": "360.00"
           }
-        ],
-        "t_number": null
+        ]
       }
     },
     {
       "id": "inv_23",
       "filename": "23_fr_facturx_en16931_standard.pdf",
-      "sha256": "25c10e6452faa6443af5c1a198eb9f2e3e0231bd5ff04e177b5c5d742b5c45b3",
+      "sha256": "f391f2829e58be98a0cf95723dcd6713fa0b80298134bf33505698cea186c2fe",
       "page_count": 1,
       "region": "FR",
       "is_scanned": false,
@@ -1967,6 +1967,7 @@
         "other_charges": "0.00",
         "discount": "0.00",
         "grand_total": "2880.00",
+        "t_number": null,
         "line_items": [
           {
             "line_number": 1,
@@ -1988,14 +1989,13 @@
             "line_discount_percent": "0",
             "line_total": "950.00"
           }
-        ],
-        "t_number": null
+        ]
       }
     },
     {
       "id": "inv_24",
       "filename": "24_fr_facturx_en16931_intra_eu_zero_vat.pdf",
-      "sha256": "0bcad8915012cf8a2f74c31f2f0cbdb4db94a6810ab742c56d60d7df3492adc8",
+      "sha256": "aed3889a646f3784a7ce024e92ca71bab06db4373f06f871ba471cc825a119e8",
       "page_count": 1,
       "region": "FR",
       "is_scanned": false,
@@ -2020,6 +2020,7 @@
         "other_charges": "0.00",
         "discount": "0.00",
         "grand_total": "2220.00",
+        "t_number": null,
         "line_items": [
           {
             "line_number": 1,
@@ -2031,14 +2032,13 @@
             "line_discount_percent": "0",
             "line_total": "2100.00"
           }
-        ],
-        "t_number": null
+        ]
       }
     },
     {
       "id": "inv_25",
       "filename": "25_fr_facturx_en16931_remise_and_port.pdf",
-      "sha256": "9fc74d77d72f2c4927bdcc35762e6f729346b5128ac28ca74374992836ae55ae",
+      "sha256": "62d138fe71cda605c09fd6a46678b1ed3ce1fce1bcd10982537d8a8787c4d49a",
       "page_count": 1,
       "region": "FR",
       "is_scanned": false,
@@ -2063,6 +2063,7 @@
         "other_charges": "0.00",
         "discount": "50.00",
         "grand_total": "1305.60",
+        "t_number": null,
         "line_items": [
           {
             "line_number": 1,
@@ -2084,14 +2085,13 @@
             "line_discount_percent": "0",
             "line_total": "180.00"
           }
-        ],
-        "t_number": null
+        ]
       }
     },
     {
       "id": "inv_26",
       "filename": "26_fr_facturx_basicwl_header_only.pdf",
-      "sha256": "2b924e495bb2eb2229eb0b639f9d2bbcbdf3b1f732ba710d51706bb202f4659f",
+      "sha256": "0b3cc6af295a46a435a46d81069c8b232f327231267deb36c1f4706d1dcd5a15",
       "page_count": 1,
       "region": "FR",
       "is_scanned": false,
@@ -2116,6 +2116,7 @@
         "other_charges": "0.00",
         "discount": "0.00",
         "grand_total": "1740.00",
+        "t_number": null,
         "line_items": [
           {
             "line_number": 1,
@@ -2137,8 +2138,7 @@
             "line_discount_percent": "0",
             "line_total": "150.00"
           }
-        ],
-        "t_number": null
+        ]
       }
     },
     {
@@ -2169,6 +2169,7 @@
         "other_charges": "0.00",
         "discount": "0.00",
         "grand_total": "1494.00",
+        "t_number": null,
         "line_items": [
           {
             "line_number": 1,
@@ -2190,14 +2191,13 @@
             "line_discount_percent": "0",
             "line_total": "45.00"
           }
-        ],
-        "t_number": null
+        ]
       }
     },
     {
       "id": "inv_28",
       "filename": "28_fr_facturx_en16931_credit_note_381.pdf",
-      "sha256": "114c0649535706a3f3a4c5e7ee18ea93177426247d8fd5f8705c64d151e4abd1",
+      "sha256": "91ec55f55c78f548b3c0d2a80bf4e2594dd130a50841097240e9a41d55df1bd8",
       "page_count": 1,
       "region": "FR",
       "is_scanned": false,
@@ -2224,6 +2224,7 @@
         "other_charges": "0.00",
         "discount": "0.00",
         "grand_total": "360.00",
+        "t_number": null,
         "line_items": [
           {
             "line_number": 1,
@@ -2235,14 +2236,13 @@
             "line_discount_percent": "0",
             "line_total": "300.00"
           }
-        ],
-        "t_number": null
+        ]
       }
     },
     {
       "id": "inv_29",
       "filename": "29_jp_qis_standard_10pct.pdf",
-      "sha256": "d032ef74cc044e2852584c890ccaccdb22d0c583ff24b06ad7079e9aa3a09faf",
+      "sha256": "01d278061477b791c2e36e84b5c8a1831180d30e74ad75bd3f6f2eb0b8e73f92",
       "page_count": 1,
       "region": "JP",
       "is_scanned": false,
@@ -2267,6 +2267,7 @@
         "other_charges": "0",
         "discount": "0",
         "grand_total": "40700",
+        "t_number": "T8000000000001",
         "line_items": [
           {
             "line_number": 1,
@@ -2288,14 +2289,13 @@
             "line_discount_percent": "0",
             "line_total": "7000"
           }
-        ],
-        "t_number": "T8000000000001"
+        ]
       }
     },
     {
       "id": "inv_30",
       "filename": "30_jp_qis_dual_rate_8_and_10pct.pdf",
-      "sha256": "584fc24fca014aa3d2ed474ba6d0a2b9090b6ad988af8224e80b9865da7fa968",
+      "sha256": "5ee78d76c1b71481880b8dc5fb82ec1f7ec39d68bfaf24c92ca1923a681bba0d",
       "page_count": 1,
       "region": "JP",
       "is_scanned": false,
@@ -2320,6 +2320,7 @@
         "other_charges": "0",
         "discount": "0",
         "grand_total": "32030",
+        "t_number": "T7000000000002",
         "line_items": [
           {
             "line_number": 1,
@@ -2341,14 +2342,13 @@
             "line_discount_percent": "0",
             "line_total": "8500"
           }
-        ],
-        "t_number": "T7000000000002"
+        ]
       }
     },
     {
       "id": "inv_31",
       "filename": "31_jp_qis_dual_rate_rounding_floor.pdf",
-      "sha256": "6daf9fa45324910312f368a1642b492dc841f1dc98654af6c6d565d6a8721f2f",
+      "sha256": "87b3939d9b298e4f77830040cee32ad8b8ff199001d5ff738e0017d950a99668",
       "page_count": 1,
       "region": "JP",
       "is_scanned": false,
@@ -2373,6 +2373,7 @@
         "other_charges": "0",
         "discount": "0",
         "grand_total": "4981",
+        "t_number": "T6000000000003",
         "line_items": [
           {
             "line_number": 1,
@@ -2394,8 +2395,7 @@
             "line_discount_percent": "0",
             "line_total": "1245"
           }
-        ],
-        "t_number": "T6000000000003"
+        ]
       }
     },
     {
@@ -2426,6 +2426,7 @@
         "other_charges": "0",
         "discount": "0",
         "grand_total": "66000",
+        "t_number": "T5000000000004",
         "line_items": [
           {
             "line_number": 1,
@@ -2447,14 +2448,13 @@
             "line_discount_percent": "0",
             "line_total": "12000"
           }
-        ],
-        "t_number": "T5000000000004"
+        ]
       }
     },
     {
       "id": "inv_33",
       "filename": "33_jp_TRAP_half_yen_precision_error.pdf",
-      "sha256": "8cbbdce17946c182b67f653636c60a6be871e5f7350760e27c37970a9b429c6e",
+      "sha256": "72e71c0df2a602f1962307f0ca978168052a3b4f6321ac0c4ca0cc40d3051659",
       "page_count": 1,
       "region": "JP",
       "is_scanned": false,
@@ -2481,6 +2481,7 @@
         "other_charges": "0",
         "discount": "0",
         "grand_total": "18333",
+        "t_number": "T8000000000001",
         "line_items": [
           {
             "line_number": 1,
@@ -2492,14 +2493,13 @@
             "line_discount_percent": "0",
             "line_total": "16666.5"
           }
-        ],
-        "t_number": "T8000000000001"
+        ]
       }
     },
     {
       "id": "inv_34",
       "filename": "34_jp_TRAP_malformed_12digit_t_number.pdf",
-      "sha256": "fa387b0764afbd49415cc97d067b50eeb64abd1663563405e0d7d5cc5b188692",
+      "sha256": "82d26ea1c5bd096dd1199d0afd1647a21fa77f484162a4ea1be977d17dde65df",
       "page_count": 1,
       "region": "JP",
       "is_scanned": false,
@@ -2526,6 +2526,7 @@
         "other_charges": "0",
         "discount": "0",
         "grand_total": "27500",
+        "t_number": "T800000000001",
         "line_items": [
           {
             "line_number": 1,
@@ -2537,14 +2538,13 @@
             "line_discount_percent": "0",
             "line_total": "25000"
           }
-        ],
-        "t_number": "T800000000001"
+        ]
       }
     },
     {
       "id": "inv_35",
       "filename": "35_trap_01cent_line_math_error.pdf",
-      "sha256": "bd9f6418a680e2e636c0c4d4fce01a5075208013d76825654f67f2d24ad4b6d5",
+      "sha256": "cf496f978f402964b99e6f8366f044488f66c65bc501867e91574d7e3f91ea8f",
       "page_count": 1,
       "region": "US",
       "is_scanned": false,
@@ -2571,6 +2571,7 @@
         "other_charges": "0.00",
         "discount": "0.00",
         "grand_total": "350.01",
+        "t_number": null,
         "line_items": [
           {
             "line_number": 1,
@@ -2592,14 +2593,13 @@
             "line_discount_percent": "0",
             "line_total": "50.00"
           }
-        ],
-        "t_number": null
+        ]
       }
     },
     {
       "id": "inv_36",
       "filename": "36_trap_01cent_grand_total_mismatch.pdf",
-      "sha256": "52adaa821bd049b2afb18fd409da89fb156fb30c3e009f0c59ee668f0b3f5f9d",
+      "sha256": "73526304eca8aae3734c6121f52445f4bb85e301100df77cf8b50c2a809a31a3",
       "page_count": 1,
       "region": "US",
       "is_scanned": false,
@@ -2626,6 +2626,7 @@
         "other_charges": "0.00",
         "discount": "0.00",
         "grand_total": "453.61",
+        "t_number": null,
         "line_items": [
           {
             "line_number": 1,
@@ -2637,14 +2638,13 @@
             "line_discount_percent": "0",
             "line_total": "420.00"
           }
-        ],
-        "t_number": null
+        ]
       }
     },
     {
       "id": "inv_37",
       "filename": "37_trap_subtotal_mismatch_dropped_line.pdf",
-      "sha256": "86e1bdc23a76a71e02fe413090a991daf0b8fca38f4b3d1f794909682ef56696",
+      "sha256": "fd6afbf1b3df1b1af4c85460fce1d9cb9203b47d5b972524cba809e4e45eda04",
       "page_count": 1,
       "region": "US",
       "is_scanned": false,
@@ -2671,6 +2671,7 @@
         "other_charges": "0.00",
         "discount": "0.00",
         "grand_total": "440.00",
+        "t_number": null,
         "line_items": [
           {
             "line_number": 1,
@@ -2682,14 +2683,13 @@
             "line_discount_percent": "0",
             "line_total": "300.00"
           }
-        ],
-        "t_number": null
+        ]
       }
     },
     {
       "id": "inv_38",
       "filename": "38_trap_exact_duplicate_of_01.pdf",
-      "sha256": "903ab6f937ee06fbf05b14cfe47c2f2f2141b7652dfc3cfcd1bdea8f37dd431a",
+      "sha256": "8c3ffd92422c6306213a73b9508a605a5de78fc85ab0a6e58f65dc7ad9e82266",
       "page_count": 1,
       "region": "US",
       "is_scanned": false,
@@ -2716,6 +2716,7 @@
         "other_charges": "0.00",
         "discount": "20.00",
         "grand_total": "1142.04",
+        "t_number": null,
         "line_items": [
           {
             "line_number": 1,
@@ -2737,14 +2738,13 @@
             "line_discount_percent": "0",
             "line_total": "500.00"
           }
-        ],
-        "t_number": null
+        ]
       }
     },
     {
       "id": "inv_39",
       "filename": "39_trap_same_invno_conflicting_amount.pdf",
-      "sha256": "6ea95f47a0decec54d9706e82911ca380467742148816072250a60bbb0d97071",
+      "sha256": "feeb979cf3a2c8fc57d577160e7c1fc14cdad50221cacb453df47c85e5c68a97",
       "page_count": 1,
       "region": "US",
       "is_scanned": false,
@@ -2771,6 +2771,7 @@
         "other_charges": "15.00",
         "discount": "0.00",
         "grand_total": "410.00",
+        "t_number": null,
         "line_items": [
           {
             "line_number": 1,
@@ -2792,14 +2793,13 @@
             "line_discount_percent": "0",
             "line_total": "275.00"
           }
-        ],
-        "t_number": null
+        ]
       }
     },
     {
       "id": "inv_40",
       "filename": "40_trap_packing_list_no_prices.pdf",
-      "sha256": "d11bcec072a3e3791afe19a96810258ad1039a857cff44f5470d3cd8b89650e4",
+      "sha256": "f4b52c6981213d2118deb24ed5818704e9d5d365d5061e1821c3ab8b4c1a7747",
       "page_count": 1,
       "region": "US",
       "is_scanned": false,
@@ -2826,6 +2826,7 @@
         "other_charges": "0.00",
         "discount": "0.00",
         "grand_total": "0.00",
+        "t_number": null,
         "line_items": [
           {
             "line_number": 1,
@@ -2847,8 +2848,7 @@
             "line_discount_percent": "0",
             "line_total": "0.00"
           }
-        ],
-        "t_number": null
+        ]
       }
     }
   ]

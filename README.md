@@ -23,7 +23,7 @@ Visual OCR and Vision LLMs read clean layouts fast. Yet a single undetected `$0.
 
 ## Commercial-Grade Visual Diversity
 
-All 40 PDFs render from 6 distinct regional invoice templates. The set includes **13 PDF/A-3 hybrid e-invoices** with embedded CII XML attachments and **4 skewed, stamped scanned-image PDFs**:
+All 40 PDFs render from 6 distinct regional invoice templates. The set includes **13 synthetic embedded-CII test fixtures** (carrying attached ZUGFeRD or Factur-X CII XML streams with EN16931 header tax breakdowns) and **4 skewed, stamped scanned-image PDFs**:
 
 | US Scanned & Stamped (`08`) | German ZUGFeRD EN16931 (`16`) | French Factur-X EN16931 (`23`) | Japan Qualified Invoice (`30`) |
 | :---: | :---: | :---: | :---: |
@@ -96,6 +96,11 @@ We do not publish unverified competitor estimates or mix direct XML parsing into
 | System | Valid XML Invoices Verified | XML Traps Blocked (`21`, `22`, `28`) | LLM Tokens Used | Silent False-Green Rate |
 |---|---:|---:|---:|---:|
 | **InvoiceImport for Google Sheets™** | **9 / 9 (100%)** | **3 / 3 (100%)** | **0** | **0 / 12 (0.00%)** |
+
+Reproduce directly from the committed raw JSON baseline ([`baselines/invoiceimport_track_b_xml_predictions.json`](./baselines/invoiceimport_track_b_xml_predictions.json), 13 embedded-CII fixtures including header-only `BASIC-WL` `inv_25`):
+```bash
+python3 evaluator/run_benchmark.py --predictions baselines/invoiceimport_track_b_xml_predictions.json
+```
 
 Track A full 40-PDF visual-only multi-model runs (with raw prediction JSON, exact model versions, prompts, latency, and per-100-invoice cost) are tracked for `v1.1.0`.
 

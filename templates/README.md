@@ -24,4 +24,4 @@ Prefer offline Microsoft Excel or manual upload? Download [`invoice-audit-templa
 ---
 
 **Want to skip typing invoices by hand?**  
-This template uses the exact column layout of **[InvoiceImport for Google Sheets™](https://invoice.onesmallif.com/?utm_source=github&utm_medium=readme&utm_content=template_readme)** by OneSmallIf Software LLC. Upload up to 50 PDFs, scans, or ZUGFeRD and Factur-X e-invoices in the Google Sheets sidebar with automatic arithmetic checks before saving a single row.
+This template uses the exact column layout of **[InvoiceImport for Google Sheets™](https://invoice.onesmallif.com/?utm_source=github&utm_medium=readme&utm_campaign=p1_benchmark_template&utm_content=template_readme)** by OneSmallIf Software LLC. Upload up to 50 PDFs, scans, or invoice photos in the Google Sheets sidebar with automatic arithmetic checks before saving a single row.

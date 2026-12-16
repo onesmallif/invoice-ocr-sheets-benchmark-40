@@ -170,8 +170,11 @@ def convert_pdf_to_realistic_scan(
 
         import pypdfium2 as pdfium
         from PIL import Image, ImageDraw, ImageFilter, ImageFont
-    except ImportError:
-        return pdf_bytes
+    except ImportError as exc:
+        raise RuntimeError(
+            "pypdfium2 and Pillow are required to rasterize realistic scanned PDFs. "
+            "Install them before regenerating the corpus."
+        ) from exc
 
     rng = random.Random(seed)
     doc = pdfium.PdfDocument(pdf_bytes)
