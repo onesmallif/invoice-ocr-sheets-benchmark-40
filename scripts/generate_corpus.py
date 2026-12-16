@@ -106,6 +106,13 @@ def _build_cii_xml(spec: dict[str, Any], *, profile: str, include_lines: bool = 
     </ram:IncludedSupplyChainTradeLineItem>"""
             )
 
+    tax_cat = "K" if Decimal(spec["tax"]) == 0 else "S"
+    vat_rate = str(spec.get("xml_vat_rate", "19.00"))
+    ac_tax_xml = (
+        f"        <ram:CategoryTradeTax><ram:TypeCode>VAT</ram:TypeCode>"
+        f"<ram:CategoryCode>{tax_cat}</ram:CategoryCode>"
+        f"<ram:RateApplicablePercent>{vat_rate}</ram:RateApplicablePercent></ram:CategoryTradeTax>"
+    )
     ac_parts: list[str] = []
     if Decimal(spec["shipping"]) > 0:
         ac_parts.append(
@@ -113,6 +120,7 @@ def _build_cii_xml(spec: dict[str, Any], *, profile: str, include_lines: bool = 
         <ram:ChargeIndicator><udt:Indicator>true</udt:Indicator></ram:ChargeIndicator>
         <ram:ActualAmount>{spec['shipping']}</ram:ActualAmount>
         <ram:Reason>Versandkosten / Freight</ram:Reason>
+{ac_tax_xml}
       </ram:SpecifiedTradeAllowanceCharge>"""
         )
     if Decimal(spec["other_charges"]) > 0:
@@ -121,6 +129,7 @@ def _build_cii_xml(spec: dict[str, Any], *, profile: str, include_lines: bool = 
         <ram:ChargeIndicator><udt:Indicator>true</udt:Indicator></ram:ChargeIndicator>
         <ram:ActualAmount>{spec['other_charges']}</ram:ActualAmount>
         <ram:Reason>Handling Fee</ram:Reason>
+{ac_tax_xml}
       </ram:SpecifiedTradeAllowanceCharge>"""
         )
     if Decimal(spec["discount"]) > 0:
@@ -129,6 +138,7 @@ def _build_cii_xml(spec: dict[str, Any], *, profile: str, include_lines: bool = 
         <ram:ChargeIndicator><udt:Indicator>false</udt:Indicator></ram:ChargeIndicator>
         <ram:ActualAmount>{spec['discount']}</ram:ActualAmount>
         <ram:Reason>Sondernachlass</ram:Reason>
+{ac_tax_xml}
       </ram:SpecifiedTradeAllowanceCharge>"""
         )
 
@@ -171,6 +181,13 @@ def _build_cii_xml(spec: dict[str, Any], *, profile: str, include_lines: bool = 
     <ram:ApplicableHeaderTradeDelivery/>
     <ram:ApplicableHeaderTradeSettlement>
       <ram:InvoiceCurrencyCode>{ccy}</ram:InvoiceCurrencyCode>
+      <ram:ApplicableTradeTax>
+        <ram:CalculatedAmount>{spec['tax']}</ram:CalculatedAmount>
+        <ram:TypeCode>VAT</ram:TypeCode>
+        <ram:BasisAmount>{tax_basis:.2f}</ram:BasisAmount>
+        <ram:CategoryCode>{tax_cat}</ram:CategoryCode>
+        <ram:RateApplicablePercent>{vat_rate}</ram:RateApplicablePercent>
+      </ram:ApplicableTradeTax>
 {chr(10).join(ac_parts)}
       <ram:SpecifiedTradePaymentTerms>
         <ram:DueDateDateTime>
