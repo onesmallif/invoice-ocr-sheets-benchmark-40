@@ -86,8 +86,11 @@ def _full_invoice_exact_match(payload: dict[str, Any], gt: dict[str, Any]) -> tu
         for f in ("subtotal", "tax", "shipping", "other_charges", "discount", "grand_total")
     )
     t_ok = True
+    pred_t = payload.get("t_number")
     if gt.get("t_number"):
-        t_ok = normalize_key(payload.get("t_number")) == normalize_key(gt["t_number"])
+        t_ok = normalize_key(pred_t) == normalize_key(gt["t_number"])
+    elif pred_t is not None and str(pred_t).strip():
+        t_ok = False
     return (inv_ok and vendor_ok and date_ok and ccy_ok and amounts_ok and lines_ok and t_ok), lines_ok
 
 
@@ -179,11 +182,15 @@ def evaluate(
     native_reported = 0
     native_sfg = 0
 
+    traps_expected_count = 0
     for entry in manifest["invoices"]:
         inv_id = entry["id"]
         gt = entry["ground_truth"]
         expected = entry["expected_verdict"]
         expected_codes = set(entry.get("expected_failure_codes") or [])
+        xml_only_trap = bool(expected_codes) and all(c.startswith("XML_VS_PDF_") for c in expected_codes)
+        if expected != "VERIFIED" and (check_xml_visual or not xml_only_trap):
+            traps_expected_count += 1
 
         if self_test:
             payload = dict(gt)
@@ -215,10 +222,10 @@ def evaluate(
             if (check_xml_visual and entry["has_embedded_xml"])
             else []
         )
-        # Strictly read t_number from evaluated prediction payload (never from manifest!)
+        # Strictly read t_number from evaluated prediction payload (never peek at manifest ground truth!)
         pred_t_number = payload.get("t_number")
         extra_codes = list(xml_codes)
-        if entry["region"] == "JP" and gt.get("t_number") and pred_t_number is None:
+        if entry["region"] == "JP" and pred_t_number is None:
             extra_codes.append("JP_NTA_MISSING_T_NUMBER")
 
         verdict = audit_invoice(
@@ -231,10 +238,18 @@ def evaluate(
             seen_verified.append(payload)
 
         if expected != "VERIFIED":
+            if not check_xml_visual and xml_only_trap:
+                continue
             if verdict.status != "VERIFIED":
                 traps_blocked += 1
+                has_core_fields = bool(
+                    payload.get("vendor_name")
+                    and payload.get("invoice_number")
+                    and payload.get("grand_total") is not None
+                )
                 if expected_codes and expected_codes.issubset(set(verdict.failure_codes)):
-                    traps_exact_reason += 1
+                    if not xml_only_trap or has_core_fields:
+                        traps_exact_reason += 1
             else:
                 silent_false_greens += 1
         else:
@@ -253,7 +268,7 @@ def evaluate(
         mode="self_test (manifest ground truth)" if self_test else "predictions",
         total_invoices=manifest["total_invoices"],
         valid_expected=manifest["verified_expected_count"],
-        traps_expected=manifest["traps_expected_count"],
+        traps_expected=traps_expected_count,
         missing_predictions=missing,
         valid_exact_matches=valid_exact,
         valid_line_items_exact=valid_lines_exact,
