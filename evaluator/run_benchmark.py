@@ -99,23 +99,15 @@ def _extract_raw_cii_xml(pdf_bytes: bytes) -> bytes | None:
 def _extract_visible_pdf_text(pdf_bytes: bytes, xml_bytes: bytes) -> str:
     try:
         import pdfplumber
+    except ImportError as exc:
+        raise RuntimeError(
+            "pdfplumber is required for visible PDF text cross-checking. "
+            "Install dependencies with: pip install -r requirements.txt "
+            "(or pass --no-xml-visual-check for Track A visual-only scoring)."
+        ) from exc
 
-        with pdfplumber.open(io.BytesIO(pdf_bytes)) as pdf:
-            return "\n".join((p.extract_text() or "") for p in pdf.pages)
-    except ImportError:
-        pass
-
-    pdf_no_xml = pdf_bytes.replace(xml_bytes, b"")
-    chunks: list[str] = []
-    for m in re.finditer(rb"stream\r?\n([\s\S]*?)\r?\nendstream", pdf_no_xml):
-        raw_stream = m.group(1)
-        try:
-            body = zlib.decompress(raw_stream)
-        except zlib.error:
-            body = raw_stream
-        for lit in re.findall(rb"\(([^()]*)\)", body):
-            chunks.append(lit.decode("latin-1", errors="ignore"))
-    return " ".join(chunks)
+    with pdfplumber.open(io.BytesIO(pdf_bytes)) as pdf:
+        return "\n".join((p.extract_text() or "") for p in pdf.pages)
 
 
 def _check_embedded_xml_vs_pdf_text(pdf_bytes: bytes) -> list[str]:
