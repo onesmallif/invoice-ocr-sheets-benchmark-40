@@ -32,10 +32,17 @@ Assuming `B` = Vendor_Name, `C` = Invoice_Number (stored as **Plain Text** so le
   IF(COUNTIFS($B$2:B2,B2,$C$2:C2,C2)>1, "INV_NO_CONFLICT", "OK"))
 ```
 
-## 5. European Comma-Decimal Sanitizer (`1.234,56` → `1234.56`)
-Stops Google Sheets from coercing European invoice numbers (`1.07` or `1.234,56`) into calendar dates or un-summable text strings:
+## 5. European Comma-Decimal Sanitizer (`1.234,56` → `1234.56`, keeping `1.07` as `1.07`)
+Safely converts European (`1.234,56`, `2 450,00`, `1,07`) and US (`1,234.56`, `1.07`) text numbers without stripping decimal dots from `1.07`:
 ```excel
-=VALUE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(TRIM(A2)," ",""),".",""),",","."))
+=IF(ISNUMBER(A2), A2, VALUE(
+  IF(AND(ISNUMBER(FIND(",",TRIM(A2))), ISNUMBER(FIND(".",TRIM(A2)))),
+    IF(FIND(",",TRIM(A2))>FIND(".",TRIM(A2)),
+      SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(TRIM(A2)," ",""),".",""),",","."),
+      SUBSTITUTE(SUBSTITUTE(TRIM(A2)," ",""),",","")),
+    IF(ISNUMBER(FIND(",",TRIM(A2))),
+      SUBSTITUTE(SUBSTITUTE(TRIM(A2)," ",""),",","."),
+      SUBSTITUTE(TRIM(A2)," ","")))))
 ```
 
 ## 6. Japan Qualified Invoice System (`T` + 13 Digits) Format Check

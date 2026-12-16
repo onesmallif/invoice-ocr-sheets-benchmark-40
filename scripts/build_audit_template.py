@@ -156,11 +156,12 @@ def build_workbook() -> None:
 
     for idx, row_vals in enumerate(sample_invoices, start=2):
         # Formulas (standard Excel + Google Sheets compatible — no Google-only functions inside .xlsx):
-        # O (Check_Line_Sum): compares SUMIF(Invoice_Line_Items) against Subtotal (or Subtotal+Tax if inclusive)
+        # O (Check_Line_Sum): verifies every line item passes Line_Math_Check AND sum of lines matches Subtotal (+Tax if inclusive)
         f_line = (
             f'=IF(COUNTIF(Invoice_Line_Items!$A$2:$A$500,A{idx})=0,"NO_LINES",'
+            f'IF(COUNTIFS(Invoice_Line_Items!$A$2:$A$500,A{idx},Invoice_Line_Items!$K$2:$K$500,"<>OK")>0,"LINE_MATH_ERR",'
             f'IF(ROUND(ABS(SUMIF(Invoice_Line_Items!$A$2:$A$500,A{idx},Invoice_Line_Items!$J$2:$J$500)'
-            f'-IF(M{idx}="inclusive",G{idx}+H{idx},G{idx}))*100,0)=0,"OK","LINE_SUM_DRIFT"))'
+            f'-IF(M{idx}="inclusive",G{idx}+H{idx},G{idx}))*100,0)=0,"OK","LINE_SUM_DRIFT")))'
         )
         # P (Check_Grand_Total): Subtotal + Tax + Shipping + Other - Discount == Grand_Total (exact 0-cent tolerance)
         f_grand = f'=IF(ROUND(ABS((G{idx}+H{idx}+I{idx}+J{idx}-K{idx})-L{idx})*100,0)=0,"OK","TOTAL_DRIFT")'
@@ -174,10 +175,11 @@ def build_workbook() -> None:
             f'=IF(N{idx}="","N/A",'
             f'IF(AND(LEFT(N{idx},1)="T",LEN(N{idx})=14,ISNUMBER(VALUE(RIGHT(N{idx},13)))),"FORMAT_OK","BAD_T_NUMBER"))'
         )
-        # S (Audit_Status): unified status roll-up
+        # S (Audit_Status): unified status roll-up (explicitly requires 0 line-item math errors!)
         f_status = (
             f'=IF(Q{idx}="DUPLICATE","DUPLICATE",'
-            f'IF(AND(O{idx}="OK",P{idx}="OK",Q{idx}="OK",OR(R{idx}="N/A",R{idx}="FORMAT_OK")),"VERIFIED","NEEDS_REVIEW"))'
+            f'IF(AND(O{idx}="OK",P{idx}="OK",Q{idx}="OK",OR(R{idx}="N/A",R{idx}="FORMAT_OK"),'
+            f'COUNTIFS(Invoice_Line_Items!$A$2:$A$500,A{idx},Invoice_Line_Items!$K$2:$K$500,"<>OK")=0),"VERIFIED","NEEDS_REVIEW"))'
         )
 
         cells: list[tuple[Any, int]] = []
@@ -191,8 +193,9 @@ def build_workbook() -> None:
     for idx in range(len(sample_invoices) + 2, len(sample_invoices) + 17):
         f_line = (
             f'=IF(A{idx}="","",IF(COUNTIF(Invoice_Line_Items!$A$2:$A$500,A{idx})=0,"NO_LINES",'
+            f'IF(COUNTIFS(Invoice_Line_Items!$A$2:$A$500,A{idx},Invoice_Line_Items!$K$2:$K$500,"<>OK")>0,"LINE_MATH_ERR",'
             f'IF(ROUND(ABS(SUMIF(Invoice_Line_Items!$A$2:$A$500,A{idx},Invoice_Line_Items!$J$2:$J$500)'
-            f'-IF(M{idx}="inclusive",G{idx}+H{idx},G{idx}))*100,0)=0,"OK","LINE_SUM_DRIFT")))'
+            f'-IF(M{idx}="inclusive",G{idx}+H{idx},G{idx}))*100,0)=0,"OK","LINE_SUM_DRIFT"))))'
         )
         f_grand = f'=IF(A{idx}="","",IF(ROUND(ABS((G{idx}+H{idx}+I{idx}+J{idx}-K{idx})-L{idx})*100,0)=0,"OK","TOTAL_DRIFT"))'
         f_dup = (
@@ -205,7 +208,8 @@ def build_workbook() -> None:
         )
         f_status = (
             f'=IF(A{idx}="","",IF(Q{idx}="DUPLICATE","DUPLICATE",'
-            f'IF(AND(O{idx}="OK",P{idx}="OK",Q{idx}="OK",OR(R{idx}="N/A",R{idx}="FORMAT_OK")),"VERIFIED","NEEDS_REVIEW")))'
+            f'IF(AND(O{idx}="OK",P{idx}="OK",Q{idx}="OK",OR(R{idx}="N/A",R{idx}="FORMAT_OK"),'
+            f'COUNTIFS(Invoice_Line_Items!$A$2:$A$500,A{idx},Invoice_Line_Items!$K$2:$K$500,"<>OK")=0),"VERIFIED","NEEDS_REVIEW")))'
         )
         blank = [("", 0)] * 14 + [(f_line, 0), (f_grand, 0), (f_dup, 0), (f_jp, 0), (f_status, 0)]
         inv_rows.append(blank)
@@ -251,8 +255,8 @@ def build_workbook() -> None:
         [("DUPLICATE (Exact Repeat Invoice)", 0), ('=COUNTIF(Invoices!S2:S500,"DUPLICATE")', 0), ("Block double payment immediately", 0)],
         [("Line-Item Math Errors", 0), ('=COUNTIF(Invoice_Line_Items!K2:K500,"LINE_MATH_ERR")', 0), ("Check Quantity x Unit_Price - Discount", 0)],
         [("", 0), ("", 0), ("", 0)],
-        [("Skip Manual Typing", 2), ("InvoiceImport for Google Sheets™", 2), ("https://invoice.onesmallif.com/?utm_source=github&utm_medium=template&utm_content=dashboard", 4)],
-        [("Matching Schema", 0), ("100% compatible columns", 0), ("Auto-import PDFs, scans & ZUGFeRD/Factur-X XML into these exact tabs", 0)],
+        [("Skip Manual Typing", 2), ("InvoiceImport for Google Sheets™", 2), ("https://invoice.onesmallif.com/", 4)],
+        [("Matching Schema", 0), ("100% compatible columns", 0), ("Auto-import PDFs, scans, and photos into these exact tabs with math checks", 0)],
     ]
     dash_widths = [38, 28, 62]
 
@@ -274,7 +278,7 @@ def build_workbook() -> None:
 
     inv_cf = """
   <conditionalFormatting sqref="O2:S500">
-    <cfRule type="expression" dxfId="0" priority="1"><formula>OR(O2="NEEDS_REVIEW",O2="TOTAL_DRIFT",O2="LINE_SUM_DRIFT",O2="BAD_T_NUMBER",O2="INV_NO_CONFLICT",O2="NO_LINES")</formula></cfRule>
+    <cfRule type="expression" dxfId="0" priority="1"><formula>OR(O2="NEEDS_REVIEW",O2="TOTAL_DRIFT",O2="LINE_SUM_DRIFT",O2="LINE_MATH_ERR",O2="BAD_T_NUMBER",O2="INV_NO_CONFLICT",O2="NO_LINES")</formula></cfRule>
     <cfRule type="expression" dxfId="1" priority="2"><formula>O2="DUPLICATE"</formula></cfRule>
     <cfRule type="expression" dxfId="2" priority="3"><formula>OR(O2="VERIFIED",O2="OK",O2="FORMAT_OK")</formula></cfRule>
   </conditionalFormatting>

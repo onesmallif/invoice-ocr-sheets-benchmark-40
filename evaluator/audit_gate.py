@@ -54,8 +54,8 @@ def _parse_strict_decimal(raw: Any, field: str, codes: list[str], msgs: list[str
     return val
 
 
-def normalize_key(text: str | None) -> str:
-    return re.sub(r"[^A-Z0-9]+", "", (text or "").upper())
+def normalize_key(text: Any) -> str:
+    return re.sub(r"[^A-Z0-9]+", "", ("" if text is None else str(text)).upper())
 
 
 def verify_jp_t_number_format(raw: str | None) -> tuple[bool, bool]:
