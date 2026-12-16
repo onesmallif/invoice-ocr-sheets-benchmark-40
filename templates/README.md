@@ -18,7 +18,7 @@ Prefer offline Microsoft Excel or manual upload? Download [`invoice-audit-templa
 - **Invoices tab**: Header ledger with live subtotal, grand total, duplicate, and Japan T-Number audit formulas.
 - **Line Items tab**: Line-item breakdown checking quantity times unit price minus discount and rolling up into the header tab.
 - **Exception Dashboard tab**: One-glance count of clean vs. flagged bills before you pay vendors.
-- **Cost Calculator tab**: Enter your client count and monthly invoice volume to compare per-client fees against flat monthly pools (Starter `$29/mo` for 200 invoices, Pro `$79/mo` for 1,000 invoices).
+- **Cost Calculator tab**: Enter your client count and monthly invoice volume to compare per-client fees against flat monthly pools (Starter `$19/mo` for 200 invoices, Pro `$59/mo` for 1,000 invoices, plus optional `$10/100` top-up packs).
 - **[`google-sheets-formulas.md`](./google-sheets-formulas.md)**: Standalone copy-paste formulas including European comma-decimal cleanup.
 
 ---
