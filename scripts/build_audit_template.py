@@ -271,7 +271,7 @@ def build_workbook() -> None:
         [("Pricing Model Comparison (USD / Month)", 2), ("Est. Monthly Cost", 2), ("Basis / Public Anchor", 2)],
         [("Per-Client Practice Floor (e.g. Dext 10-client min @ $20/client)", 0), ("=MAX(10,B3)*20", 3), ("10-client minimum penalizes <10 client practices", 0)],
         [("2x Line-Item Credit Model (e.g. AutoEntry @ $0.22/credit x 2)", 0), ("=B4*2*0.22", 3), ("Line-item extraction consumes 2 credits per invoice", 0)],
-        [("Shared Flat Invoice Pool (Starter $29/300, Pro $79/1,500)", 0), ("=IF(B5<=15,0,IF(B5<=300,29,IF(B5<=1500,79,CEILING(B5/1500,1)*79)))", 3), ("Unlimited client sheets, zero per-client fees (InvoiceImport)", 0)],
+        [("Shared Flat Invoice Pool (Starter $29/200, Pro $79/1,000)", 0), ("=IF(B4<=15,0,IF(B4<=200,29,IF(B4<=1000,79,CEILING(B4/1000,1)*79)))", 3), ("Unlimited client sheets, zero per-client fees (InvoiceImport)", 0)],
         [("Estimated Monthly Savings vs Per-Client Floor", 2), ("=B8-B10", 3), ("Positive = monthly savings kept by your practice", 0)],
     ]
     calc_widths = [54, 18, 54]
