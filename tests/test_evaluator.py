@@ -59,6 +59,15 @@ class EvaluatorIntegrityTests(unittest.TestCase):
         self.assertEqual(score.native_reported_count, 40)
         self.assertEqual(score.native_silent_false_greens, 12)
 
+    def test_jp_mod9_checksum_blocks_invalid_13digit_corporate_t_number(self) -> None:
+        from evaluator.audit_gate import audit_invoice
+
+        jp_valid = copy.deepcopy(next(e["ground_truth"] for e in self.manifest["invoices"] if e["id"] == "inv_29"))
+        # Syntax-valid T+13 but invalid corporate Mod-9 check digit (1 instead of 8)
+        verdict = audit_invoice(jp_valid, t_number="T1000000000001")
+        self.assertEqual(verdict.status, "NEEDS_REVIEW")
+        self.assertIn("JP_NTA_INVALID_CHECKSUM", verdict.failure_codes)
+
 
 if __name__ == "__main__":
     unittest.main()

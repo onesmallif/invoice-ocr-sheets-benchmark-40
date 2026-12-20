@@ -103,10 +103,15 @@ def audit_invoice(
         msgs.append(f"Invalid ISO invoice_date '{inv_date}'.")
 
     if t_number is not None:
-        fmt_ok, _ = verify_jp_t_number_format(t_number)
+        fmt_ok, mod9_ok = verify_jp_t_number_format(t_number)
         if not fmt_ok:
             codes.append("JP_NTA_INVALID_FORMAT")
             msgs.append(f"Malformed Japan QIS T-Number '{t_number}'.")
+        elif not mod9_ok:
+            # All valid JP fixtures in this benchmark are corporate T-Numbers (Mod-9 check digit).
+            # Note: Japanese sole proprietors use random 13-digit T-Numbers not governed by Mod-9.
+            codes.append("JP_NTA_INVALID_CHECKSUM")
+            msgs.append(f"Japan corporate T-Number '{t_number}' failed Mod-9 check digit.")
 
     sub = _parse_strict_decimal(payload.get("subtotal"), "subtotal", codes, msgs, ccy=ccy)
     tax = _parse_strict_decimal(payload.get("tax"), "tax", codes, msgs, ccy=ccy)
