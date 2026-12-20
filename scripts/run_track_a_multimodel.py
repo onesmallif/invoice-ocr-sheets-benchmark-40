@@ -411,7 +411,7 @@ def call_anthropic(
 
 def _is_openai_reasoning_model(model: str) -> bool:
     m = model.strip().lower()
-    return m.startswith(("o1", "o3", "o4", "gpt-5"))
+    return m.startswith(("o1", "o3", "o4", "gpt-5", "gpt-6"))
 
 
 def call_openai(

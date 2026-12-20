@@ -1,0 +1,25 @@
+{
+  "provider": "openai",
+  "model": "gpt-6.3-astra",
+  "started_at": "2026-12-20T03:50:29.471039Z",
+  "finished_at": "2026-12-20T03:52:31.132712Z",
+  "completed_count": 40,
+  "target_count": 40,
+  "error_count": 0,
+  "stopped_early": false,
+  "usage_totals": {
+    "prompt_tokens": 127504,
+    "completion_tokens": 18182,
+    "total_tokens": 145686,
+    "prompt_tokens_details.cached_tokens": 0,
+    "prompt_tokens_details.cache_write_tokens": 127384,
+    "prompt_tokens_details.audio_tokens": 0,
+    "completion_tokens_details.reasoning_tokens": 166,
+    "completion_tokens_details.audio_tokens": 0,
+    "completion_tokens_details.accepted_prediction_tokens": 0,
+    "completion_tokens_details.rejected_prediction_tokens": 0
+  },
+  "p50_latency_ms": 6532,
+  "max_latency_ms": 38805,
+  "predictions_file": "baselines/track_a_openai_gpt-6.3-astra_predictions.json"
+}

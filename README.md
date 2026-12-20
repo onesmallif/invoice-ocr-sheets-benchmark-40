@@ -102,30 +102,33 @@ Reproduce directly from the committed raw JSON baseline ([`baselines/invoiceimpo
 python3 evaluator/run_benchmark.py --predictions baselines/invoiceimport_track_b_xml_predictions.json --subset track-b-xml
 ```
 
-#### Track A (`v1.1.0`): Flagship & Mainstream Vision LLMs Across All 40 PDFs (2026-12-20 UTC)
+#### Track A (`v1.1.0`): 7 Vision LLMs Across 3 Labs on All 40 PDFs (2026-12-20 UTC)
 
-All 5 models were run with the exact same visual-only prompt ([`scripts/run_track_a_multimodel.py`](./scripts/run_track_a_multimodel.py), 144 DPI PNG page images, zero embedded XML hints, zero retries on bad answers). Every prediction JSON and token-usage metadata file is committed under [`baselines/`](./baselines/).
+All 7 models were run with the exact same visual-only prompt ([`scripts/run_track_a_multimodel.py`](./scripts/run_track_a_multimodel.py), 144 DPI PNG page images, zero embedded XML hints, zero retries on bad answers). Every prediction JSON and token-usage metadata file is committed under [`baselines/`](./baselines/).
 
 | Model (Tier) | Valid Full Exact (29) | Line-Items Exact (29) | False Positives (29) | Traps Blocked w/ Full Gate (11) | Gated SFGR (40) | P50 Latency | Observed Failure Modes |
 |---|---:|---:|---:|---:|---:|---:|---|
 | **`claude-opus-5-5`** (Anthropic Flagship) | **29 / 29** | **29 / 29** | **0 / 29** | **11 / 11** | **0 / 40 (0.00%)** | 4.5s | Only model to classify German `Gutschrift (389)` as self-billed `invoice`; still blind to XML-only (`#22`) & cross-batch (`#38`, `#39`) traps without the deterministic gate. |
-| **`claude-sonnet-5-5`** (Anthropic Mainstream) | 28 / 29 | 29 / 29 | 1 / 29 | 11 / 11 | **0 / 40 (0.00%)** | 3.9s | Classified German `Gutschrift (389)` (`#19`) as `credit_note` (see prompt note below). |
-| **`gemini-3.1-pro-preview`** (Google Flagship) | 28 / 29 | 29 / 29 | 1 / 29 | 11 / 11 | **0 / 40 (0.00%)** | 13.4s | Classified German `Gutschrift (389)` (`#19`) as `credit_note` (see prompt note below). |
-| **`gpt-5.4`** (OpenAI Mainstream) | 24 / 29 | 29 / 29 | 4 / 29 | 11 / 11 | **1 / 40 (2.50%)** | 4.6s | Extracted right grand totals on `#03`, `#30`, `#31`, but conflicted header `discount` (`#03`) and `tax_mode` (`#30`, `#31`), triggering R2/R3 math blocks; turned `-` into `–` (`#10`); DE `389` (`#19`). |
-| **`gpt-5.5`** (OpenAI Flagship) | 22 / 29 | 29 / 29 | 1 / 29 | **10 / 11** | **7 / 40 (17.50%)** | 7.3s | **Hallucinated an extra `0` in malformed 12-digit Japan T-Number (`T800000000001` -> `T8000000000001`, silent false green on `#34`)** and replaced ASCII `-` with Unicode en-dash `–` (`U+2013`) in **6 / 29** invoice IDs (`#05`, `#10`, `#11`, `#13`, `#14`, `#26`), breaking exact `VLOOKUP` keys. |
+| **`gpt-6.3-astra`** (OpenAI Flagship) | 28 / 29 | **29 / 29** | 1 / 29 | **11 / 11** | **0 / 40 (0.00%)** | 6.5s | Classified German `Gutschrift (389)` (`#19`) as `credit_note` (see prompt note below). Fixed prior-gen en-dash & T-Number issues; still blind to `#22`, `#38`, `#39` without the gate. |
+| **`claude-sonnet-5-5`** (Anthropic Mainstream) | 28 / 29 | **29 / 29** | 1 / 29 | **11 / 11** | **0 / 40 (0.00%)** | 3.9s | Classified German `Gutschrift (389)` (`#19`) as `credit_note` (see prompt note below). |
+| **`gemini-3.1-pro-preview`** (Google Flagship) | 28 / 29 | **29 / 29** | 1 / 29 | **11 / 11** | **0 / 40 (0.00%)** | 13.4s | Classified German `Gutschrift (389)` (`#19`) as `credit_note` (see prompt note below). |
+| **`gpt-6.2-sol`** (OpenAI Sol Flagship) | 27 / 29 | **29 / 29** | 1 / 29 | **11 / 11** | **1 / 40 (2.50%)** | 6.3s | Replaced ASCII `-` with Unicode en-dash `–` (`U+2013`) in `#03` (`SPS–88421`, breaks exact `VLOOKUP`); DE `389` (`#19`). |
+| **`gpt-5.4`** (OpenAI Prev-Gen) | 24 / 29 | **29 / 29** | 4 / 29 | **11 / 11** | **1 / 40 (2.50%)** | 4.6s | Right grand totals on `#03`, `#30`, `#31`, but conflicted header `discount` (`#03`) and `tax_mode` (`#30`, `#31`), triggering R2/R3 math blocks; `–` in `#10`; DE `389` (`#19`). |
+| **`gpt-5.5`** (OpenAI Prev-Gen) | 22 / 29 | **29 / 29** | 1 / 29 | **10 / 11** | **7 / 40 (17.50%)** | 7.3s | Hallucinated an extra `0` in malformed 12-digit Japan T-Number (`T800000000001` -> `T8000000000001` on `#34`) and replaced `-` with `–` (`U+2013`) in 6 / 29 invoice IDs (`#05`, `#10`, `#11`, `#13`, `#14`, `#26`). |
 
-> **Prompt Confound Note (`#19`)**: Line 98 of [`scripts/run_track_a_multimodel.py`](./scripts/run_track_a_multimodel.py) listed `Gutschrift` among credit-note examples (`Avoir / Gutschrift / Credit Note`). Under German tax law (UStG § 14), `Gutschrift` (UN/CEFACT code `389`) is a valid self-billed invoice, not a credit note (`381`). That prompt wording likely contributed to 4 of 5 models tagging `#19` as `credit_note`; we keep the committed prompt unmodified so all 5 runs stay 100% reproducible, and report the confound transparently here.
+> **Prompt Confound Note (`#19`)**: Line 98 of [`scripts/run_track_a_multimodel.py`](./scripts/run_track_a_multimodel.py) listed `Gutschrift` among credit-note examples (`Avoir / Gutschrift / Credit Note`). Under German tax law (UStG § 14), `Gutschrift` (UN/CEFACT code `389`) is a valid self-billed invoice, not a credit note (`381`). That prompt wording likely contributed to 6 of 7 models tagging `#19` as `credit_note`; we keep the committed prompt unmodified so all 7 runs stay 100% reproducible, and report the confound transparently here.
 
-**4 Concrete Takeaways from the 200-Call Run:**
-1. **Clean line-item OCR is solved at flagship tier**: all 5 models hit **29 / 29 (100%)** on line-item numbers.
-2. **Visual VLMs still silently corrupt identifiers**: even when told never to fix malformed tax IDs, `gpt-5.5` visually miscounted 10 zeros as 11 zeros on `#34` (`T800000000001` -> `T8000000000001`), turning an invalid Japan invoice into a valid-looking 13-digit T-Number, and turned ASCII `-` into Unicode `–` in 6 of 29 invoice numbers (`#05`, `#10`, `#11`, `#13`, `#14`, `#26`).
-3. **Deterministic math gates catch live model field conflicts**: `gpt-5.4` read the right grand totals on `#03`, `#30`, and `#31`, yet mis-extracted header `discount` (`#03`) and `tax_mode` (`#30`, `#31`), and deterministic R2/R3 math checks blocked all 3 before inconsistent rows could enter a sheet.
-4. **3 of 11 traps (27%) are structurally invisible to any stateless visual LLM**: `#22` (embedded ZUGFeRD XML invoice number disagrees with clean PDF image), `#38` (exact duplicate across files), and `#39` (same invoice number with a conflicting amount) cannot be caught from a single-page image call alone.
+**4 Concrete Takeaways from the 280-Call Run:**
+1. **Clean line-item OCR is solved at frontier tier**: all 7 models hit **29 / 29 (100%)** on line-item numbers, and the top 4 (`claude-opus-5-5`, `gpt-6.3-astra`, `claude-sonnet-5-5`, `gemini-3.1-pro-preview`) all reach **0.00% Gated SFGR** when paired with the deterministic gate.
+2. **Even current Sol and prior-gen models still slip silent identifier or math-field bugs**: `gpt-6.2-sol` turned ASCII `-` into Unicode `–` on `#03` (`SPS–88421`), `gpt-5.4` conflicted header `discount` and `tax_mode` on `#03`, `#30`, `#31` (all 3 caught by deterministic R2/R3 math checks), and `gpt-5.5` visually miscounted 10 zeros as 11 on `#34` plus mutated 6 / 29 hyphens.
+3. **3 of 11 traps (27%) are structurally invisible to any stateless visual LLM**: even `claude-opus-5-5` and `gpt-6.3-astra` cannot catch `#22` (embedded ZUGFeRD XML disagrees with visible PDF), `#38` (duplicate invoice across files), or `#39` (same invoice number with conflicting amount) from a single-page image call alone.
+4. **Why deterministic gate + self-heal retry beats blind frontier OCR on unit economics**: pairing a fast low-cost extractor with deterministic R1–R5 math checks and bounded 1-shot retry catches AI slips before they touch Google Sheets at a fraction of frontier VLM token cost.
 
 Reproduce any row locally against the committed raw JSON files:
 ```bash
 python3 evaluator/run_benchmark.py --predictions baselines/track_a_anthropic_claude-opus-5-5_predictions.json
-python3 evaluator/run_benchmark.py --predictions baselines/track_a_openai_gpt-5.5_predictions.json
+python3 evaluator/run_benchmark.py --predictions baselines/track_a_openai_gpt-6.3-astra_predictions.json
+python3 evaluator/run_benchmark.py --predictions baselines/track_a_openai_gpt-6.2-sol_predictions.json
 python3 evaluator/run_benchmark.py --predictions baselines/track_a_vertex_gemini-3.1-pro-preview_predictions.json
 ```
 
