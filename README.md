@@ -1,13 +1,13 @@
 # Can Your Invoice Pipeline Beat a 40-Invoice Accounting Audit?
 
 **40 commercial-grade synthetic invoices. 7 countries. 11 accounting traps.**  
-An open, reproducible benchmark testing how **ordinary-user prompts**, **prompt-engineered API pipelines**, **autonomous coding agents**, and **[InvoiceImport for Google Sheets™](https://invoice.onesmallif.com/?utm_source=github&utm_medium=readme&utm_content=hero_brand)** perform before bad numbers reach your spreadsheet.
+An open, reproducible benchmark testing how **ordinary-user prompts**, **prompt-engineered API pipelines**, **autonomous coding agents**, and **[InvoiceImport for Google Sheets™](https://invoice.onesmallif.com/)** perform before bad numbers reach your spreadsheet.
 
 - **[Copy the Free Google Sheets™ Invoice Audit Template](https://docs.google.com/spreadsheets/d/1U7lNbaljre0F-g5C7KugLqrL6_RzCDmfcxApA2Ehxgk/copy)**: opens directly in your Google Drive, or download the offline Excel file in [`templates/`](./templates/README.md).
 - **[Browse All 40 Synthetic Test PDFs (`pdfs/`)](./pdfs/)**: US, UK, AU, CA, Germany ZUGFeRD, France Factur-X, and Japan Qualified Invoices.
 - **[Inspect Every Committed Baseline (`baselines/v1.2.0/`)](./baselines/v1.2.0/)**: raw JSON predictions, latency, and token metadata for every tier.
 
-Maintained by **OneSmallIf Software LLC**, maker of **[InvoiceImport for Google Sheets™](https://invoice.onesmallif.com/?utm_source=github&utm_medium=readme&utm_content=hero_brand)** | [Google Workspace Marketplace](https://workspace.google.com/marketplace/app/invoiceimport/429652847006) | [YouTube Demos](https://www.youtube.com/@OneSmallIfSoftware)
+Maintained by **OneSmallIf Software LLC**, maker of **[InvoiceImport for Google Sheets™](https://invoice.onesmallif.com/)** | [Full Benchmark Write-up](https://invoice.onesmallif.com/benchmark) | [Google Workspace Marketplace](https://workspace.google.com/marketplace/app/invoiceimport/429652847006) | [YouTube Demos](https://www.youtube.com/@OneSmallIfSoftware)
 
 ---
 
