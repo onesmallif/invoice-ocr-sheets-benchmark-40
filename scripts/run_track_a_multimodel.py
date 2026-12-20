@@ -2,29 +2,25 @@
 """Track A visual-only multi-model benchmark runner for invoice-ocr-sheets-benchmark-40.
 
 Supports:
-- ``--provider vertex`` (strictly compliant with ai-exec-root KEYED_RUN_VERTEX.md:
-  official Vertex Express endpoint, x-goog-api-key header only, consumer/purpose labels,
-  whitelisted models only, zero audio inputs, append-only KEYED_RUN_USAGE_FILE logging,
-  4xx skip / 5xx null rules, and clean SIGTERM handling).
+- ``--provider vertex`` (Vertex AI Express official endpoint via GOOGLE_API_KEY in the
+  x-goog-api-key header, visual-only PNG inputs, optional append-only JSONL usage ledger via
+  KEYED_RUN_USAGE_FILE, and clean SIGTERM checkpointing).
 - ``--provider anthropic`` (Anthropic Messages API via ANTHROPIC_API_KEY + optional ANTHROPIC_BASE_URL;
   uses official ``anthropic`` SDK when installed, otherwise zero-dep urllib honoring ANTHROPIC_BASE_URL).
 - ``--provider openai`` (OpenAI Chat Completions API via OPENAI_API_KEY + optional OPENAI_BASE_URL;
   uses official ``openai`` SDK when installed, otherwise zero-dep urllib honoring OPENAI_BASE_URL).
 
-Usage (Vertex via ai-exec-root keyed-run.sh — run in human terminal):
-  /Users/glm/Desktop/ai-exec-root/scripts/keyed-run.sh --vertex --max-usd 5 \
-    --who agy-p1-invoice-bench -- \
-    /Users/glm/Desktop/onesmallif-workspace-addons/invoice-to-sheets/.venv/bin/python \
-    scripts/run_track_a_multimodel.py --provider vertex --model gemini-2.5-flash-lite
+Usage (Vertex AI Express — requires GOOGLE_API_KEY):
+  <python> scripts/run_track_a_multimodel.py \
+    --run vertex:gemini-3.1-pro-preview --workers 3
 
-Usage (Anthropic + OpenAI via ai-exec-root keyed-run.sh — single command, run in human terminal):
-  /Users/glm/Desktop/ai-exec-root/scripts/keyed-run.sh --anthropic --openai --who agy-p1 -- \
-    /Users/glm/Desktop/onesmallif-workspace-addons/invoice-to-sheets/.venv/bin/python \
-    scripts/run_track_a_multimodel.py \
-    --run anthropic:claude-sonnet-4-5-20250929 --run openai:gpt-4o
+Usage (Anthropic + OpenAI — requires ANTHROPIC_API_KEY / OPENAI_API_KEY):
+  <python> scripts/run_track_a_multimodel.py \
+    --run anthropic:claude-opus-5-5 --run anthropic:claude-sonnet-5-5 \
+    --run openai:gpt-5.5 --run openai:gpt-5.4 --workers 3
 
 Dry-run verification ($0 spend, verifies all 40 PDFs render to PNG & checks usage logger):
-  python3 scripts/run_track_a_multimodel.py --provider vertex --model gemini-2.5-flash-lite --dry-run
+  python3 scripts/run_track_a_multimodel.py --provider vertex --model gemini-3.1-pro-preview --dry-run
 """
 
 from __future__ import annotations
@@ -51,7 +47,7 @@ MANIFEST_PATH = ROOT / "ground_truth" / "manifest.json"
 PDFS_DIR = ROOT / "pdfs"
 BASELINES_DIR = ROOT / "baselines"
 
-# Strict allowlist per ai-exec-root KEYED_RUN_VERTEX.md §3
+# Supported Vertex AI Express model allowlist
 VERTEX_ALLOWED_MODELS = frozenset(
     {
         "gemini-3.1-pro-preview",
@@ -150,9 +146,9 @@ def format_vertex_usage_line(
     complete: bool,
     response_id: str | None = None,
 ) -> bytes:
-    """Build ONE strict KEYED_RUN_VERTEX.md §4 usage JSONL record (<=8192 bytes, exact allowed keys)."""
+    """Build ONE compact usage JSONL record (<=8192 bytes, fixed schema)."""
     if not _CALL_ID_RE.match(call_id):
-        raise ValueError(f"Invalid call_id for keyed-run: {call_id!r}")
+        raise ValueError(f"Invalid call_id: {call_id!r}")
     if model not in VERTEX_ALLOWED_MODELS:
         raise ValueError(f"Model {model!r} is not in VERTEX_ALLOWED_MODELS")
     record: dict[str, Any] = {
@@ -166,7 +162,7 @@ def format_vertex_usage_line(
         record["response_id"] = response_id
     raw = (json.dumps(record, separators=(",", ":"), ensure_ascii=False) + "\n").encode("utf-8")
     if len(raw) > 8192:
-        raise ValueError(f"Usage line exceeds 8192-byte keyed-run cap ({len(raw)} bytes)")
+        raise ValueError(f"Usage line exceeds 8192-byte cap ({len(raw)} bytes)")
     return raw
 
 
@@ -198,14 +194,14 @@ def call_vertex_express(
     call_id: str,
     timeout_s: float = 90.0,
 ) -> tuple[dict[str, Any] | None, dict[str, Any] | None, str | None]:
-    """Invoke Vertex AI Express official endpoint following KEYED_RUN_VERTEX.md §2-§4 strictly."""
+    """Invoke Vertex AI Express official endpoint (x-goog-api-key header, visual PNG inputs)."""
     if model not in VERTEX_ALLOWED_MODELS:
         raise ValueError(
             f"Unsupported Vertex model {model!r}; allowed: {sorted(VERTEX_ALLOWED_MODELS)}"
         )
     api_key = os.environ.get("GOOGLE_API_KEY", "").strip()
     if not api_key:
-        raise RuntimeError("GOOGLE_API_KEY not set. Launch via ai-exec-root/scripts/keyed-run.sh --vertex.")
+        raise RuntimeError("GOOGLE_API_KEY not set in environment.")
     usage_file = os.environ.get("KEYED_RUN_USAGE_FILE", "").strip() or None
 
     url = f"https://aiplatform.googleapis.com/v1/publishers/google/models/{model}:generateContent"
@@ -243,7 +239,7 @@ def call_vertex_express(
         data = json.loads(raw_resp)
     except urllib.error.HTTPError as exc:
         if 400 <= exc.code < 500:
-            # Per KEYED_RUN_VERTEX.md §4: definite 4xx is NOT logged to usage file.
+            # Definite 4xx errors are rejected unbilled and not logged to the usage file.
             return None, None, f"HTTP_{exc.code}"
         # 5xx: MUST write usage_metadata=null, complete=false!
         append_vertex_usage_line(
