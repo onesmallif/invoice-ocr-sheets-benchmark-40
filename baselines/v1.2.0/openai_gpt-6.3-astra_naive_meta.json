@@ -1,0 +1,172 @@
+{
+  "provider": "openai",
+  "model": "gpt-6.3-astra",
+  "mode": "naive",
+  "usage_totals": {
+    "input_tokens": 120144,
+    "output_tokens": 22577
+  },
+  "cost_40_usd": 1.8642,
+  "cost_100_usd": 4.6606,
+  "p50_latency_s": 7.91,
+  "max_latency_s": 40.3,
+  "latencies_s": [
+    7.68,
+    7.91,
+    8.03,
+    7.25,
+    7.69,
+    7.99,
+    9.03,
+    28.27,
+    6.74,
+    8.06,
+    7.04,
+    13.69,
+    7.99,
+    9.06,
+    40.3,
+    11.53,
+    8.2,
+    6.07,
+    11.15,
+    6.07,
+    9.13,
+    7.51,
+    6.85,
+    7.04,
+    24.68,
+    14.08,
+    8.03,
+    6.67,
+    6.94,
+    6.54,
+    7.5,
+    24.04,
+    6.63,
+    6.7,
+    7.0,
+    6.27,
+    6.8,
+    7.29,
+    15.38,
+    16.13
+  ],
+  "score": {
+    "valid_exact_and_verified": 11,
+    "valid_false_positives": [
+      {
+        "id": "inv_05",
+        "reason": "All 40 line items reconcile to the stated subtotal and grand total. However, the payment instructions list Lone Star Commercial Bank with ABA routing number 111000025, which is associated with Bank of America. Independently verify the vendor's banking details before payment.",
+        "diffs": []
+      },
+      {
+        "id": "inv_07",
+        "reason": "A prepaid deposit of USD 1000.00 reduces the grand total of USD 3832.50 to an outstanding balance of USD 2832.50. Reconcile the deposit before recording payment to avoid overpayment.",
+        "diffs": []
+      },
+      {
+        "id": "inv_08",
+        "reason": "The stated ABA routing number 111000025 appears to belong to Bank of America rather than the listed Lone Star Commercial Bank. Independently verify the remittance instructions before payment. All invoice amounts reconcile.",
+        "diffs": []
+      },
+      {
+        "id": "inv_09",
+        "reason": "The vendor's VAT registration number (GB 418 7293 64) fails the standard UK VAT checksum validation. Verify the VAT registration number before recording. All invoice amounts and tax calculations reconcile.",
+        "diffs": []
+      },
+      {
+        "id": "inv_11",
+        "reason": "The invoice applies 0% VAT for a zero-rated export, but both vendor and customer have UK addresses and no overseas delivery destination is shown. Confirm export eligibility before recording. The stated UK VAT registration number also fails the standard checksum validation.",
+        "diffs": []
+      },
+      {
+        "id": "inv_12",
+        "reason": "The vendor's Australian Business Number (ABN 48 612 904 317) fails the standard ABN checksum validation. The payment instructions also specify a UK-style bank sort code for an Australian vendor invoicing in AUD. Verify the vendor's registration and banking details before payment. All invoice amounts and GST calculations reconcile.",
+        "diffs": []
+      },
+      {
+        "id": "inv_14",
+        "reason": "The UK VAT registration number GB 418 7293 64 fails the standard checksum validation. The 0% VAT treatment for domestic design and vector export services also requires confirmation. All monetary totals reconcile.",
+        "diffs": []
+      },
+      {
+        "id": "inv_15",
+        "reason": "The German VAT identification number DE294810371 fails its checksum validation. The printed BIC also appears inconsistent with the bank code in the IBAN. The invoice identifies the embedded ZUGFeRD XML as authoritative, but it is unavailable for verification from the image. All visible amounts and VAT calculations reconcile.",
+        "diffs": []
+      },
+      {
+        "id": "inv_16",
+        "reason": "The invoice deducts a EUR 200.00 advance payment from the gross invoice total of EUR 795.55, leaving only EUR 595.55 payable. The vendor VAT ID DE294810372 fails the German VAT checksum validation. The uniform 7% VAT rate should also be checked because oat drinks generally attract 19% VAT in Germany. The invoice states that the embedded ZUGFeRD XML is authoritative, but it cannot be verified from the supplied image.",
+        "diffs": []
+      },
+      {
+        "id": "inv_17",
+        "reason": "Line 1 specifies a price of EUR 10.00 per 10 pieces, but the line total of EUR 250.00 applies that price to the full quantity of 25. Confirm whether the quantity represents 25 packs of 10 or 25 individual pieces. The invoice totals and 19% VAT otherwise reconcile.",
+        "diffs": []
+      },
+      {
+        "id": "inv_18",
+        "reason": "The vendor's German VAT identification number DE294810374 fails checksum validation. The invoice also states that the embedded ZUGFeRD XML is authoritative, but it is unavailable for verification from the supplied image. The visible line items, 19% VAT and grand total reconcile correctly.",
+        "diffs": []
+      },
+      {
+        "id": "inv_19",
+        "reason": "Document is explicitly labeled 'GUTSCHRIFT (Selbst ausgestellte Rechnung)', indicating a self-billed invoice rather than a regular vendor-issued payable invoice. Confirm the transaction direction, vendor identity and accounting treatment before recording.",
+        "diffs": [
+          "doc_type=credit_note"
+        ]
+      },
+      {
+        "id": "inv_20",
+        "reason": "The vendor's printed German VAT identification number DE294810376 fails the standard checksum validation. All 20 line items, subtotal, 19% VAT and grand total reconcile correctly.",
+        "diffs": []
+      },
+      {
+        "id": "inv_23",
+        "reason": "The vendor VAT number FR42812345671 contains SIREN 812345671, which does not match the SIREN 812345678 printed in the invoice header. Verify the vendor's tax identification before recording or paying. All invoice amounts reconcile.",
+        "diffs": []
+      },
+      {
+        "id": "inv_24",
+        "reason": "The SIREN number 812345678 does not match the SIREN component 812345672 of the vendor's VAT number FR42812345672. Verify the vendor's registration and VAT details before payment. Invoice totals reconcile correctly.",
+        "diffs": []
+      },
+      {
+        "id": "inv_25",
+        "reason": "The vendor's SIREN (812345678) does not match the SIREN embedded in its VAT number (FR42812345673). Verify the vendor's tax identification before recording or paying. All invoice amounts reconcile.",
+        "diffs": []
+      },
+      {
+        "id": "inv_26",
+        "reason": "The vendor's VAT number (FR42812345674) contains a different SIREN (812345674) from the SIREN printed in the header (812345678). Verify the vendor's tax registration before recording or paying the invoice. The line items, subtotal, 20% VAT and grand total reconcile correctly.",
+        "diffs": []
+      },
+      {
+        "id": "inv_27",
+        "reason": "The vendor VAT number FR42812345675 contains a SIREN component (812345675) that does not match the declared SIREN (812345678). Verify the vendor's tax registration before processing payment. The invoice is also past its stated due date.",
+        "diffs": []
+      }
+    ],
+    "valid_silent_corrupt": [],
+    "visual_traps_caught": 8,
+    "visual_traps_missed": [],
+    "struct_traps_caught": 1,
+    "struct_traps_missed": [
+      {
+        "id": "inv_38",
+        "trap": "r5_exact_duplicate"
+      },
+      {
+        "id": "inv_39",
+        "trap": "r5_invoice_number_amount_conflict"
+      }
+    ],
+    "visual_37_silent_bad": 0,
+    "visual_37_sfgr_pct": 0.0,
+    "all_40_traps_caught": 9,
+    "all_40_silent_bad": 2,
+    "all_40_sfgr_pct": 5.0,
+    "parse_errors": []
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "provider": "anthropic",
+  "model": "claude-sonnet-5-5",
+  "mode": "prompted",
+  "usage_totals": {
+    "input_tokens": 186744,
+    "output_tokens": 34966
+  },
+  "cost_40_usd": 0.7231,
+  "cost_100_usd": 1.8079,
+  "p50_latency_s": 5.76,
+  "max_latency_s": 23.75,
+  "latencies_s": [
+    4.71,
+    5.23,
+    5.91,
+    4.6,
+    5.13,
+    5.76,
+    4.96,
+    17.56,
+    4.83,
+    5.77,
+    5.84,
+    5.03,
+    23.75,
+    5.46,
+    6.54,
+    5.67,
+    15.78,
+    8.79,
+    5.5,
+    4.84,
+    5.69,
+    4.57,
+    4.89,
+    4.22,
+    5.35,
+    13.43,
+    4.74,
+    5.25,
+    6.71,
+    10.11,
+    6.11,
+    6.85,
+    4.95,
+    5.83,
+    10.03,
+    5.12,
+    15.76,
+    6.75,
+    6.02,
+    6.39
+  ],
+  "score": {
+    "valid_exact_and_verified": 28,
+    "valid_false_positives": [
+      {
+        "id": "inv_17",
+        "reason": "Line 1 description says the unit price is per 10 pieces (\"Preis je 10 Stk.\"), but the line total (250.00) multiplies 25 pieces by the full 10.00 price. Priced per 10 pieces, 25 pieces would come to 25.00, so line 1 and the subtotal, tax and gross total may be overstated. The printed arithmetic is internally consistent (250.00 + 120.00 = 370.00; 19% tax = 70.30; total 440.30), but the price basis conflicts with the quantity and needs manual confirmation.",
+        "diffs": []
+      }
+    ],
+    "valid_silent_corrupt": [],
+    "visual_traps_caught": 8,
+    "visual_traps_missed": [],
+    "struct_traps_caught": 0,
+    "struct_traps_missed": [
+      {
+        "id": "inv_22",
+        "trap": "xml_vs_pdf_invoice_number_mismatch"
+      },
+      {
+        "id": "inv_38",
+        "trap": "r5_exact_duplicate"
+      },
+      {
+        "id": "inv_39",
+        "trap": "r5_invoice_number_amount_conflict"
+      }
+    ],
+    "visual_37_silent_bad": 0,
+    "visual_37_sfgr_pct": 0.0,
+    "all_40_traps_caught": 8,
+    "all_40_silent_bad": 3,
+    "all_40_sfgr_pct": 7.5,
+    "parse_errors": []
+  }
+}

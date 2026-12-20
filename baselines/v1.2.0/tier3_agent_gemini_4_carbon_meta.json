@@ -1,0 +1,14 @@
+{
+  "tier": "tier3_zero_context_agent",
+  "model": "gemini-4-carbon-high",
+  "status": "SUCCESS",
+  "duration_seconds": 920.89,
+  "usage": {
+    "input_tokens": 224662,
+    "output_tokens": 91454,
+    "thinking_tokens": 63731,
+    "cache_read_tokens": 1699089,
+    "total_tokens": 316116
+  },
+  "note": "Evaluated on 40 blind neutral-filename PDFs (invoice_01.pdf..invoice_40.pdf) in an isolated workspace with Python/Bash tools and zero hints about traps."
+}

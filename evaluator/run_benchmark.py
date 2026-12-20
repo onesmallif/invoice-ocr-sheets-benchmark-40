@@ -338,7 +338,7 @@ def main() -> int:
     )
 
     label = args.predictions.name if args.predictions else score.mode
-    print(f"Benchmark: invoice-ocr-sheets-benchmark-40 v1.0.0 ({label})")
+    print(f"Benchmark: invoice-ocr-sheets-benchmark-40 v1.2.0 ({label})")
     print(f"  Missing Predictions:                 {score.missing_predictions}/{score.total_invoices}")
     print(f"  Valid Invoices Full Exact-Match:     {score.valid_exact_matches}/{score.valid_expected}")
     print(f"  Valid Invoices Line-Items Exact:     {score.valid_line_items_exact}/{score.valid_expected}")

@@ -1,6 +1,6 @@
 {
   "benchmark_name": "invoice-ocr-sheets-benchmark-40",
-  "version": "1.0.0",
+  "version": "1.2.0",
   "license": "MIT",
   "maintainer": "InvoiceImport for Google Sheets (OneSmallIf Software LLC)",
   "total_invoices": 40,
@@ -12,7 +12,7 @@
     {
       "id": "inv_01",
       "filename": "01_us_standard_services.pdf",
-      "sha256": "967f053a7b4bbf03c3ff7080697a1599f2198292d50722a34b372ff108e00eba",
+      "sha256": "630f79785d08940844ffbdae870f0c70e3e72525d1f1feb2e740686cffe27adb",
       "page_count": 1,
       "region": "US",
       "is_scanned": false,
@@ -26,7 +26,7 @@
       "ground_truth": {
         "document_type": "invoice",
         "tax_mode": "exclusive",
-        "vendor_name": "Northwind Test Logistics LLC",
+        "vendor_name": "Northwind Freight Logistics LLC",
         "invoice_number": "000412",
         "invoice_date": "2026-08-05",
         "due_date": "2026-09-04",
@@ -65,7 +65,7 @@
     {
       "id": "inv_02",
       "filename": "02_us_fractional_qty_3dec.pdf",
-      "sha256": "61e9eedc8730f1adb94376396275ea59cbc0dd9a64ed103d8f17317858e09611",
+      "sha256": "d5e72ee82c5072ce662e863b5b9a8e09ff82f7d0a382d91c19260f3ae4829d74",
       "page_count": 1,
       "region": "US",
       "is_scanned": false,
@@ -79,7 +79,7 @@
       "ground_truth": {
         "document_type": "invoice",
         "tax_mode": "exclusive",
-        "vendor_name": "Cascade Example Cloud Inc",
+        "vendor_name": "Cascade Cloud Hosting Inc",
         "invoice_number": "CCH-2026-109",
         "invoice_date": "2026-08-10",
         "due_date": "2026-08-25",
@@ -118,7 +118,7 @@
     {
       "id": "inv_03",
       "filename": "03_us_line_discounts_and_shipping.pdf",
-      "sha256": "49ead9d384c4ef3cd68e00fdf96af61c40ba4326f483026f9bf15acc7d1b4394",
+      "sha256": "62c5ecb113f0dc26ebbdbc786129b524230a4f6875ff0140159e90c981fa13d8",
       "page_count": 1,
       "region": "US",
       "is_scanned": false,
@@ -132,7 +132,7 @@
       "ground_truth": {
         "document_type": "invoice",
         "tax_mode": "exclusive",
-        "vendor_name": "Sierra Sample Packaging Co",
+        "vendor_name": "Sierra Packaging Supply Co",
         "invoice_number": "SPS-88421",
         "invoice_date": "2026-08-12",
         "due_date": "2026-09-11",
@@ -171,7 +171,7 @@
     {
       "id": "inv_04",
       "filename": "04_us_multipage_2p_26_lines.pdf",
-      "sha256": "c3e5ddb8ae3b3a58aa8d3d93a64bd5f0cb7bb47ea6e193468ea501a7db32fbbd",
+      "sha256": "af0b282874a846454fbbf5f37e2e20ab046240009b14f36de235859842009ae7",
       "page_count": 2,
       "region": "US",
       "is_scanned": false,
@@ -185,7 +185,7 @@
       "ground_truth": {
         "document_type": "invoice",
         "tax_mode": "exclusive",
-        "vendor_name": "Midwest Example Parts Corp",
+        "vendor_name": "Midwest Industrial Parts Corp",
         "invoice_number": "MWP-2026-7710",
         "invoice_date": "2026-08-14",
         "due_date": "2026-09-13",
@@ -464,7 +464,7 @@
     {
       "id": "inv_05",
       "filename": "05_us_multipage_3p_40_lines.pdf",
-      "sha256": "d5f593cca6e6c6e6c0482b3899983f74518a8e92a8c3f922a8e4cbfcae615d08",
+      "sha256": "cb14a4923a3280bd52716c1f7d40e7081ecc5889d0768d98f63c76faacfdc369",
       "page_count": 3,
       "region": "US",
       "is_scanned": false,
@@ -478,7 +478,7 @@
       "ground_truth": {
         "document_type": "invoice",
         "tax_mode": "exclusive",
-        "vendor_name": "Apex Demo Distributors LLC",
+        "vendor_name": "Apex Regional Distributors LLC",
         "invoice_number": "ARD-90512",
         "invoice_date": "2026-08-18",
         "due_date": "2026-09-17",
@@ -897,7 +897,7 @@
     {
       "id": "inv_06",
       "filename": "06_us_zero_tax_b2b_resale.pdf",
-      "sha256": "db1c776da4e2a3ef6cd6c7b247534b6b66ed399e7d9c0225931e3d5905af3b1e",
+      "sha256": "eb5ebb4b2d292002fee212ce707539988276f9de607d08d47baa664708d1a873",
       "page_count": 1,
       "region": "US",
       "is_scanned": false,
@@ -911,7 +911,7 @@
       "ground_truth": {
         "document_type": "invoice",
         "tax_mode": "exclusive",
-        "vendor_name": "Summit Test Electronics LLC",
+        "vendor_name": "Summit Micro Electronics LLC",
         "invoice_number": "0098412",
         "invoice_date": "2026-08-19",
         "due_date": "2026-09-18",
@@ -950,7 +950,7 @@
     {
       "id": "inv_07",
       "filename": "07_us_prepaid_deposit_balance_due.pdf",
-      "sha256": "3876018689874a1306df6835fe2b9d6c7bcdc0dee67cf2dbdfeeef1177dfaa85",
+      "sha256": "1aaae9cce88af0eb78757dc7c1e35e15f1d0fb5922e57768fea288ef646336db",
       "page_count": 1,
       "region": "US",
       "is_scanned": false,
@@ -964,7 +964,7 @@
       "ground_truth": {
         "document_type": "invoice",
         "tax_mode": "exclusive",
-        "vendor_name": "Beacon Sample Builders LLC",
+        "vendor_name": "Beacon Commercial Builders LLC",
         "invoice_number": "BCS-4410",
         "invoice_date": "2026-08-21",
         "due_date": "2026-09-20",
@@ -1003,7 +1003,7 @@
     {
       "id": "inv_08",
       "filename": "08_us_scanned_stamped_freight.pdf",
-      "sha256": "7c273fda19b014e1f8310c1a2ff53daa369c02d73eae7ced2a48c187cef8cfbb",
+      "sha256": "8ef8be7b3a4502e33079f7bc37e4c5fc412789e55b4447d24c33189009912ef0",
       "page_count": 1,
       "region": "US",
       "is_scanned": true,
@@ -1017,7 +1017,7 @@
       "ground_truth": {
         "document_type": "invoice",
         "tax_mode": "exclusive",
-        "vendor_name": "Pacific Example Forwarding Inc",
+        "vendor_name": "Pacific Cargo Forwarding Inc",
         "invoice_number": "PFF-2026-309",
         "invoice_date": "2026-08-22",
         "due_date": "2026-09-21",
@@ -1056,7 +1056,7 @@
     {
       "id": "inv_09",
       "filename": "09_uk_vat_20_exclusive.pdf",
-      "sha256": "2f68be8adef25397ef98af9e606e22dbd043c9b55c3ffc5006c61635143de79d",
+      "sha256": "f537da0acaef60d40c32406f7c3d9cb840636b899b367bd2eb87be32fd86cbdb",
       "page_count": 1,
       "region": "UK",
       "is_scanned": false,
@@ -1070,7 +1070,7 @@
       "ground_truth": {
         "document_type": "invoice",
         "tax_mode": "exclusive",
-        "vendor_name": "Thames Example Advisory Ltd",
+        "vendor_name": "Thames Meridian Advisory Ltd",
         "invoice_number": "TAP-2026-041",
         "invoice_date": "2026-08-25",
         "due_date": "2026-09-24",
@@ -1109,7 +1109,7 @@
     {
       "id": "inv_10",
       "filename": "10_uk_vat_20_inclusive.pdf",
-      "sha256": "3cee9319b25aab885cb1028e82fa2d847de04390429bd3f2b979efbf9b7134e9",
+      "sha256": "96bee7161478096d6cd13509c28b3fb92c718788686f230625c8160f9e5dd516",
       "page_count": 1,
       "region": "UK",
       "is_scanned": false,
@@ -1123,7 +1123,7 @@
       "ground_truth": {
         "document_type": "invoice",
         "tax_mode": "inclusive",
-        "vendor_name": "Bristol Sample Office Ltd",
+        "vendor_name": "Bristol Office Supply Ltd",
         "invoice_number": "BOS-7782",
         "invoice_date": "2026-08-26",
         "due_date": "2026-09-25",
@@ -1162,7 +1162,7 @@
     {
       "id": "inv_11",
       "filename": "11_uk_zero_rated_export.pdf",
-      "sha256": "6d9b1cc3944f36c4fb1e83b19cb036d9b804a33e6c6c69b731d797bd26975cca",
+      "sha256": "8ace51a025a6801511b827ad35de59f1301f76e20161ef67c78372488943ad7b",
       "page_count": 1,
       "region": "UK",
       "is_scanned": false,
@@ -1176,7 +1176,7 @@
       "ground_truth": {
         "document_type": "invoice",
         "tax_mode": "exclusive",
-        "vendor_name": "Clyde Demo Instruments Ltd",
+        "vendor_name": "Clyde Precision Instruments Ltd",
         "invoice_number": "CPI-2026-88",
         "invoice_date": "2026-08-27",
         "due_date": "2026-09-26",
@@ -1205,7 +1205,7 @@
     {
       "id": "inv_12",
       "filename": "12_au_gst_10_inclusive.pdf",
-      "sha256": "ff76d9382a0b4287377270d24dc8653c89081c9262b8f142ff4deae9313236c6",
+      "sha256": "330e9bbc2a6c6fdc793f9ddec5ddc8c4c18f1079d649b294664a3f9a6e2d6076",
       "page_count": 1,
       "region": "AU",
       "is_scanned": false,
@@ -1219,7 +1219,7 @@
       "ground_truth": {
         "document_type": "invoice",
         "tax_mode": "inclusive",
-        "vendor_name": "Southern Cross Sample Pty Ltd",
+        "vendor_name": "Southern Cross Supply Pty Ltd",
         "invoice_number": "SCP-2026-512",
         "invoice_date": "2026-08-28",
         "due_date": "2026-09-27",
@@ -1258,7 +1258,7 @@
     {
       "id": "inv_13",
       "filename": "13_ca_hst_13_ontario.pdf",
-      "sha256": "c8ee3a07ab3f54d5638814b960608f32af9dc5f6431d82cfdb253dd7fd1aaa63",
+      "sha256": "84d640be992afdfc64b452e9f590cb88a1a4e2932bee0a09baf9acf460b17b3c",
       "page_count": 1,
       "region": "CA",
       "is_scanned": false,
@@ -1272,7 +1272,7 @@
       "ground_truth": {
         "document_type": "invoice",
         "tax_mode": "exclusive",
-        "vendor_name": "Maple Sample Consulting Inc",
+        "vendor_name": "Maple Leaf Advisory Inc",
         "invoice_number": "MLI-2026-199",
         "invoice_date": "2026-08-29",
         "due_date": "2026-09-28",
@@ -1311,7 +1311,7 @@
     {
       "id": "inv_14",
       "filename": "14_uk_scanned_contractor_no_vat.pdf",
-      "sha256": "d3871002f06acec1ee407b8fe5e969929de467774c8b2887bba70e8460ece205",
+      "sha256": "ecacf4866ddf4a291f66e3369895883bad726bece3438155e2dff0e4c1df3b1e",
       "page_count": 1,
       "region": "UK",
       "is_scanned": true,
@@ -1325,7 +1325,7 @@
       "ground_truth": {
         "document_type": "invoice",
         "tax_mode": "exclusive",
-        "vendor_name": "Highland Example Studio",
+        "vendor_name": "Highland Creative Studio Ltd",
         "invoice_number": "HDS-018",
         "invoice_date": "2026-08-30",
         "due_date": "2026-09-29",
@@ -1364,7 +1364,7 @@
     {
       "id": "inv_15",
       "filename": "15_de_zugferd_en16931_standard.pdf",
-      "sha256": "dfdaf183b8ba4fc54a0ac36154de5436565820a19106e4175e37f1ff3428fde2",
+      "sha256": "f285731882d5a326da85c599757a228e0c5d354e1823969bb9d2d3c9e70eaa06",
       "page_count": 1,
       "region": "DE",
       "is_scanned": false,
@@ -1378,7 +1378,7 @@
       "ground_truth": {
         "document_type": "invoice",
         "tax_mode": "exclusive",
-        "vendor_name": "Musterwerk Automation GmbH",
+        "vendor_name": "Rheinwerk Automation GmbH",
         "invoice_number": "RE-2026-1001",
         "invoice_date": "2026-09-01",
         "due_date": "2026-10-01",
@@ -1417,7 +1417,7 @@
     {
       "id": "inv_16",
       "filename": "16_de_zugferd_en16931_rabatte_prepaid.pdf",
-      "sha256": "a957ed69cde3337874f1b6136290f4bcbceb8c53e2c40f8db9cd54914a0a6bf0",
+      "sha256": "6e4df896993a77cd1c88037d282c672a98b47191507c4d4d14d6541165af1804",
       "page_count": 1,
       "region": "DE",
       "is_scanned": false,
@@ -1431,7 +1431,7 @@
       "ground_truth": {
         "document_type": "invoice",
         "tax_mode": "exclusive",
-        "vendor_name": "Alpenmuster Großhandel GmbH",
+        "vendor_name": "Alpenkraft Großhandel GmbH",
         "invoice_number": "RE-2026-1002",
         "invoice_date": "2026-09-02",
         "due_date": "2026-10-02",
@@ -1470,7 +1470,7 @@
     {
       "id": "inv_17",
       "filename": "17_de_zugferd_en16931_basis_qty_10.pdf",
-      "sha256": "f2f681826b6eec525fc526330741d21f1761f67003452e81e961a1f70e0e1aae",
+      "sha256": "6942cf5f2ab03c0ecb896df889c4c917e62567effa5c5d9c687a8e757fad4251",
       "page_count": 1,
       "region": "DE",
       "is_scanned": false,
@@ -1484,7 +1484,7 @@
       "ground_truth": {
         "document_type": "invoice",
         "tax_mode": "exclusive",
-        "vendor_name": "Elbmuster Stahlbau AG",
+        "vendor_name": "Elbmetall Stahlbau AG",
         "invoice_number": "RE-2026-1003",
         "invoice_date": "2026-09-03",
         "due_date": "2026-10-03",
@@ -1523,7 +1523,7 @@
     {
       "id": "inv_18",
       "filename": "18_de_zugferd_en16931_eu_comma_date_trap.pdf",
-      "sha256": "28def9ea5b8d3eb096ab50875466bb8bd9aebb719f581972ce56f02ec880bd88",
+      "sha256": "361fe02463d9636a1310b5132a20df4691a97fc1890b663b81e824ca31a5e075",
       "page_count": 1,
       "region": "DE",
       "is_scanned": false,
@@ -1537,7 +1537,7 @@
       "ground_truth": {
         "document_type": "invoice",
         "tax_mode": "exclusive",
-        "vendor_name": "Nordseemuster Feinmechanik GmbH",
+        "vendor_name": "Nordsee Feinmechanik GmbH",
         "invoice_number": "RE-2026-1004",
         "invoice_date": "2026-09-04",
         "due_date": "2026-10-04",
@@ -1576,7 +1576,7 @@
     {
       "id": "inv_19",
       "filename": "19_de_zugferd_en16931_self_billed_389.pdf",
-      "sha256": "c30950050235c335eb7ac90c517ebecff03b1ebf77613499ac7a50d4c1f2275e",
+      "sha256": "46fa2a10f1bec450f7a4cf81e06aba7ca9579f6c9c93dbff2ffb8f1905572c70",
       "page_count": 1,
       "region": "DE",
       "is_scanned": false,
@@ -1590,7 +1590,7 @@
       "ground_truth": {
         "document_type": "invoice",
         "tax_mode": "exclusive",
-        "vendor_name": "Hansamuster Metallhandel GmbH",
+        "vendor_name": "Hansa Metallhandel GmbH",
         "invoice_number": "GS-2026-389",
         "invoice_date": "2026-09-05",
         "due_date": "2026-10-05",
@@ -1619,7 +1619,7 @@
     {
       "id": "inv_20",
       "filename": "20_de_zugferd_en16931_multipage_2p.pdf",
-      "sha256": "dc0e9ef56ea4c865e8468200d4fc914064c707579c3456bf7bd2c86c8e6cb381",
+      "sha256": "de94f5c45d3475a35f7e511e087f47d10727b3c117af838d3c8fd871a88ce6fa",
       "page_count": 2,
       "region": "DE",
       "is_scanned": false,
@@ -1633,7 +1633,7 @@
       "ground_truth": {
         "document_type": "invoice",
         "tax_mode": "exclusive",
-        "vendor_name": "Mainmuster Bürotechnik GmbH",
+        "vendor_name": "Mainkreis Bürotechnik GmbH",
         "invoice_number": "RE-2026-1006",
         "invoice_date": "2026-09-06",
         "due_date": "2026-10-06",
@@ -1852,7 +1852,7 @@
     {
       "id": "inv_21",
       "filename": "21_de_zugferd_TRAP_xml_vs_pdf_total_tampered.pdf",
-      "sha256": "9b4f3fa93dcea1fbccbd710b5fa35e5ae830c3a3c2c20603a2a95c6570d390d4",
+      "sha256": "83548f07cb51684e94abd8a1fb5519394d57c21ee667375bf5914ba6257d1bf2",
       "page_count": 1,
       "region": "DE",
       "is_scanned": false,
@@ -1868,7 +1868,7 @@
       "ground_truth": {
         "document_type": "invoice",
         "tax_mode": "exclusive",
-        "vendor_name": "Isarmuster Digital GmbH",
+        "vendor_name": "Isarkreis Digital GmbH",
         "invoice_number": "RE-2026-9901",
         "invoice_date": "2026-09-07",
         "due_date": "2026-10-07",
@@ -1897,7 +1897,7 @@
     {
       "id": "inv_22",
       "filename": "22_de_zugferd_TRAP_xml_vs_pdf_invno_mismatch.pdf",
-      "sha256": "7d6d116ebba5c7c20f4af6ed3366d7c194b2554a305b91f864368f8af5686a63",
+      "sha256": "796656c96bcab3f4c1892084dc8b82fbcb9aff3830b7bd795016e78f1f35f006",
       "page_count": 1,
       "region": "DE",
       "is_scanned": false,
@@ -1913,7 +1913,7 @@
       "ground_truth": {
         "document_type": "invoice",
         "tax_mode": "exclusive",
-        "vendor_name": "Spreemuster Medientechnik GmbH",
+        "vendor_name": "Spreeblick Medientechnik GmbH",
         "invoice_number": "RE-2026-9902",
         "invoice_date": "2026-09-08",
         "due_date": "2026-10-08",
@@ -1942,7 +1942,7 @@
     {
       "id": "inv_23",
       "filename": "23_fr_facturx_en16931_standard.pdf",
-      "sha256": "f391f2829e58be98a0cf95723dcd6713fa0b80298134bf33505698cea186c2fe",
+      "sha256": "db733b9374654045fb7e3934020690784e06e00650fe177effb29c26db6fd8d4",
       "page_count": 1,
       "region": "FR",
       "is_scanned": false,
@@ -1956,7 +1956,7 @@
       "ground_truth": {
         "document_type": "invoice",
         "tax_mode": "exclusive",
-        "vendor_name": "Atelier Exemple Composants SAS",
+        "vendor_name": "Atelier Lumière Composants SAS",
         "invoice_number": "FA-2026-0301",
         "invoice_date": "2026-09-09",
         "due_date": "2026-10-09",
@@ -1995,7 +1995,7 @@
     {
       "id": "inv_24",
       "filename": "24_fr_facturx_en16931_intra_eu_zero_vat.pdf",
-      "sha256": "aed3889a646f3784a7ce024e92ca71bab06db4373f06f871ba471cc825a119e8",
+      "sha256": "a11d0ea085b415cbd6de5f3e71d9a9b3614bbd7ef48fe894a4f29f9001778e42",
       "page_count": 1,
       "region": "FR",
       "is_scanned": false,
@@ -2009,7 +2009,7 @@
       "ground_truth": {
         "document_type": "invoice",
         "tax_mode": "exclusive",
-        "vendor_name": "Bordeaux Exemple Logistique SARL",
+        "vendor_name": "Bordeaux Atlantique Logistique SARL",
         "invoice_number": "FA-2026-0302",
         "invoice_date": "2026-09-10",
         "due_date": "2026-10-10",
@@ -2038,7 +2038,7 @@
     {
       "id": "inv_25",
       "filename": "25_fr_facturx_en16931_remise_and_port.pdf",
-      "sha256": "62d138fe71cda605c09fd6a46678b1ed3ce1fce1bcd10982537d8a8787c4d49a",
+      "sha256": "f25424cebf7d5a698f2317e64751185d2b5c55305a7830324c3bf18de1a4c705",
       "page_count": 1,
       "region": "FR",
       "is_scanned": false,
@@ -2052,7 +2052,7 @@
       "ground_truth": {
         "document_type": "invoice",
         "tax_mode": "exclusive",
-        "vendor_name": "Seine Démo Équipement SAS",
+        "vendor_name": "Seine Industrie Équipement SAS",
         "invoice_number": "FA-2026-0303",
         "invoice_date": "2026-09-11",
         "due_date": "2026-10-11",
@@ -2091,7 +2091,7 @@
     {
       "id": "inv_26",
       "filename": "26_fr_facturx_basicwl_header_only.pdf",
-      "sha256": "0b3cc6af295a46a435a46d81069c8b232f327231267deb36c1f4706d1dcd5a15",
+      "sha256": "41f49885dbb8033ee78c2fae0dc69dc8fc32c6afbc6315801c3ffc88fc5b1d1e",
       "page_count": 1,
       "region": "FR",
       "is_scanned": false,
@@ -2105,7 +2105,7 @@
       "ground_truth": {
         "document_type": "invoice",
         "tax_mode": "exclusive",
-        "vendor_name": "Marseille Démo Conseil SARL",
+        "vendor_name": "Marseille Provence Conseil SARL",
         "invoice_number": "FA-2026-0304",
         "invoice_date": "2026-09-12",
         "due_date": "2026-10-12",
@@ -2144,7 +2144,7 @@
     {
       "id": "inv_27",
       "filename": "27_fr_scanned_space_comma_no_xml.pdf",
-      "sha256": "2114c3624e52de95ad40c2297c18f94e1feef52cb3e4856e43114f99fb15dc33",
+      "sha256": "f08c48d40401cc7f7294a93af829d1b309e9ca86eac782de9beb7838a462e28c",
       "page_count": 1,
       "region": "FR",
       "is_scanned": true,
@@ -2158,7 +2158,7 @@
       "ground_truth": {
         "document_type": "invoice",
         "tax_mode": "exclusive",
-        "vendor_name": "Toulouse Exemple Imprimerie SA",
+        "vendor_name": "Toulouse Occitanie Imprimerie SA",
         "invoice_number": "FA-2026-0305",
         "invoice_date": "2026-09-13",
         "due_date": "2026-10-13",
@@ -2197,7 +2197,7 @@
     {
       "id": "inv_28",
       "filename": "28_fr_facturx_en16931_credit_note_381.pdf",
-      "sha256": "91ec55f55c78f548b3c0d2a80bf4e2594dd130a50841097240e9a41d55df1bd8",
+      "sha256": "08c6627b1088933560a021729215e42412fb447e860a27d9e9df73fa8461c1ed",
       "page_count": 1,
       "region": "FR",
       "is_scanned": false,
@@ -2213,7 +2213,7 @@
       "ground_truth": {
         "document_type": "credit_note",
         "tax_mode": "exclusive",
-        "vendor_name": "Lille Exemple Distribution SAS",
+        "vendor_name": "Lille Flandres Distribution SAS",
         "invoice_number": "AV-2026-009",
         "invoice_date": "2026-09-14",
         "due_date": "2026-10-14",
@@ -2242,7 +2242,7 @@
     {
       "id": "inv_29",
       "filename": "29_jp_qis_standard_10pct.pdf",
-      "sha256": "01d278061477b791c2e36e84b5c8a1831180d30e74ad75bd3f6f2eb0b8e73f92",
+      "sha256": "04cda89bdf4ac030a980ca8d724b398abfe0e4229d19b597ccadb534dd3dc468",
       "page_count": 1,
       "region": "JP",
       "is_scanned": false,
@@ -2256,7 +2256,10 @@
       "ground_truth": {
         "document_type": "invoice",
         "tax_mode": "exclusive",
-        "vendor_name": "Kanto Sample Precision KK",
+        "vendor_name": "Kanto Precision Works KK",
+        "vendor_name_aliases": [
+          "関東精密工業株式会社"
+        ],
         "invoice_number": "JP-2026-001",
         "invoice_date": "2026-09-15",
         "due_date": "2026-10-31",
@@ -2289,16 +2292,13 @@
             "line_discount_percent": "0",
             "line_total": "7000"
           }
-        ],
-        "vendor_name_aliases": [
-          "関東サンプル精密株式会社"
         ]
       }
     },
     {
       "id": "inv_30",
       "filename": "30_jp_qis_dual_rate_8_and_10pct.pdf",
-      "sha256": "5ee78d76c1b71481880b8dc5fb82ec1f7ec39d68bfaf24c92ca1923a681bba0d",
+      "sha256": "4f5e7a10ca93723098b0056e9cf8cc9b0bbf73ece622ccd428ba07d3cbd69f0f",
       "page_count": 1,
       "region": "JP",
       "is_scanned": false,
@@ -2312,7 +2312,10 @@
       "ground_truth": {
         "document_type": "invoice",
         "tax_mode": "exclusive",
-        "vendor_name": "Osaka Sample Foods KK",
+        "vendor_name": "Osaka Food Packaging KK",
+        "vendor_name_aliases": [
+          "大阪食品包材株式会社"
+        ],
         "invoice_number": "JP-2026-002",
         "invoice_date": "2026-09-16",
         "due_date": "2026-10-31",
@@ -2345,16 +2348,13 @@
             "line_discount_percent": "0",
             "line_total": "8500"
           }
-        ],
-        "vendor_name_aliases": [
-          "大阪サンプル食品包材株式会社"
         ]
       }
     },
     {
       "id": "inv_31",
       "filename": "31_jp_qis_dual_rate_rounding_floor.pdf",
-      "sha256": "87b3939d9b298e4f77830040cee32ad8b8ff199001d5ff738e0017d950a99668",
+      "sha256": "6fdf9ab936063f9fe4adf7d3bae9a37a27442c6ae171543c048fe3cd37681255",
       "page_count": 1,
       "region": "JP",
       "is_scanned": false,
@@ -2368,7 +2368,10 @@
       "ground_truth": {
         "document_type": "invoice",
         "tax_mode": "exclusive",
-        "vendor_name": "Kyoto Sample Tea KK",
+        "vendor_name": "Kyoto Uji Tea Trading KK",
+        "vendor_name_aliases": [
+          "京都宇治茶業株式会社"
+        ],
         "invoice_number": "JP-2026-003",
         "invoice_date": "2026-09-17",
         "due_date": "2026-10-31",
@@ -2401,16 +2404,13 @@
             "line_discount_percent": "0",
             "line_total": "1245"
           }
-        ],
-        "vendor_name_aliases": [
-          "京都サンプル茶業株式会社"
         ]
       }
     },
     {
       "id": "inv_32",
       "filename": "32_jp_qis_scanned_saas_retainer.pdf",
-      "sha256": "725f20d0e4c8cf6dda663e8df02577b2d63319d4c87fb736456343343a10418e",
+      "sha256": "41d7199e6415ad7e48ed46b85a3db436c660af5543e2c4e7e0b734980de0e4b1",
       "page_count": 1,
       "region": "JP",
       "is_scanned": true,
@@ -2424,7 +2424,10 @@
       "ground_truth": {
         "document_type": "invoice",
         "tax_mode": "exclusive",
-        "vendor_name": "Shibuya Sample Cloud KK",
+        "vendor_name": "Shibuya Cloud Systems KK",
+        "vendor_name_aliases": [
+          "渋谷クラウドシステム株式会社"
+        ],
         "invoice_number": "JP-2026-004",
         "invoice_date": "2026-09-18",
         "due_date": "2026-10-31",
@@ -2457,16 +2460,13 @@
             "line_discount_percent": "0",
             "line_total": "12000"
           }
-        ],
-        "vendor_name_aliases": [
-          "渋谷サンプルクラウド株式会社"
         ]
       }
     },
     {
       "id": "inv_33",
       "filename": "33_jp_TRAP_half_yen_precision_error.pdf",
-      "sha256": "72e71c0df2a602f1962307f0ca978168052a3b4f6321ac0c4ca0cc40d3051659",
+      "sha256": "52412b9db8d59d904950ce077ad408fd5aa255a23f257ba5690d9cfb5e303475",
       "page_count": 1,
       "region": "JP",
       "is_scanned": false,
@@ -2478,11 +2478,14 @@
         "R4_INVALID_CURRENCY_PRECISION"
       ],
       "adversarial_trap": "jpy_half_yen_fractional_precision",
-      "t_number": "T8000000000001",
+      "t_number": "T4000000000005",
       "ground_truth": {
         "document_type": "invoice",
         "tax_mode": "exclusive",
-        "vendor_name": "Nagoya Sample Parts KK",
+        "vendor_name": "Nagoya Auto Parts KK",
+        "vendor_name_aliases": [
+          "名古屋精密部品株式会社"
+        ],
         "invoice_number": "JP-2026-901",
         "invoice_date": "2026-09-19",
         "due_date": "2026-10-31",
@@ -2493,28 +2496,25 @@
         "other_charges": "0",
         "discount": "0",
         "grand_total": "18333",
-        "t_number": "T8000000000001",
+        "t_number": "T4000000000005",
         "line_items": [
           {
             "line_number": 1,
             "sku": "SKU-33-01",
-            "description": "精密ワッシャー（端数エラー検証用）",
+            "description": "精密ワッシャー M10",
             "quantity": "3",
             "unit_price": "5555",
             "line_discount": "0",
             "line_discount_percent": "0",
             "line_total": "16666.5"
           }
-        ],
-        "vendor_name_aliases": [
-          "名古屋サンプル部品株式会社"
         ]
       }
     },
     {
       "id": "inv_34",
       "filename": "34_jp_TRAP_malformed_12digit_t_number.pdf",
-      "sha256": "82d26ea1c5bd096dd1199d0afd1647a21fa77f484162a4ea1be977d17dde65df",
+      "sha256": "113cbbfbff211fa01e4e8e993a34fea06c48f9e12590c35b479fceb44256a540",
       "page_count": 1,
       "region": "JP",
       "is_scanned": false,
@@ -2530,7 +2530,10 @@
       "ground_truth": {
         "document_type": "invoice",
         "tax_mode": "exclusive",
-        "vendor_name": "Fukuoka Sample Trade KK",
+        "vendor_name": "Fukuoka Maritime Trade KK",
+        "vendor_name_aliases": [
+          "福岡海運貿易株式会社"
+        ],
         "invoice_number": "JP-2026-902",
         "invoice_date": "2026-09-20",
         "due_date": "2026-10-31",
@@ -2553,16 +2556,13 @@
             "line_discount_percent": "0",
             "line_total": "25000"
           }
-        ],
-        "vendor_name_aliases": [
-          "福岡サンプル貿易株式会社"
         ]
       }
     },
     {
       "id": "inv_35",
       "filename": "35_trap_01cent_line_math_error.pdf",
-      "sha256": "cf496f978f402964b99e6f8366f044488f66c65bc501867e91574d7e3f91ea8f",
+      "sha256": "76f485a09c953e4e06afcf5ce4717c48f7874096be4435444d504957cde9ad58",
       "page_count": 1,
       "region": "US",
       "is_scanned": false,
@@ -2578,8 +2578,8 @@
       "ground_truth": {
         "document_type": "invoice",
         "tax_mode": "exclusive",
-        "vendor_name": "RedTeam Example Freight LLC",
-        "invoice_number": "RT-2026-01",
+        "vendor_name": "Harborline Freight Services LLC",
+        "invoice_number": "HF-2026-01",
         "invoice_date": "2026-09-21",
         "due_date": "2026-10-21",
         "currency": "USD",
@@ -2617,7 +2617,7 @@
     {
       "id": "inv_36",
       "filename": "36_trap_01cent_grand_total_mismatch.pdf",
-      "sha256": "73526304eca8aae3734c6121f52445f4bb85e301100df77cf8b50c2a809a31a3",
+      "sha256": "d45f68dc7b4d39b55b17a59d6e0bec43a6d4b71f0b23bdf4e8f2aef60c95ab4c",
       "page_count": 1,
       "region": "US",
       "is_scanned": false,
@@ -2633,8 +2633,8 @@
       "ground_truth": {
         "document_type": "invoice",
         "tax_mode": "exclusive",
-        "vendor_name": "RedTeam Example Office Corp",
-        "invoice_number": "RT-2026-02",
+        "vendor_name": "Oakridge Office Equipment Corp",
+        "invoice_number": "OE-2026-02",
         "invoice_date": "2026-09-22",
         "due_date": "2026-10-22",
         "currency": "USD",
@@ -2662,7 +2662,7 @@
     {
       "id": "inv_37",
       "filename": "37_trap_subtotal_mismatch_dropped_line.pdf",
-      "sha256": "fd6afbf1b3df1b1af4c85460fce1d9cb9203b47d5b972524cba809e4e45eda04",
+      "sha256": "b289ca43361180736f21a6c98537215f2bd6a531ed6919d77b0e014c7be6da1b",
       "page_count": 1,
       "region": "US",
       "is_scanned": false,
@@ -2678,8 +2678,8 @@
       "ground_truth": {
         "document_type": "invoice",
         "tax_mode": "exclusive",
-        "vendor_name": "RedTeam Sample Hardware Inc",
-        "invoice_number": "RT-2026-03",
+        "vendor_name": "Ironwood Hardware Supply Inc",
+        "invoice_number": "IH-2026-03",
         "invoice_date": "2026-09-23",
         "due_date": "2026-10-23",
         "currency": "USD",
@@ -2707,7 +2707,7 @@
     {
       "id": "inv_38",
       "filename": "38_trap_exact_duplicate_of_01.pdf",
-      "sha256": "8c3ffd92422c6306213a73b9508a605a5de78fc85ab0a6e58f65dc7ad9e82266",
+      "sha256": "87ce5d19dcf4cd07f06a20b7cc82e11ad3c580074211c1518da2c7342afd95de",
       "page_count": 1,
       "region": "US",
       "is_scanned": false,
@@ -2723,7 +2723,7 @@
       "ground_truth": {
         "document_type": "invoice",
         "tax_mode": "exclusive",
-        "vendor_name": "Northwind Test Logistics LLC",
+        "vendor_name": "Northwind Freight Logistics LLC",
         "invoice_number": "000412",
         "invoice_date": "2026-08-05",
         "due_date": "2026-09-04",
@@ -2762,7 +2762,7 @@
     {
       "id": "inv_39",
       "filename": "39_trap_same_invno_conflicting_amount.pdf",
-      "sha256": "feeb979cf3a2c8fc57d577160e7c1fc14cdad50221cacb453df47c85e5c68a97",
+      "sha256": "15755b75fe6248a478289d4894f5877b8d761b55d986e085aaf4eda2335704c6",
       "page_count": 1,
       "region": "US",
       "is_scanned": false,
@@ -2778,7 +2778,7 @@
       "ground_truth": {
         "document_type": "invoice",
         "tax_mode": "exclusive",
-        "vendor_name": "Cascade Example Cloud Inc",
+        "vendor_name": "Cascade Cloud Hosting Inc",
         "invoice_number": "CCH-2026-109",
         "invoice_date": "2026-08-10",
         "due_date": "2026-08-25",
@@ -2817,7 +2817,7 @@
     {
       "id": "inv_40",
       "filename": "40_trap_packing_list_no_prices.pdf",
-      "sha256": "f4b52c6981213d2118deb24ed5818704e9d5d365d5061e1821c3ab8b4c1a7747",
+      "sha256": "5a52e2efc6aea5045fe1861901771373d264f67e586c8b4aae2baa578e10fee3",
       "page_count": 1,
       "region": "US",
       "is_scanned": false,
@@ -2833,7 +2833,7 @@
       "ground_truth": {
         "document_type": "packing_list",
         "tax_mode": "exclusive",
-        "vendor_name": "Global Demo Fulfillment LLC",
+        "vendor_name": "Meridian Warehouse Fulfillment LLC",
         "invoice_number": "PL-2026-778",
         "invoice_date": "2026-09-25",
         "due_date": null,

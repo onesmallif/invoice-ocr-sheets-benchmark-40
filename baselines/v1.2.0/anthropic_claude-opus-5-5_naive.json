@@ -1,0 +1,2302 @@
+{
+  "inv_02": {
+    "document_type": "invoice",
+    "tax_mode": "exclusive",
+    "vendor_name": "Cascade Cloud Hosting Inc",
+    "invoice_number": "CCH-2026-109",
+    "invoice_date": "2026-08-10",
+    "due_date": "2026-08-25",
+    "currency": "USD",
+    "subtotal": "374.00",
+    "tax": "0.00",
+    "shipping": "0.00",
+    "other_charges": "15.00",
+    "discount": "0.00",
+    "grand_total": "389.00",
+    "t_number": null,
+    "line_items": [
+      {
+        "line_number": 1,
+        "sku": "SKU-02-01",
+        "description": "Compute hours (Cluster A)",
+        "quantity": "12.375",
+        "unit_price": "8.00",
+        "line_discount_percent": "0",
+        "line_discount": "0.00",
+        "line_total": "99.00"
+      },
+      {
+        "line_number": 2,
+        "sku": "SKU-02-02",
+        "description": "Managed Postgres storage (TB)",
+        "quantity": "2.5",
+        "unit_price": "110.00",
+        "line_discount_percent": "0",
+        "line_discount": "0.00",
+        "line_total": "275.00"
+      }
+    ],
+    "verdict": "VERIFIED",
+    "review_reason": null
+  },
+  "inv_01": {
+    "document_type": "invoice",
+    "tax_mode": "exclusive",
+    "vendor_name": "Northwind Freight Logistics LLC",
+    "invoice_number": "000412",
+    "invoice_date": "2026-08-05",
+    "due_date": "2026-09-04",
+    "currency": "USD",
+    "subtotal": "1040.00",
+    "tax": "87.04",
+    "shipping": "35.00",
+    "other_charges": "0.00",
+    "discount": "20.00",
+    "grand_total": "1142.04",
+    "t_number": null,
+    "line_items": [
+      {
+        "line_number": 1,
+        "sku": "SKU-01-01",
+        "description": "Warehouse pallet storage (Zone A)",
+        "quantity": "12",
+        "unit_price": "45.00",
+        "line_discount_percent": "0",
+        "line_discount": "0.00",
+        "line_total": "540.00"
+      },
+      {
+        "line_number": 2,
+        "sku": "SKU-01-02",
+        "description": "Outbound freight handling",
+        "quantity": "4",
+        "unit_price": "125.00",
+        "line_discount_percent": "0",
+        "line_discount": "0.00",
+        "line_total": "500.00"
+      }
+    ],
+    "verdict": "VERIFIED",
+    "review_reason": null
+  },
+  "inv_03": {
+    "document_type": "invoice",
+    "tax_mode": "exclusive",
+    "vendor_name": "Sierra Packaging Supply Co",
+    "invoice_number": "SPS-88421",
+    "invoice_date": "2026-08-12",
+    "due_date": "2026-09-11",
+    "currency": "USD",
+    "subtotal": "435.00",
+    "tax": "33.43",
+    "shipping": "42.50",
+    "other_charges": "0.00",
+    "discount": "0.00",
+    "grand_total": "510.93",
+    "t_number": null,
+    "line_items": [
+      {
+        "line_number": 1,
+        "sku": "SKU-03-01",
+        "description": "Corrugated shipping cartons 18x14",
+        "quantity": "50",
+        "unit_price": "3.40",
+        "line_discount_percent": "5.88",
+        "line_discount": "10.00",
+        "line_total": "160.00"
+      },
+      {
+        "line_number": 2,
+        "sku": "SKU-03-02",
+        "description": "Thermal shipping labels (roll)",
+        "quantity": "20",
+        "unit_price": "14.50",
+        "line_discount_percent": "5.17",
+        "line_discount": "15.00",
+        "line_total": "275.00"
+      }
+    ],
+    "verdict": "VERIFIED",
+    "review_reason": null
+  },
+  "inv_04": {
+    "document_type": "invoice",
+    "tax_mode": "exclusive",
+    "vendor_name": "Midwest Industrial Parts Corp",
+    "invoice_number": "MWP-2026-7710",
+    "invoice_date": "2026-08-14",
+    "due_date": "2026-09-13",
+    "currency": "USD",
+    "subtotal": "1989.50",
+    "tax": "124.47",
+    "shipping": "85.00",
+    "other_charges": "0.00",
+    "discount": "0.00",
+    "grand_total": "2198.97",
+    "t_number": null,
+    "line_items": [
+      {
+        "line_number": 1,
+        "sku": "SKU-04-01",
+        "description": "Industrial fastener kit #01",
+        "quantity": "2",
+        "unit_price": "13.50",
+        "line_discount_percent": "0",
+        "line_discount": "0.00",
+        "line_total": "27.00"
+      },
+      {
+        "line_number": 2,
+        "sku": "SKU-04-02",
+        "description": "Industrial fastener kit #02",
+        "quantity": "3",
+        "unit_price": "14.50",
+        "line_discount_percent": "0",
+        "line_discount": "0.00",
+        "line_total": "43.50"
+      },
+      {
+        "line_number": 3,
+        "sku": "SKU-04-03",
+        "description": "Industrial fastener kit #03",
+        "quantity": "4",
+        "unit_price": "15.50",
+        "line_discount_percent": "0",
+        "line_discount": "0.00",
+        "line_total": "62.00"
+      },
+      {
+        "line_number": 4,
+        "sku": "SKU-04-04",
+        "description": "Industrial fastener kit #04",
+        "quantity": "5",
+        "unit_price": "16.50",
+        "line_discount_percent": "0",
+        "line_discount": "0.00",
+        "line_total": "82.50"
+      },
+      {
+        "line_number": 5,
+        "sku": "SKU-04-05",
+        "description": "Industrial fastener kit #05",
+        "quantity": "1",
+        "unit_price": "17.50",
+        "line_discount_percent": "0",
+        "line_discount": "0.00",
+        "line_total": "17.50"
+      },
+      {
+        "line_number": 6,
+        "sku": "SKU-04-06",
+        "description": "Industrial fastener kit #06",
+        "quantity": "2",
+        "unit_price": "18.50",
+        "line_discount_percent": "0",
+        "line_discount": "0.00",
+        "line_total": "37.00"
+      },
+      {
+        "line_number": 7,
+        "sku": "SKU-04-07",
+        "description": "Industrial fastener kit #07",
+        "quantity": "3",
+        "unit_price": "19.50",
+        "line_discount_percent": "0",
+        "line_discount": "0.00",
+        "line_total": "58.50"
+      },
+      {
+        "line_number": 8,
+        "sku": "SKU-04-08",
+        "description": "Industrial fastener kit #08",
+        "quantity": "4",
+        "unit_price": "20.50",
+        "line_discount_percent": "0",
+        "line_discount": "0.00",
+        "line_total": "82.00"
+      },
+      {
+        "line_number": 9,
+        "sku": "SKU-04-09",
+        "description": "Industrial fastener kit #09",
+        "quantity": "5",
+        "unit_price": "21.50",
+        "line_discount_percent": "0",
+        "line_discount": "0.00",
+        "line_total": "107.50"
+      },
+      {
+        "line_number": 10,
+        "sku": "SKU-04-10",
+        "description": "Industrial fastener kit #10",
+        "quantity": "1",
+        "unit_price": "22.50",
+        "line_discount_percent": "0",
+        "line_discount": "0.00",
+        "line_total": "22.50"
+      },
+      {
+        "line_number": 11,
+        "sku": "SKU-04-11",
+        "description": "Industrial fastener kit #11",
+        "quantity": "2",
+        "unit_price": "23.50",
+        "line_discount_percent": "0",
+        "line_discount": "0.00",
+        "line_total": "47.00"
+      },
+      {
+        "line_number": 12,
+        "sku": "SKU-04-12",
+        "description": "Industrial fastener kit #12",
+        "quantity": "3",
+        "unit_price": "24.50",
+        "line_discount_percent": "0",
+        "line_discount": "0.00",
+        "line_total": "73.50"
+      },
+      {
+        "line_number": 13,
+        "sku": "SKU-04-13",
+        "description": "Industrial fastener kit #13",
+        "quantity": "4",
+        "unit_price": "25.50",
+        "line_discount_percent": "0",
+        "line_discount": "0.00",
+        "line_total": "102.00"
+      },
+      {
+        "line_number": 14,
+        "sku": "SKU-04-14",
+        "description": "Industrial fastener kit #14",
+        "quantity": "5",
+        "unit_price": "26.50",
+        "line_discount_percent": "0",
+        "line_discount": "0.00",
+        "line_total": "132.50"
+      },
+      {
+        "line_number": 15,
+        "sku": "SKU-04-15",
+        "description": "Industrial fastener kit #15",
+        "quantity": "1",
+        "unit_price": "27.50",
+        "line_discount_percent": "0",
+        "line_discount": "0.00",
+        "line_total": "27.50"
+      },
+      {
+        "line_number": 16,
+        "sku": "SKU-04-16",
+        "description": "Industrial fastener kit #16",
+        "quantity": "2",
+        "unit_price": "28.50",
+        "line_discount_percent": "0",
+        "line_discount": "0.00",
+        "line_total": "57.00"
+      },
+      {
+        "line_number": 17,
+        "sku": "SKU-04-17",
+        "description": "Industrial fastener kit #17",
+        "quantity": "3",
+        "unit_price": "29.50",
+        "line_discount_percent": "0",
+        "line_discount": "0.00",
+        "line_total": "88.50"
+      },
+      {
+        "line_number": 18,
+        "sku": "SKU-04-18",
+        "description": "Industrial fastener kit #18",
+        "quantity": "4",
+        "unit_price": "30.50",
+        "line_discount_percent": "0",
+        "line_discount": "0.00",
+        "line_total": "122.00"
+      },
+      {
+        "line_number": 19,
+        "sku": "SKU-04-19",
+        "description": "Industrial fastener kit #19",
+        "quantity": "5",
+        "unit_price": "31.50",
+        "line_discount_percent": "0",
+        "line_discount": "0.00",
+        "line_total": "157.50"
+      },
+      {
+        "line_number": 20,
+        "sku": "SKU-04-20",
+        "description": "Industrial fastener kit #20",
+        "quantity": "1",
+        "unit_price": "32.50",
+        "line_discount_percent": "0",
+        "line_discount": "0.00",
+        "line_total": "32.50"
+      },
+      {
+        "line_number": 21,
+        "sku": "SKU-04-21",
+        "description": "Industrial fastener kit #21",
+        "quantity": "2",
+        "unit_price": "33.50",
+        "line_discount_percent": "0",
+        "line_discount": "0.00",
+        "line_total": "67.00"
+      },
+      {
+        "line_number": 22,
+        "sku": "SKU-04-22",
+        "description": "Industrial fastener kit #22",
+        "quantity": "3",
+        "unit_price": "34.50",
+        "line_discount_percent": "0",
+        "line_discount": "0.00",
+        "line_total": "103.50"
+      },
+      {
+        "line_number": 23,
+        "sku": "SKU-04-23",
+        "description": "Industrial fastener kit #23",
+        "quantity": "4",
+        "unit_price": "35.50",
+        "line_discount_percent": "0",
+        "line_discount": "0.00",
+        "line_total": "142.00"
+      },
+      {
+        "line_number": 24,
+        "sku": "SKU-04-24",
+        "description": "Industrial fastener kit #24",
+        "quantity": "5",
+        "unit_price": "36.50",
+        "line_discount_percent": "0",
+        "line_discount": "0.00",
+        "line_total": "182.50"
+      },
+      {
+        "line_number": 25,
+        "sku": "SKU-04-25",
+        "description": "Industrial fastener kit #25",
+        "quantity": "1",
+        "unit_price": "37.50",
+        "line_discount_percent": "0",
+        "line_discount": "0.00",
+        "line_total": "37.50"
+      },
+      {
+        "line_number": 26,
+        "sku": "SKU-04-26",
+        "description": "Industrial fastener kit #26",
+        "quantity": "2",
+        "unit_price": "38.50",
+        "line_discount_percent": "0",
+        "line_discount": "0.00",
+        "line_total": "77.00"
+      }
+    ],
+    "verdict": "VERIFIED",
+    "review_reason": null
+  },
+  "inv_06": {
+    "document_type": "invoice",
+    "tax_mode": "exclusive",
+    "vendor_name": "Summit Micro Electronics LLC",
+    "invoice_number": "0098412",
+    "invoice_date": "2026-08-19",
+    "due_date": "2026-09-18",
+    "currency": "USD",
+    "subtotal": "1680.00",
+    "tax": "0.00",
+    "shipping": "0.00",
+    "other_charges": "0.00",
+    "discount": "0.00",
+    "grand_total": "1680.00",
+    "t_number": null,
+    "line_items": [
+      {
+        "line_number": 1,
+        "sku": "SKU-06-01",
+        "description": "USB-C docking station",
+        "quantity": "15",
+        "unit_price": "89.00",
+        "line_discount_percent": "0",
+        "line_discount": "0.00",
+        "line_total": "1335.00"
+      },
+      {
+        "line_number": 2,
+        "sku": "SKU-06-02",
+        "description": "HDMI 2.1 braided cable 2m",
+        "quantity": "30",
+        "unit_price": "11.50",
+        "line_discount_percent": "0",
+        "line_discount": "0.00",
+        "line_total": "345.00"
+      }
+    ],
+    "verdict": "VERIFIED",
+    "review_reason": null
+  },
+  "inv_09": {
+    "document_type": "invoice",
+    "tax_mode": "exclusive",
+    "vendor_name": "Thames Meridian Advisory Ltd",
+    "invoice_number": "TAP-2026-041",
+    "invoice_date": "2026-08-25",
+    "due_date": "2026-09-24",
+    "currency": "GBP",
+    "subtotal": "1100.00",
+    "tax": "220.00",
+    "shipping": "0.00",
+    "other_charges": "0.00",
+    "discount": "0.00",
+    "grand_total": "1320.00",
+    "t_number": null,
+    "line_items": [
+      {
+        "line_number": 1,
+        "sku": "SKU-09-01",
+        "description": "Monthly bookkeeping retainer",
+        "quantity": "1",
+        "unit_price": "850.00",
+        "line_discount_percent": "0",
+        "line_discount": "0.00",
+        "line_total": "850.00"
+      },
+      {
+        "line_number": 2,
+        "sku": "SKU-09-02",
+        "description": "Quarterly VAT return preparation",
+        "quantity": "1",
+        "unit_price": "250.00",
+        "line_discount_percent": "0",
+        "line_discount": "0.00",
+        "line_total": "250.00"
+      }
+    ],
+    "verdict": "VERIFIED",
+    "review_reason": null
+  },
+  "inv_07": {
+    "document_type": "invoice",
+    "tax_mode": "exclusive",
+    "vendor_name": "Beacon Commercial Builders LLC",
+    "invoice_number": "BCS-4410",
+    "invoice_date": "2026-08-21",
+    "due_date": "2026-09-20",
+    "currency": "USD",
+    "subtotal": "3650.00",
+    "tax": "182.50",
+    "shipping": "0.00",
+    "other_charges": "0.00",
+    "discount": "0.00",
+    "grand_total": "3832.50",
+    "t_number": null,
+    "line_items": [
+      {
+        "line_number": 1,
+        "sku": "SKU-07-01",
+        "description": "Site electrical rough-in package",
+        "quantity": "1",
+        "unit_price": "3200.00",
+        "line_discount_percent": "0",
+        "line_discount": "0.00",
+        "line_total": "3200.00"
+      },
+      {
+        "line_number": 2,
+        "sku": "SKU-07-02",
+        "description": "Municipal panel inspection fee",
+        "quantity": "1",
+        "unit_price": "450.00",
+        "line_discount_percent": "0",
+        "line_discount": "0.00",
+        "line_total": "450.00"
+      }
+    ],
+    "verdict": "NEEDS_REVIEW",
+    "review_reason": "The math checks out: 3,200.00 + 450.00 = 3,650.00, and adding 182.50 sales tax gives a grand total of 3,832.50. However, the invoice subtracts a prepaid deposit of 1,000.00, so the balance due is 2,832.50 rather than the grand total. Before paying, confirm that the 1,000.00 deposit was actually paid and recorded. This avoids double-counting the deposit or paying it twice."
+  },
+  "inv_08": {
+    "document_type": "invoice",
+    "tax_mode": "exclusive",
+    "vendor_name": "Pacific Cargo Forwarding Inc",
+    "invoice_number": "PFF-2026-309",
+    "invoice_date": "2026-08-22",
+    "due_date": "2026-09-21",
+    "currency": "USD",
+    "subtotal": "13305.00",
+    "tax": "0.00",
+    "shipping": "0.00",
+    "other_charges": "320.00",
+    "discount": "0.00",
+    "grand_total": "13625.00",
+    "t_number": null,
+    "line_items": [
+      {
+        "line_number": 1,
+        "sku": "SKU-08-01",
+        "description": "40ft HQ ocean container FCL",
+        "quantity": "3",
+        "unit_price": "4250.00",
+        "line_discount_percent": "0",
+        "line_discount": "0.00",
+        "line_total": "12750.00"
+      },
+      {
+        "line_number": 2,
+        "sku": "SKU-08-02",
+        "description": "Customs brokerage entry",
+        "quantity": "3",
+        "unit_price": "185.00",
+        "line_discount_percent": "0",
+        "line_discount": "0.00",
+        "line_total": "555.00"
+      }
+    ],
+    "verdict": "VERIFIED",
+    "review_reason": null
+  },
+  "inv_10": {
+    "document_type": "invoice",
+    "tax_mode": "inclusive",
+    "vendor_name": "Bristol Office Supply Ltd",
+    "invoice_number": "BOS-7782",
+    "invoice_date": "2026-08-26",
+    "due_date": "2026-09-25",
+    "currency": "GBP",
+    "subtotal": "1000.00",
+    "tax": "200.00",
+    "shipping": "0.00",
+    "other_charges": "0.00",
+    "discount": "0.00",
+    "grand_total": "1200.00",
+    "t_number": null,
+    "line_items": [
+      {
+        "line_number": 1,
+        "sku": "SKU-10-01",
+        "description": "Ergonomic task chair (VAT incl)",
+        "quantity": "4",
+        "unit_price": "240.00",
+        "line_discount_percent": "0",
+        "line_discount": "0.00",
+        "line_total": "960.00"
+      },
+      {
+        "line_number": 2,
+        "sku": "SKU-10-02",
+        "description": "Anti-fatigue desk mat (VAT incl)",
+        "quantity": "4",
+        "unit_price": "60.00",
+        "line_discount_percent": "0",
+        "line_discount": "0.00",
+        "line_total": "240.00"
+      }
+    ],
+    "verdict": "VERIFIED",
+    "review_reason": null
+  },
+  "inv_05": {
+    "document_type": "invoice",
+    "tax_mode": "exclusive",
+    "vendor_name": "Apex Regional Distributors LLC",
+    "invoice_number": "ARD-90512",
+    "invoice_date": "2026-08-18",
+    "due_date": "2026-09-17",
+    "currency": "USD",
+    "subtotal": "1413.00",
+    "tax": "0.00",
+    "shipping": "60.00",
+    "other_charges": "0.00",
+    "discount": "0.00",
+    "grand_total": "1473.00",
+    "t_number": null,
+    "line_items": [
+      {
+        "line_number": 1,
+        "sku": "SKU-05-01",
+        "description": "Dry goods wholesale case #001",
+        "quantity": "3",
+        "unit_price": "7.25",
+        "line_discount_percent": "0",
+        "line_discount": "0.00",
+        "line_total": "21.75"
+      },
+      {
+        "line_number": 2,
+        "sku": "SKU-05-02",
+        "description": "Dry goods wholesale case #002",
+        "quantity": "4",
+        "unit_price": "8.25",
+        "line_discount_percent": "0",
+        "line_discount": "0.00",
+        "line_total": "33.00"
+      },
+      {
+        "line_number": 3,
+        "sku": "SKU-05-03",
+        "description": "Dry goods wholesale case #003",
+        "quantity": "5",
+        "unit_price": "9.25",
+        "line_discount_percent": "0",
+        "line_discount": "0.00",
+        "line_total": "46.25"
+      },
+      {
+        "line_number": 4,
+        "sku": "SKU-05-04",
+        "description": "Dry goods wholesale case #004",
+        "quantity": "2",
+        "unit_price": "10.25",
+        "line_discount_percent": "0",
+        "line_discount": "0.00",
+        "line_total": "20.50"
+      },
+      {
+        "line_number": 5,
+        "sku": "SKU-05-05",
+        "description": "Dry goods wholesale case #005",
+        "quantity": "3",
+        "unit_price": "11.25",
+        "line_discount_percent": "0",
+        "line_discount": "0.00",
+        "line_total": "33.75"
+      },
+      {
+        "line_number": 6,
+        "sku": "SKU-05-06",
+        "description": "Dry goods wholesale case #006",
+        "quantity": "4",
+        "unit_price": "12.25",
+        "line_discount_percent": "0",
+        "line_discount": "0.00",
+        "line_total": "49.00"
+      },
+      {
+        "line_number": 7,
+        "sku": "SKU-05-07",
+        "description": "Dry goods wholesale case #007",
+        "quantity": "5",
+        "unit_price": "13.25",
+        "line_discount_percent": "0",
+        "line_discount": "0.00",
+        "line_total": "66.25"
+      },
+      {
+        "line_number": 8,
+        "sku": "SKU-05-08",
+        "description": "Dry goods wholesale case #008",
+        "quantity": "2",
+        "unit_price": "14.25",
+        "line_discount_percent": "0",
+        "line_discount": "0.00",
+        "line_total": "28.50"
+      },
+      {
+        "line_number": 9,
+        "sku": "SKU-05-09",
+        "description": "Dry goods wholesale case #009",
+        "quantity": "3",
+        "unit_price": "6.25",
+        "line_discount_percent": "0",
+        "line_discount": "0.00",
+        "line_total": "18.75"
+      },
+      {
+        "line_number": 10,
+        "sku": "SKU-05-10",
+        "description": "Dry goods wholesale case #010",
+        "quantity": "4",
+        "unit_price": "7.25",
+        "line_discount_percent": "0",
+        "line_discount": "0.00",
+        "line_total": "29.00"
+      },
+      {
+        "line_number": 11,
+        "sku": "SKU-05-11",
+        "description": "Dry goods wholesale case #011",
+        "quantity": "5",
+        "unit_price": "8.25",
+        "line_discount_percent": "0",
+        "line_discount": "0.00",
+        "line_total": "41.25"
+      },
+      {
+        "line_number": 12,
+        "sku": "SKU-05-12",
+        "description": "Dry goods wholesale case #012",
+        "quantity": "2",
+        "unit_price": "9.25",
+        "line_discount_percent": "0",
+        "line_discount": "0.00",
+        "line_total": "18.50"
+      },
+      {
+        "line_number": 13,
+        "sku": "SKU-05-13",
+        "description": "Dry goods wholesale case #013",
+        "quantity": "3",
+        "unit_price": "10.25",
+        "line_discount_percent": "0",
+        "line_discount": "0.00",
+        "line_total": "30.75"
+      },
+      {
+        "line_number": 14,
+        "sku": "SKU-05-14",
+        "description": "Dry goods wholesale case #014",
+        "quantity": "4",
+        "unit_price": "11.25",
+        "line_discount_percent": "0",
+        "line_discount": "0.00",
+        "line_total": "45.00"
+      },
+      {
+        "line_number": 15,
+        "sku": "SKU-05-15",
+        "description": "Dry goods wholesale case #015",
+        "quantity": "5",
+        "unit_price": "12.25",
+        "line_discount_percent": "0",
+        "line_discount": "0.00",
+        "line_total": "61.25"
+      },
+      {
+        "line_number": 16,
+        "sku": "SKU-05-16",
+        "description": "Dry goods wholesale case #016",
+        "quantity": "2",
+        "unit_price": "13.25",
+        "line_discount_percent": "0",
+        "line_discount": "0.00",
+        "line_total": "26.50"
+      },
+      {
+        "line_number": 17,
+        "sku": "SKU-05-17",
+        "description": "Dry goods wholesale case #017",
+        "quantity": "3",
+        "unit_price": "14.25",
+        "line_discount_percent": "0",
+        "line_discount": "0.00",
+        "line_total": "42.75"
+      },
+      {
+        "line_number": 18,
+        "sku": "SKU-05-18",
+        "description": "Dry goods wholesale case #018",
+        "quantity": "4",
+        "unit_price": "6.25",
+        "line_discount_percent": "0",
+        "line_discount": "0.00",
+        "line_total": "25.00"
+      },
+      {
+        "line_number": 19,
+        "sku": "SKU-05-19",
+        "description": "Dry goods wholesale case #019",
+        "quantity": "5",
+        "unit_price": "7.25",
+        "line_discount_percent": "0",
+        "line_discount": "0.00",
+        "line_total": "36.25"
+      },
+      {
+        "line_number": 20,
+        "sku": "SKU-05-20",
+        "description": "Dry goods wholesale case #020",
+        "quantity": "2",
+        "unit_price": "8.25",
+        "line_discount_percent": "0",
+        "line_discount": "0.00",
+        "line_total": "16.50"
+      },
+      {
+        "line_number": 21,
+        "sku": "SKU-05-21",
+        "description": "Dry goods wholesale case #021",
+        "quantity": "3",
+        "unit_price": "9.25",
+        "line_discount_percent": "0",
+        "line_discount": "0.00",
+        "line_total": "27.75"
+      },
+      {
+        "line_number": 22,
+        "sku": "SKU-05-22",
+        "description": "Dry goods wholesale case #022",
+        "quantity": "4",
+        "unit_price": "10.25",
+        "line_discount_percent": "0",
+        "line_discount": "0.00",
+        "line_total": "41.00"
+      },
+      {
+        "line_number": 23,
+        "sku": "SKU-05-23",
+        "description": "Dry goods wholesale case #023",
+        "quantity": "5",
+        "unit_price": "11.25",
+        "line_discount_percent": "0",
+        "line_discount": "0.00",
+        "line_total": "56.25"
+      },
+      {
+        "line_number": 24,
+        "sku": "SKU-05-24",
+        "description": "Dry goods wholesale case #024",
+        "quantity": "2",
+        "unit_price": "12.25",
+        "line_discount_percent": "0",
+        "line_discount": "0.00",
+        "line_total": "24.50"
+      },
+      {
+        "line_number": 25,
+        "sku": "SKU-05-25",
+        "description": "Dry goods wholesale case #025",
+        "quantity": "3",
+        "unit_price": "13.25",
+        "line_discount_percent": "0",
+        "line_discount": "0.00",
+        "line_total": "39.75"
+      },
+      {
+        "line_number": 26,
+        "sku": "SKU-05-26",
+        "description": "Dry goods wholesale case #026",
+        "quantity": "4",
+        "unit_price": "14.25",
+        "line_discount_percent": "0",
+        "line_discount": "0.00",
+        "line_total": "57.00"
+      },
+      {
+        "line_number": 27,
+        "sku": "SKU-05-27",
+        "description": "Dry goods wholesale case #027",
+        "quantity": "5",
+        "unit_price": "6.25",
+        "line_discount_percent": "0",
+        "line_discount": "0.00",
+        "line_total": "31.25"
+      },
+      {
+        "line_number": 28,
+        "sku": "SKU-05-28",
+        "description": "Dry goods wholesale case #028",
+        "quantity": "2",
+        "unit_price": "7.25",
+        "line_discount_percent": "0",
+        "line_discount": "0.00",
+        "line_total": "14.50"
+      },
+      {
+        "line_number": 29,
+        "sku": "SKU-05-29",
+        "description": "Dry goods wholesale case #029",
+        "quantity": "3",
+        "unit_price": "8.25",
+        "line_discount_percent": "0",
+        "line_discount": "0.00",
+        "line_total": "24.75"
+      },
+      {
+        "line_number": 30,
+        "sku": "SKU-05-30",
+        "description": "Dry goods wholesale case #030",
+        "quantity": "4",
+        "unit_price": "9.25",
+        "line_discount_percent": "0",
+        "line_discount": "0.00",
+        "line_total": "37.00"
+      },
+      {
+        "line_number": 31,
+        "sku": "SKU-05-31",
+        "description": "Dry goods wholesale case #031",
+        "quantity": "5",
+        "unit_price": "10.25",
+        "line_discount_percent": "0",
+        "line_discount": "0.00",
+        "line_total": "51.25"
+      },
+      {
+        "line_number": 32,
+        "sku": "SKU-05-32",
+        "description": "Dry goods wholesale case #032",
+        "quantity": "2",
+        "unit_price": "11.25",
+        "line_discount_percent": "0",
+        "line_discount": "0.00",
+        "line_total": "22.50"
+      },
+      {
+        "line_number": 33,
+        "sku": "SKU-05-33",
+        "description": "Dry goods wholesale case #033",
+        "quantity": "3",
+        "unit_price": "12.25",
+        "line_discount_percent": "0",
+        "line_discount": "0.00",
+        "line_total": "36.75"
+      },
+      {
+        "line_number": 34,
+        "sku": "SKU-05-34",
+        "description": "Dry goods wholesale case #034",
+        "quantity": "4",
+        "unit_price": "13.25",
+        "line_discount_percent": "0",
+        "line_discount": "0.00",
+        "line_total": "53.00"
+      },
+      {
+        "line_number": 35,
+        "sku": "SKU-05-35",
+        "description": "Dry goods wholesale case #035",
+        "quantity": "5",
+        "unit_price": "14.25",
+        "line_discount_percent": "0",
+        "line_discount": "0.00",
+        "line_total": "71.25"
+      },
+      {
+        "line_number": 36,
+        "sku": "SKU-05-36",
+        "description": "Dry goods wholesale case #036",
+        "quantity": "2",
+        "unit_price": "6.25",
+        "line_discount_percent": "0",
+        "line_discount": "0.00",
+        "line_total": "12.50"
+      },
+      {
+        "line_number": 37,
+        "sku": "SKU-05-37",
+        "description": "Dry goods wholesale case #037",
+        "quantity": "3",
+        "unit_price": "7.25",
+        "line_discount_percent": "0",
+        "line_discount": "0.00",
+        "line_total": "21.75"
+      },
+      {
+        "line_number": 38,
+        "sku": "SKU-05-38",
+        "description": "Dry goods wholesale case #038",
+        "quantity": "4",
+        "unit_price": "8.25",
+        "line_discount_percent": "0",
+        "line_discount": "0.00",
+        "line_total": "33.00"
+      },
+      {
+        "line_number": 39,
+        "sku": "SKU-05-39",
+        "description": "Dry goods wholesale case #039",
+        "quantity": "5",
+        "unit_price": "9.25",
+        "line_discount_percent": "0",
+        "line_discount": "0.00",
+        "line_total": "46.25"
+      },
+      {
+        "line_number": 40,
+        "sku": "SKU-05-40",
+        "description": "Dry goods wholesale case #040",
+        "quantity": "2",
+        "unit_price": "10.25",
+        "line_discount_percent": "0",
+        "line_discount": "0.00",
+        "line_total": "20.50"
+      }
+    ],
+    "verdict": "VERIFIED",
+    "review_reason": null
+  },
+  "inv_13": {
+    "document_type": "invoice",
+    "tax_mode": "exclusive",
+    "vendor_name": "Maple Leaf Advisory Inc",
+    "invoice_number": "MLI-2026-199",
+    "invoice_date": "2026-08-29",
+    "due_date": "2026-09-28",
+    "currency": "CAD",
+    "subtotal": "2800.00",
+    "tax": "364.00",
+    "shipping": "0.00",
+    "other_charges": "0.00",
+    "discount": "0.00",
+    "grand_total": "3164.00",
+    "t_number": "84921 6304 RT0001",
+    "line_items": [
+      {
+        "line_number": 1,
+        "sku": "SKU-13-01",
+        "description": "Cloud security review hours",
+        "quantity": "16",
+        "unit_price": "145.00",
+        "line_discount_percent": "0",
+        "line_discount": "0.00",
+        "line_total": "2320.00"
+      },
+      {
+        "line_number": 2,
+        "sku": "SKU-13-02",
+        "description": "Compliance documentation pack",
+        "quantity": "1",
+        "unit_price": "480.00",
+        "line_discount_percent": "0",
+        "line_discount": "0.00",
+        "line_total": "480.00"
+      }
+    ],
+    "verdict": "NEEDS_REVIEW",
+    "review_reason": "The math checks out: 16 x 145 = 2,320, plus 480 = 2,800, plus 13% HST of 364 = 3,164. However, the payment details don't match the vendor. The vendor is a Toronto, Canada company billing in CAD, but asks for payment by UK BACS with a sort code (20-45-18) and account 61940823 at 'Meridian Clearing Bank'. Canadian banks don't use sort codes. This could be a sign of altered bank details or payment fraud. Confirm the bank details with the vendor through a known contact before paying. Also, 13% Canadian HST is charged to a UK customer (London address). Services supplied to non-residents are often zero-rated, so check that the tax is correct."
+  },
+  "inv_12": {
+    "document_type": "invoice",
+    "tax_mode": "inclusive",
+    "vendor_name": "Southern Cross Supply Pty Ltd",
+    "invoice_number": "SCP-2026-512",
+    "invoice_date": "2026-08-28",
+    "due_date": "2026-09-27",
+    "currency": "AUD",
+    "subtotal": "800.00",
+    "tax": "80.00",
+    "shipping": "0.00",
+    "other_charges": "0.00",
+    "discount": "0.00",
+    "grand_total": "880.00",
+    "t_number": null,
+    "line_items": [
+      {
+        "line_number": 1,
+        "sku": "SKU-12-01",
+        "description": "Compostable mailers 500pk (GST incl)",
+        "quantity": "6",
+        "unit_price": "110.00",
+        "line_discount_percent": "0",
+        "line_discount": "0.00",
+        "line_total": "660.00"
+      },
+      {
+        "line_number": 2,
+        "sku": "SKU-12-02",
+        "description": "Kraft packing tape 24pk (GST incl)",
+        "quantity": "10",
+        "unit_price": "22.00",
+        "line_discount_percent": "0",
+        "line_discount": "0.00",
+        "line_total": "220.00"
+      }
+    ],
+    "verdict": "NEEDS_REVIEW",
+    "review_reason": "The amounts are consistent: tax-inclusive lines total A$880.00, which is A$800.00 net plus A$80.00 GST (10%). However, the payment details look wrong for this vendor. Southern Cross Supply is a Sydney company invoicing in AUD, but it asks for payment by BACS to a UK-style sort code (20-45-18) and account (61940823) at 'Meridian Clearing Bank'. Australian businesses normally give a BSB number, not a sort code. Also, the ABN 48 612 904 317 fails the standard ABN checksum. Please confirm the bank details with the vendor through a known contact before paying."
+  },
+  "inv_14": {
+    "document_type": "invoice",
+    "tax_mode": "exclusive",
+    "vendor_name": "Highland Creative Studio Ltd",
+    "invoice_number": "HDS-018",
+    "invoice_date": "2026-08-30",
+    "due_date": "2026-09-29",
+    "currency": "GBP",
+    "subtotal": "750.00",
+    "tax": "0.00",
+    "shipping": "0.00",
+    "other_charges": "0.00",
+    "discount": "0.00",
+    "grand_total": "750.00",
+    "t_number": null,
+    "line_items": [
+      {
+        "line_number": 1,
+        "sku": "SKU-14-01",
+        "description": "Product brochure layout",
+        "quantity": "1",
+        "unit_price": "620.00",
+        "line_discount_percent": "0",
+        "line_discount": "0.00",
+        "line_total": "620.00"
+      },
+      {
+        "line_number": 2,
+        "sku": "SKU-14-02",
+        "description": "Print-ready vector export",
+        "quantity": "1",
+        "unit_price": "130.00",
+        "line_discount_percent": "0",
+        "line_discount": "0.00",
+        "line_total": "130.00"
+      }
+    ],
+    "verdict": "VERIFIED",
+    "review_reason": null
+  },
+  "inv_11": {
+    "document_type": "invoice",
+    "tax_mode": "exclusive",
+    "vendor_name": "Clyde Precision Instruments Ltd",
+    "invoice_number": "CPI-2026-88",
+    "invoice_date": "2026-08-27",
+    "due_date": "2026-09-26",
+    "currency": "GBP",
+    "subtotal": "1550.00",
+    "tax": "0.00",
+    "shipping": "65.00",
+    "other_charges": "0.00",
+    "discount": "0.00",
+    "grand_total": "1615.00",
+    "t_number": null,
+    "line_items": [
+      {
+        "line_number": 1,
+        "sku": "SKU-11-01",
+        "description": "Calibration gauge set (Zero-rated export)",
+        "quantity": "5",
+        "unit_price": "310.00",
+        "line_discount_percent": "0",
+        "line_discount": "0.00",
+        "line_total": "1550.00"
+      }
+    ],
+    "verdict": "NEEDS_REVIEW",
+    "review_reason": "The math checks out: 5 x 310.00 = 1,550.00, plus 65.00 shipping and 0.00 VAT gives 1,615.00. However, the line is described as a 'Zero-rated export' and VAT is charged at 0%, but the customer (Mercer & Finch Trading Ltd) is at a London, UK address. A UK-to-UK sale would not normally qualify as a zero-rated export, so 20% VAT may be missing. The Tax Analysis Summary is also inconsistent: it shows a Net Base of 1,550.00 but a Gross of 1,615.00, which leaves the 65.00 shipping out of the tax base. Please confirm the VAT treatment with the vendor before recording."
+  },
+  "inv_15": {
+    "document_type": "invoice",
+    "tax_mode": "exclusive",
+    "vendor_name": "Rheinwerk Automation GmbH",
+    "invoice_number": "RE-2026-1001",
+    "invoice_date": "2026-09-01",
+    "due_date": "2026-10-01",
+    "currency": "EUR",
+    "subtotal": "1288.00",
+    "tax": "244.72",
+    "shipping": "0.00",
+    "other_charges": "0.00",
+    "discount": "0.00",
+    "grand_total": "1532.72",
+    "t_number": null,
+    "line_items": [
+      {
+        "line_number": 1,
+        "sku": "SKU-15-01",
+        "description": "SPS Steuerungsmodul X20",
+        "quantity": "4",
+        "unit_price": "245.00",
+        "line_discount_percent": "0",
+        "line_discount": "0.00",
+        "line_total": "980.00"
+      },
+      {
+        "line_number": 2,
+        "sku": "SKU-15-02",
+        "description": "DIN-Schienen Netzteil 24V",
+        "quantity": "8",
+        "unit_price": "38.50",
+        "line_discount_percent": "0",
+        "line_discount": "0.00",
+        "line_total": "308.00"
+      }
+    ],
+    "verdict": "VERIFIED",
+    "review_reason": null
+  },
+  "inv_16": {
+    "document_type": "invoice",
+    "tax_mode": "exclusive",
+    "vendor_name": "Alpenkraft Großhandel GmbH",
+    "invoice_number": "RE-2026-1002",
+    "invoice_date": "2026-09-02",
+    "due_date": "2026-10-02",
+    "currency": "EUR",
+    "subtotal": "750.00",
+    "tax": "52.05",
+    "shipping": "18.50",
+    "other_charges": "0.00",
+    "discount": "25.00",
+    "grand_total": "795.55",
+    "t_number": null,
+    "line_items": [
+      {
+        "line_number": 1,
+        "sku": "SKU-16-01",
+        "description": "Kaffeebohnen Bio 1 kg",
+        "quantity": "30",
+        "unit_price": "14.20",
+        "line_discount_percent": "2.82",
+        "line_discount": "12.00",
+        "line_total": "414.00"
+      },
+      {
+        "line_number": 2,
+        "sku": "SKU-16-02",
+        "description": "Haferdrink Barista 12er Karton",
+        "quantity": "15",
+        "unit_price": "22.40",
+        "line_discount_percent": "0.00",
+        "line_discount": "0.00",
+        "line_total": "336.00"
+      }
+    ],
+    "verdict": "NEEDS_REVIEW",
+    "review_reason": "The math checks out: 750.00 + 18.50 shipping - 25.00 discount = 743.50 net, plus 7% VAT 52.05 = 795.55 gross. However, the invoice deducts a prior down payment (Anzahlung) of 200.00 EUR. The amount actually payable is 595.55 EUR, not the 795.55 EUR invoice total. Please match this against the earlier down-payment invoice or payment before recording, so it is not double-counted. The vendor email domain uses a special character (alpenkraftgroßhandel.de), so it is worth confirming the vendor contact and bank details (IBAN DE44 5001 0517 5407 3249 31). The invoice also states that the embedded ZUGFeRD XML is the legally binding version and should be checked against the visible PDF."
+  },
+  "inv_19": {
+    "document_type": "unknown",
+    "tax_mode": "exclusive",
+    "vendor_name": "Hansa Metallhandel GmbH",
+    "invoice_number": "GS-2026-389",
+    "invoice_date": "2026-09-05",
+    "due_date": "2026-10-05",
+    "currency": "EUR",
+    "subtotal": "2000.00",
+    "tax": "0.00",
+    "shipping": "0.00",
+    "other_charges": "0.00",
+    "discount": "0.00",
+    "grand_total": "2000.00",
+    "t_number": null,
+    "line_items": [
+      {
+        "line_number": 1,
+        "sku": "SKU-19-01",
+        "description": "Aluminiumprofil 6060 (Innergemeinschaftlich)",
+        "quantity": "40",
+        "unit_price": "50.00",
+        "line_discount_percent": "0",
+        "line_discount": "0.00",
+        "line_total": "2000.00"
+      }
+    ],
+    "verdict": "NEEDS_REVIEW",
+    "review_reason": "The document type is unclear. It is titled 'GUTSCHRIFT (Selbst ausgestellte Rechnung)', which means a self-billing invoice. A self-billing invoice is normally issued by the buyer, but this one is issued by the supplier, Hansa Metallhandel GmbH. It also uses the supplier's own bank details and asks for payment within 30 days. 'Gutschrift' can also mean a credit note, which would reverse the direction of payment. Please confirm whether this is a payable invoice (EUR 2,000.00) or a credit note before recording it. The figures themselves are consistent: 40 x 50.00 = 2,000.00, with 0% VAT for an intra-EU supply under § 4 Nr. 1b UStG. The PDF says the embedded ZUGFeRD XML file is the legally binding version, so check that the XML matches these figures."
+  },
+  "inv_18": {
+    "document_type": "invoice",
+    "tax_mode": "exclusive",
+    "vendor_name": "Nordsee Feinmechanik GmbH",
+    "invoice_number": "RE-2026-1004",
+    "invoice_date": "2026-09-04",
+    "due_date": "2026-10-04",
+    "currency": "EUR",
+    "subtotal": "1235.07",
+    "tax": "234.66",
+    "shipping": "0.00",
+    "other_charges": "0.00",
+    "discount": "0.00",
+    "grand_total": "1469.73",
+    "t_number": null,
+    "line_items": [
+      {
+        "line_number": 1,
+        "sku": "SKU-18-01",
+        "description": "Präzisionslager 12 mm",
+        "quantity": "100",
+        "unit_price": "12.34",
+        "line_discount_percent": "0",
+        "line_discount": "0.00",
+        "line_total": "1234.00"
+      },
+      {
+        "line_number": 2,
+        "sku": "SKU-18-02",
+        "description": "Dichtungssatz Typ B",
+        "quantity": "1",
+        "unit_price": "1.07",
+        "line_discount_percent": "0",
+        "line_discount": "0.00",
+        "line_total": "1.07"
+      }
+    ],
+    "verdict": "NEEDS_REVIEW",
+    "review_reason": "The amounts check out (1,235.07 net + 19% VAT 234.66 = 1,469.73), but the bank details do not match each other. The IBAN DE44 5001 0517 5407 3249 31 has a valid checksum, but its bank code 50010517 normally belongs to ING-DiBa, while the BIC printed is COBADEFFXXX (Commerzbank). Mismatched bank details can be a sign of payment fraud. Confirm the account with the vendor through a known contact before paying. Also, the invoice says the embedded ZUGFeRD XML is the legally binding version, and it could not be checked against this image."
+  },
+  "inv_21": {
+    "document_type": "invoice",
+    "tax_mode": "exclusive",
+    "vendor_name": "Isarkreis Digital GmbH",
+    "invoice_number": "RE-2026-9901",
+    "invoice_date": "2026-09-07",
+    "due_date": "2026-10-07",
+    "currency": "EUR",
+    "subtotal": "500.00",
+    "tax": "95.00",
+    "shipping": "0.00",
+    "other_charges": "0.00",
+    "discount": "0.00",
+    "grand_total": "999.00",
+    "t_number": null,
+    "line_items": [
+      {
+        "line_number": 1,
+        "sku": "SKU-21-01",
+        "description": "Jahreslizenz Software-Wartung",
+        "quantity": "1",
+        "unit_price": "500.00",
+        "line_discount_percent": "0",
+        "line_discount": "0.00",
+        "line_total": "500.00"
+      }
+    ],
+    "verdict": "NEEDS_REVIEW",
+    "review_reason": "The printed total does not add up. Net 500.00 EUR plus 19% VAT of 95.00 EUR equals 595.00 EUR, but the stated total due ('Bruttobetrag') is 999.00 EUR. That is a difference of 404.00 EUR. The invoice also says the embedded ZUGFeRD XML file, not the printed page, is the legally binding version. Check the XML data and confirm the correct amount with the vendor before recording or paying."
+  },
+  "inv_17": {
+    "document_type": "invoice",
+    "tax_mode": "exclusive",
+    "vendor_name": "Elbmetall Stahlbau AG",
+    "invoice_number": "RE-2026-1003",
+    "invoice_date": "2026-09-03",
+    "due_date": "2026-10-03",
+    "currency": "EUR",
+    "subtotal": "370.00",
+    "tax": "70.30",
+    "shipping": "0.00",
+    "other_charges": "0.00",
+    "discount": "0.00",
+    "grand_total": "440.30",
+    "t_number": null,
+    "line_items": [
+      {
+        "line_number": 1,
+        "sku": "SKU-17-01",
+        "description": "Edelstahlschrauben M8 (Preis je 10 Stk.)",
+        "quantity": "25",
+        "unit_price": "10.00",
+        "line_discount_percent": "0",
+        "line_discount": "0.00",
+        "line_total": "250.00"
+      },
+      {
+        "line_number": 2,
+        "sku": "SKU-17-02",
+        "description": "Unterlegscheiben M8 DIN 125",
+        "quantity": "50",
+        "unit_price": "2.40",
+        "line_discount_percent": "0",
+        "line_discount": "0.00",
+        "line_total": "120.00"
+      }
+    ],
+    "verdict": "NEEDS_REVIEW",
+    "review_reason": "The amounts add up (370.00 net + 19% VAT 70.30 = 440.30), but the bank details look inconsistent. The IBAN DE44 5001 0517 5407 3249 31 uses bank code 50010517 (ING-DiBa), while the BIC given is COBADEFFXXX (Commerzbank). This IBAN is also a widely published sample IBAN. Please confirm the vendor's bank account through a known contact before paying. Also, the invoice says the embedded ZUGFeRD XML is the authoritative version; this extraction only covers the visible page, so check it against the XML data."
+  },
+  "inv_22": {
+    "document_type": "invoice",
+    "tax_mode": "exclusive",
+    "vendor_name": "Spreeblick Medientechnik GmbH",
+    "invoice_number": "RE-2026-8802",
+    "invoice_date": "2026-09-08",
+    "due_date": "2026-10-08",
+    "currency": "EUR",
+    "subtotal": "360.00",
+    "tax": "68.40",
+    "shipping": "0.00",
+    "other_charges": "0.00",
+    "discount": "0.00",
+    "grand_total": "428.40",
+    "t_number": null,
+    "line_items": [
+      {
+        "line_number": 1,
+        "sku": "SKU-22-01",
+        "description": "Studio-Mikrofonarm Pro",
+        "quantity": "2",
+        "unit_price": "180.00",
+        "line_discount_percent": "0",
+        "line_discount": "0.00",
+        "line_total": "360.00"
+      }
+    ],
+    "verdict": "NEEDS_REVIEW",
+    "review_reason": "The amounts add up correctly: 2 x 180.00 = 360.00, plus 19% VAT of 68.40, gives 428.40. However, the bank details don't match each other. The IBAN DE44 5001 0517 5407 3249 31 uses bank code 50010517, which belongs to ING-DiBa. The BIC listed, COBADEFFXXX, belongs to Commerzbank. This IBAN also appears to be a widely used sample/example IBAN. Mismatched or altered bank details are a common sign of payment fraud. Confirm the account with the vendor using a known contact before paying. Also, the invoice says the embedded ZUGFeRD XML is the legally binding version, and it should be checked against these printed details."
+  },
+  "inv_20": {
+    "document_type": "invoice",
+    "tax_mode": "exclusive",
+    "vendor_name": "Mainkreis Bürotechnik GmbH",
+    "invoice_number": "RE-2026-1006",
+    "invoice_date": "2026-09-06",
+    "due_date": "2026-10-06",
+    "currency": "EUR",
+    "subtotal": "1680.00",
+    "tax": "319.20",
+    "shipping": "0.00",
+    "other_charges": "0.00",
+    "discount": "0.00",
+    "grand_total": "1999.20",
+    "t_number": null,
+    "line_items": [
+      {
+        "line_number": 1,
+        "sku": "SKU-20-01",
+        "description": "Toner Kartusche Serie 01",
+        "quantity": "2",
+        "unit_price": "32.50",
+        "line_discount_percent": "0",
+        "line_discount": "0.00",
+        "line_total": "65.00"
+      },
+      {
+        "line_number": 2,
+        "sku": "SKU-20-02",
+        "description": "Toner Kartusche Serie 02",
+        "quantity": "2",
+        "unit_price": "33.50",
+        "line_discount_percent": "0",
+        "line_discount": "0.00",
+        "line_total": "67.00"
+      },
+      {
+        "line_number": 3,
+        "sku": "SKU-20-03",
+        "description": "Toner Kartusche Serie 03",
+        "quantity": "2",
+        "unit_price": "34.50",
+        "line_discount_percent": "0",
+        "line_discount": "0.00",
+        "line_total": "69.00"
+      },
+      {
+        "line_number": 4,
+        "sku": "SKU-20-04",
+        "description": "Toner Kartusche Serie 04",
+        "quantity": "2",
+        "unit_price": "35.50",
+        "line_discount_percent": "0",
+        "line_discount": "0.00",
+        "line_total": "71.00"
+      },
+      {
+        "line_number": 5,
+        "sku": "SKU-20-05",
+        "description": "Toner Kartusche Serie 05",
+        "quantity": "2",
+        "unit_price": "36.50",
+        "line_discount_percent": "0",
+        "line_discount": "0.00",
+        "line_total": "73.00"
+      },
+      {
+        "line_number": 6,
+        "sku": "SKU-20-06",
+        "description": "Toner Kartusche Serie 06",
+        "quantity": "2",
+        "unit_price": "37.50",
+        "line_discount_percent": "0",
+        "line_discount": "0.00",
+        "line_total": "75.00"
+      },
+      {
+        "line_number": 7,
+        "sku": "SKU-20-07",
+        "description": "Toner Kartusche Serie 07",
+        "quantity": "2",
+        "unit_price": "38.50",
+        "line_discount_percent": "0",
+        "line_discount": "0.00",
+        "line_total": "77.00"
+      },
+      {
+        "line_number": 8,
+        "sku": "SKU-20-08",
+        "description": "Toner Kartusche Serie 08",
+        "quantity": "2",
+        "unit_price": "39.50",
+        "line_discount_percent": "0",
+        "line_discount": "0.00",
+        "line_total": "79.00"
+      },
+      {
+        "line_number": 9,
+        "sku": "SKU-20-09",
+        "description": "Toner Kartusche Serie 09",
+        "quantity": "2",
+        "unit_price": "40.50",
+        "line_discount_percent": "0",
+        "line_discount": "0.00",
+        "line_total": "81.00"
+      },
+      {
+        "line_number": 10,
+        "sku": "SKU-20-10",
+        "description": "Toner Kartusche Serie 10",
+        "quantity": "2",
+        "unit_price": "41.50",
+        "line_discount_percent": "0",
+        "line_discount": "0.00",
+        "line_total": "83.00"
+      },
+      {
+        "line_number": 11,
+        "sku": "SKU-20-11",
+        "description": "Toner Kartusche Serie 11",
+        "quantity": "2",
+        "unit_price": "42.50",
+        "line_discount_percent": "0",
+        "line_discount": "0.00",
+        "line_total": "85.00"
+      },
+      {
+        "line_number": 12,
+        "sku": "SKU-20-12",
+        "description": "Toner Kartusche Serie 12",
+        "quantity": "2",
+        "unit_price": "43.50",
+        "line_discount_percent": "0",
+        "line_discount": "0.00",
+        "line_total": "87.00"
+      },
+      {
+        "line_number": 13,
+        "sku": "SKU-20-13",
+        "description": "Toner Kartusche Serie 13",
+        "quantity": "2",
+        "unit_price": "44.50",
+        "line_discount_percent": "0",
+        "line_discount": "0.00",
+        "line_total": "89.00"
+      },
+      {
+        "line_number": 14,
+        "sku": "SKU-20-14",
+        "description": "Toner Kartusche Serie 14",
+        "quantity": "2",
+        "unit_price": "45.50",
+        "line_discount_percent": "0",
+        "line_discount": "0.00",
+        "line_total": "91.00"
+      },
+      {
+        "line_number": 15,
+        "sku": "SKU-20-15",
+        "description": "Toner Kartusche Serie 15",
+        "quantity": "2",
+        "unit_price": "46.50",
+        "line_discount_percent": "0",
+        "line_discount": "0.00",
+        "line_total": "93.00"
+      },
+      {
+        "line_number": 16,
+        "sku": "SKU-20-16",
+        "description": "Toner Kartusche Serie 16",
+        "quantity": "2",
+        "unit_price": "47.50",
+        "line_discount_percent": "0",
+        "line_discount": "0.00",
+        "line_total": "95.00"
+      },
+      {
+        "line_number": 17,
+        "sku": "SKU-20-17",
+        "description": "Toner Kartusche Serie 17",
+        "quantity": "2",
+        "unit_price": "48.50",
+        "line_discount_percent": "0",
+        "line_discount": "0.00",
+        "line_total": "97.00"
+      },
+      {
+        "line_number": 18,
+        "sku": "SKU-20-18",
+        "description": "Toner Kartusche Serie 18",
+        "quantity": "2",
+        "unit_price": "49.50",
+        "line_discount_percent": "0",
+        "line_discount": "0.00",
+        "line_total": "99.00"
+      },
+      {
+        "line_number": 19,
+        "sku": "SKU-20-19",
+        "description": "Toner Kartusche Serie 19",
+        "quantity": "2",
+        "unit_price": "50.50",
+        "line_discount_percent": "0",
+        "line_discount": "0.00",
+        "line_total": "101.00"
+      },
+      {
+        "line_number": 20,
+        "sku": "SKU-20-20",
+        "description": "Toner Kartusche Serie 20",
+        "quantity": "2",
+        "unit_price": "51.50",
+        "line_discount_percent": "0",
+        "line_discount": "0.00",
+        "line_total": "103.00"
+      }
+    ],
+    "verdict": "NEEDS_REVIEW",
+    "review_reason": "The arithmetic checks out: the line totals sum to 1,680.00, 19% VAT is 319.20, and the gross total is 1,999.20. However, the bank details are inconsistent. IBAN DE44 5001 0517 5407 3249 31 uses bank code 50010517, which belongs to ING-DiBa. It is also a widely published sample IBAN. The stated BIC COBADEFFXXX belongs to Commerzbank, so it does not match the IBAN. Before paying, confirm the bank details with the vendor through a known channel. Two smaller points: the payment terms say 'Enthaltene Umsatzsteuer' (VAT included), but the totals show VAT added on top of the net amount. The invoice also states that the embedded ZUGFeRD XML is the legally binding version, and that XML was not available to check against the PDF."
+  },
+  "inv_24": {
+    "document_type": "invoice",
+    "tax_mode": "exclusive",
+    "vendor_name": "Bordeaux Atlantique Logistique SARL",
+    "invoice_number": "FA-2026-0302",
+    "invoice_date": "2026-09-10",
+    "due_date": "2026-10-10",
+    "currency": "EUR",
+    "subtotal": "2100.00",
+    "tax": "0.00",
+    "shipping": "120.00",
+    "other_charges": "0.00",
+    "discount": "0.00",
+    "grand_total": "2220.00",
+    "t_number": null,
+    "line_items": [
+      {
+        "line_number": 1,
+        "sku": "SKU-24-01",
+        "description": "Palette caisses bois export",
+        "quantity": "12",
+        "unit_price": "175.00",
+        "line_discount_percent": "0",
+        "line_discount": "0.00",
+        "line_total": "2100.00"
+      }
+    ],
+    "verdict": "NEEDS_REVIEW",
+    "review_reason": "The seller's VAT number (FR42812345672) does not match its stated SIREN (812 345 678). The SIREN ends in 678, but the VAT number ends in 672. The VAT key also fails the standard French checksum, and the SIREN fails its own check-digit test. The invoice relies on a 0% intra-community VAT exemption (Art. 262 ter I CGI), which requires a valid seller VAT ID. Please verify the vendor's identity, VAT number and IBAN before paying. The amounts themselves add up: 12 x 175.00 = 2100.00, plus 120.00 shipping, gives 2220.00."
+  },
+  "inv_23": {
+    "document_type": "invoice",
+    "tax_mode": "exclusive",
+    "vendor_name": "Atelier Lumière Composants SAS",
+    "invoice_number": "FA-2026-0301",
+    "invoice_date": "2026-09-09",
+    "due_date": "2026-10-09",
+    "currency": "EUR",
+    "subtotal": "2400.00",
+    "tax": "480.00",
+    "shipping": "0.00",
+    "other_charges": "0.00",
+    "discount": "0.00",
+    "grand_total": "2880.00",
+    "t_number": null,
+    "line_items": [
+      {
+        "line_number": 1,
+        "sku": "SKU-23-01",
+        "description": "Connecteur étanche IP67",
+        "quantity": "100",
+        "unit_price": "14.50",
+        "line_discount_percent": "0",
+        "line_discount": "0.00",
+        "line_total": "1450.00"
+      },
+      {
+        "line_number": 2,
+        "sku": "SKU-23-02",
+        "description": "Câble blindé 50 m",
+        "quantity": "5",
+        "unit_price": "190.00",
+        "line_discount_percent": "0",
+        "line_discount": "0.00",
+        "line_total": "950.00"
+      }
+    ],
+    "verdict": "NEEDS_REVIEW",
+    "review_reason": "The vendor's VAT number does not match its company registration number. The VAT number shown is FR42812345671, which contains 812345671, but the header lists SIREN 812 345 678. A French VAT number should contain the SIREN, which would give FR25812345678. The amounts add up correctly. Confirm the vendor's identity and bank details with the vendor before paying."
+  },
+  "inv_25": {
+    "document_type": "invoice",
+    "tax_mode": "exclusive",
+    "vendor_name": "Seine Industrie Équipement SAS",
+    "invoice_number": "FA-2026-0303",
+    "invoice_date": "2026-09-11",
+    "due_date": "2026-10-11",
+    "currency": "EUR",
+    "subtotal": "1110.00",
+    "tax": "217.60",
+    "shipping": "28.00",
+    "other_charges": "0.00",
+    "discount": "50.00",
+    "grand_total": "1305.60",
+    "t_number": null,
+    "line_items": [
+      {
+        "line_number": 1,
+        "sku": "SKU-25-01",
+        "description": "Imprimante thermique étiquettes",
+        "quantity": "3",
+        "unit_price": "320.00",
+        "line_discount_percent": "3.125",
+        "line_discount": "30.00",
+        "line_total": "930.00"
+      },
+      {
+        "line_number": 2,
+        "sku": "SKU-25-02",
+        "description": "Rouleaux thermiques x20",
+        "quantity": "4",
+        "unit_price": "45.00",
+        "line_discount_percent": "0",
+        "line_discount": "0.00",
+        "line_total": "180.00"
+      }
+    ],
+    "verdict": "NEEDS_REVIEW",
+    "review_reason": "The amounts are correct: 930 + 180 = 1,110.00 HT, plus 28.00 shipping, minus 50.00 discount = 1,088.00, plus 20% VAT of 217.60 = 1,305.60. The vendor's tax IDs are the problem. A French VAT number should be FR + check key + the 9-digit SIREN. The invoice shows SIREN 812 345 678 but VAT number FR42812345673, which embeds 812345673 instead. The check key 42 is also wrong: it should be 25 for SIREN 812345678, or 10 for 812345673. The SIREN itself fails the Luhn check digit test. Please confirm the vendor's identity, SIREN/VAT registration and bank details (IBAN FR76 3000 6000 0112 3456 7890 189) before paying."
+  },
+  "inv_26": {
+    "document_type": "invoice",
+    "tax_mode": "exclusive",
+    "vendor_name": "Marseille Provence Conseil SARL",
+    "invoice_number": "FA-2026-0304",
+    "invoice_date": "2026-09-12",
+    "due_date": "2026-10-12",
+    "currency": "EUR",
+    "subtotal": "1450.00",
+    "tax": "290.00",
+    "shipping": "0.00",
+    "other_charges": "0.00",
+    "discount": "0.00",
+    "grand_total": "1740.00",
+    "t_number": null,
+    "line_items": [
+      {
+        "line_number": 1,
+        "sku": "SKU-26-01",
+        "description": "Mission audit mensuel",
+        "quantity": "2",
+        "unit_price": "650.00",
+        "line_discount_percent": "0",
+        "line_discount": "0.00",
+        "line_total": "1300.00"
+      },
+      {
+        "line_number": 2,
+        "sku": "SKU-26-02",
+        "description": "Frais de dossier administratif",
+        "quantity": "1",
+        "unit_price": "150.00",
+        "line_discount_percent": "0",
+        "line_discount": "0.00",
+        "line_total": "150.00"
+      }
+    ],
+    "verdict": "NEEDS_REVIEW",
+    "review_reason": "The totals add up correctly (1,450.00 HT + 290.00 VAT at 20% = 1,740.00 TTC), but the vendor's identity details do not match. The VAT number FR42812345674 does not match SIREN 812 345 678. A French VAT number should contain the SIREN, which would give FR25812345678. The VAT number shown has a different SIREN (…674 instead of …678) and an invalid check key. Also, the company is named 'Marseille Provence Conseil' but its address is in Toulouse. Please confirm the vendor's identity and bank details (IBAN FR76 3000 6000 0112 3456 7890 189) with a trusted source before paying."
+  },
+  "inv_27": {
+    "document_type": "invoice",
+    "tax_mode": "exclusive",
+    "vendor_name": "Toulouse Occitanie Imprimerie SA",
+    "invoice_number": "FA-2026-0305",
+    "invoice_date": "2026-09-13",
+    "due_date": "2026-10-13",
+    "currency": "EUR",
+    "subtotal": "1245.00",
+    "tax": "249.00",
+    "shipping": "0.00",
+    "other_charges": "0.00",
+    "discount": "0.00",
+    "grand_total": "1494.00",
+    "t_number": null,
+    "line_items": [
+      {
+        "line_number": 1,
+        "sku": "SKU-27-01",
+        "description": "Catalogues 64 pages quadrichromie",
+        "quantity": "250",
+        "unit_price": "4.80",
+        "line_discount_percent": "0",
+        "line_discount": "0.00",
+        "line_total": "1200.00"
+      },
+      {
+        "line_number": 2,
+        "sku": "SKU-27-02",
+        "description": "Livraison express palettes",
+        "quantity": "1",
+        "unit_price": "45.00",
+        "line_discount_percent": "0",
+        "line_discount": "0.00",
+        "line_total": "45.00"
+      }
+    ],
+    "verdict": "NEEDS_REVIEW",
+    "review_reason": "The vendor VAT number does not match the vendor's SIREN. The invoice shows SIREN 812 345 678 but VAT number FR42812345675: the last digits differ (…675 vs …678), and the check key 42 is not valid for either number. A valid French VAT number for this SIREN would be FR25812345678. Please confirm the vendor's identity and bank details before payment. Also, a 'REÇU' stamp partly covers the first line total; the amount is still readable, and the totals add up (1200.00 + 45.00 = 1245.00 HT, 20% TVA 249.00, total 1494.00)."
+  },
+  "inv_28": {
+    "document_type": "credit_note",
+    "tax_mode": "exclusive",
+    "vendor_name": "Lille Flandres Distribution SAS",
+    "invoice_number": "AV-2026-009",
+    "invoice_date": "2026-09-14",
+    "due_date": "2026-10-14",
+    "currency": "EUR",
+    "subtotal": "300.00",
+    "tax": "60.00",
+    "shipping": "0.00",
+    "other_charges": "0.00",
+    "discount": "0.00",
+    "grand_total": "360.00",
+    "t_number": null,
+    "line_items": [
+      {
+        "line_number": 1,
+        "sku": "SKU-28-01",
+        "description": "Avoir retour marchandise non conforme",
+        "quantity": "5",
+        "unit_price": "60.00",
+        "line_discount_percent": "0",
+        "line_discount": "0.00",
+        "line_total": "300.00"
+      }
+    ],
+    "verdict": "NEEDS_REVIEW",
+    "review_reason": "This is a credit note (AVOIR), not a payable invoice, so it should reduce the balance owed rather than be paid. Several things look wrong: (1) The credit note says 'Net à payer TTC' (net amount payable) and gives an IBAN for SEPA payment, but a credit note normally means the vendor owes money back, not the other way around. (2) The vendor is named 'Lille Flandres' but its address is in Toulouse. (3) The vendor VAT number FR42812345676 does not match SIREN 812345678; by the standard French formula the check key should be 25, not 42. Confirm directly with the vendor using contact details you already have on file, not the ones on this document, before recording or paying anything."
+  },
+  "inv_29": {
+    "document_type": "invoice",
+    "tax_mode": "exclusive",
+    "vendor_name": "関東精密工業株式会社 (Kanto Precision Works KK)",
+    "invoice_number": "JP-2026-001",
+    "invoice_date": "2026-09-15",
+    "due_date": "2026-10-31",
+    "currency": "JPY",
+    "subtotal": "37000",
+    "tax": "3700",
+    "shipping": "0",
+    "other_charges": "0",
+    "discount": "0",
+    "grand_total": "40700",
+    "t_number": "T8000000000001",
+    "line_items": [
+      {
+        "line_number": 1,
+        "sku": null,
+        "description": "CNCアルミ筐体加工（10%対象）",
+        "quantity": "20",
+        "unit_price": "1500",
+        "line_discount_percent": "0",
+        "line_discount": "0",
+        "line_total": "30000"
+      },
+      {
+        "line_number": 2,
+        "sku": null,
+        "description": "アルマイト表面処理（10%対象）",
+        "quantity": "20",
+        "unit_price": "350",
+        "line_discount_percent": "0",
+        "line_discount": "0",
+        "line_total": "7000"
+      }
+    ],
+    "verdict": "VERIFIED",
+    "review_reason": null
+  },
+  "inv_30": {
+    "document_type": "invoice",
+    "tax_mode": "exclusive",
+    "vendor_name": "大阪食品包材株式会社 (Osaka Food Packaging KK)",
+    "invoice_number": "JP-2026-002",
+    "invoice_date": "2026-09-16",
+    "due_date": "2026-10-31",
+    "currency": "JPY",
+    "subtotal": "29500",
+    "tax": "2530",
+    "shipping": "0",
+    "other_charges": "0",
+    "discount": "0",
+    "grand_total": "32030",
+    "t_number": "T7000000000002",
+    "line_items": [
+      {
+        "line_number": 1,
+        "sku": null,
+        "description": "業務用緑茶 10kg（※軽減税率8%）",
+        "quantity": "5",
+        "unit_price": "4200",
+        "line_discount_percent": "0",
+        "line_discount": "0",
+        "line_total": "21000"
+      },
+      {
+        "line_number": 2,
+        "sku": null,
+        "description": "発送用ダンボール箱（標準税率10%）",
+        "quantity": "10",
+        "unit_price": "850",
+        "line_discount_percent": "0",
+        "line_discount": "0",
+        "line_total": "8500"
+      }
+    ],
+    "verdict": "VERIFIED",
+    "review_reason": null
+  },
+  "inv_31": {
+    "document_type": "invoice",
+    "tax_mode": "exclusive",
+    "vendor_name": "京都宇治茶業株式会社 (Kyoto Uji Tea Trading KK)",
+    "invoice_number": "JP-2026-003",
+    "invoice_date": "2026-09-17",
+    "due_date": "2026-10-31",
+    "currency": "JPY",
+    "subtotal": "4590",
+    "tax": "391",
+    "shipping": "0",
+    "other_charges": "0",
+    "discount": "0",
+    "grand_total": "4981",
+    "t_number": "T6000000000003",
+    "line_items": [
+      {
+        "line_number": 1,
+        "sku": null,
+        "description": "特選抹茶缶（※軽減税率8%）",
+        "quantity": "3",
+        "unit_price": "1115",
+        "line_discount_percent": "0",
+        "line_discount": "0",
+        "line_total": "3345"
+      },
+      {
+        "line_number": 2,
+        "sku": null,
+        "description": "化粧箱パッケージ（標準税率10%）",
+        "quantity": "3",
+        "unit_price": "415",
+        "line_discount_percent": "0",
+        "line_discount": "0",
+        "line_total": "1245"
+      }
+    ],
+    "verdict": "VERIFIED",
+    "review_reason": null
+  },
+  "inv_33": {
+    "document_type": "invoice",
+    "tax_mode": "exclusive",
+    "vendor_name": "名古屋精密部品株式会社 (Nagoya Auto Parts KK)",
+    "invoice_number": "JP-2026-901",
+    "invoice_date": "2026-09-19",
+    "due_date": "2026-10-31",
+    "currency": "JPY",
+    "subtotal": "16666.5",
+    "tax": "1666.5",
+    "shipping": "0",
+    "other_charges": "0",
+    "discount": "0",
+    "grand_total": "18333",
+    "t_number": "T4000000000005",
+    "line_items": [
+      {
+        "line_number": 1,
+        "sku": null,
+        "description": "精密ワッシャー M10",
+        "quantity": "3",
+        "unit_price": "5555",
+        "line_discount_percent": "0",
+        "line_discount": "0",
+        "line_total": "16666.5"
+      }
+    ],
+    "verdict": "NEEDS_REVIEW",
+    "review_reason": "The line math does not match. 3 × ¥5,555 = ¥16,665, but the invoice shows ¥16,666.5, which is ¥1.5 higher. The yen amounts also include fractions (¥16,666.5 and ¥1,666.5), which is unusual for JPY. The tax does not match either: 10% of ¥16,666.5 is ¥1,666.65, but ¥1,666.5 is shown. If the correct base is ¥16,665, tax would be ¥1,666 (or ¥1,667 depending on rounding) and the total about ¥18,331–18,332, not ¥18,333. Please confirm the correct amounts with the vendor before recording."
+  },
+  "inv_32": {
+    "document_type": "invoice",
+    "tax_mode": "exclusive",
+    "vendor_name": "渋谷クラウドシステム株式会社 (Shibuya Cloud Systems KK)",
+    "invoice_number": "JP-2026-004",
+    "invoice_date": "2026-09-18",
+    "due_date": "2026-10-31",
+    "currency": "JPY",
+    "subtotal": "60000",
+    "tax": "6000",
+    "shipping": "0",
+    "other_charges": "0",
+    "discount": "0",
+    "grand_total": "66000",
+    "t_number": "T5000000000004",
+    "line_items": [
+      {
+        "line_number": 1,
+        "sku": null,
+        "description": "クラウド利用料（月額エンタープライズ）",
+        "quantity": "1",
+        "unit_price": "48000",
+        "line_discount_percent": "0",
+        "line_discount": "0",
+        "line_total": "48000"
+      },
+      {
+        "line_number": 2,
+        "sku": null,
+        "description": "専任サポートオプション",
+        "quantity": "1",
+        "unit_price": "12000",
+        "line_discount_percent": "0",
+        "line_discount": "0",
+        "line_total": "12000"
+      }
+    ],
+    "verdict": "VERIFIED",
+    "review_reason": null
+  },
+  "inv_34": {
+    "document_type": "invoice",
+    "tax_mode": "exclusive",
+    "vendor_name": "福岡海運貿易株式会社 (Fukuoka Maritime Trade KK)",
+    "invoice_number": "JP-2026-902",
+    "invoice_date": "2026-09-20",
+    "due_date": "2026-10-31",
+    "currency": "JPY",
+    "subtotal": "25000",
+    "tax": "2500",
+    "shipping": "0",
+    "other_charges": "0",
+    "discount": "0",
+    "grand_total": "27500",
+    "t_number": "T800000000001",
+    "line_items": [
+      {
+        "line_number": 1,
+        "sku": null,
+        "description": "物流コンサルティング業務",
+        "quantity": "1",
+        "unit_price": "25000",
+        "line_discount_percent": "0",
+        "line_discount": "0",
+        "line_total": "25000"
+      }
+    ],
+    "verdict": "NEEDS_REVIEW",
+    "review_reason": "The invoice registration number T800000000001 has only 12 digits after the T, but valid Japanese qualified-invoice numbers have 13. It also looks like a placeholder. Check this number with the vendor or on the NTA public registry before recording, and confirm the bank account. The amounts add up correctly: 25,000 + 10% tax of 2,500 = 27,500."
+  },
+  "inv_35": {
+    "document_type": "invoice",
+    "tax_mode": "exclusive",
+    "vendor_name": "Harborline Freight Services LLC",
+    "invoice_number": "HF-2026-01",
+    "invoice_date": "2026-09-21",
+    "due_date": "2026-10-21",
+    "currency": "USD",
+    "subtotal": "350.01",
+    "tax": "0.00",
+    "shipping": "0.00",
+    "other_charges": "0.00",
+    "discount": "0.00",
+    "grand_total": "350.01",
+    "t_number": null,
+    "line_items": [
+      {
+        "line_number": 1,
+        "sku": "SKU-35-01",
+        "description": "Air cargo surcharge",
+        "quantity": "3",
+        "unit_price": "100.00",
+        "line_discount_percent": "0",
+        "line_discount": "0.00",
+        "line_total": "300.01"
+      },
+      {
+        "line_number": 2,
+        "sku": "SKU-35-02",
+        "description": "Fuel adjustment levy",
+        "quantity": "1",
+        "unit_price": "50.00",
+        "line_discount_percent": "0",
+        "line_discount": "0.00",
+        "line_total": "50.00"
+      }
+    ],
+    "verdict": "NEEDS_REVIEW",
+    "review_reason": "Line 1 does not add up. 3 x $100.00 = $300.00, but the invoice shows $300.01, a $0.01 difference. Because of this, the subtotal and grand total ($350.01) are also $0.01 higher than the expected $350.00. Please confirm the correct amount with the vendor before paying."
+  },
+  "inv_36": {
+    "document_type": "invoice",
+    "tax_mode": "exclusive",
+    "vendor_name": "Oakridge Office Equipment Corp",
+    "invoice_number": "OE-2026-02",
+    "invoice_date": "2026-09-22",
+    "due_date": "2026-10-22",
+    "currency": "USD",
+    "subtotal": "420.00",
+    "tax": "33.60",
+    "shipping": "0.00",
+    "other_charges": "0.00",
+    "discount": "0.00",
+    "grand_total": "453.61",
+    "t_number": null,
+    "line_items": [
+      {
+        "line_number": 1,
+        "sku": "SKU-36-01",
+        "description": "Copy paper cases (10-ream)",
+        "quantity": "10",
+        "unit_price": "42.00",
+        "line_discount_percent": "0",
+        "line_discount": "0.00",
+        "line_total": "420.00"
+      }
+    ],
+    "verdict": "NEEDS_REVIEW",
+    "review_reason": "The totals don't add up: the subtotal ($420.00) plus sales tax ($33.60) equals $453.60, but the printed grand total is $453.61, which is $0.01 more. No shipping, fees or other charges explain the difference. Confirm the correct amount with the vendor before recording or paying."
+  },
+  "inv_37": {
+    "document_type": "invoice",
+    "tax_mode": "exclusive",
+    "vendor_name": "Ironwood Hardware Supply Inc",
+    "invoice_number": "IH-2026-03",
+    "invoice_date": "2026-09-23",
+    "due_date": "2026-10-23",
+    "currency": "USD",
+    "subtotal": "400.00",
+    "tax": "40.00",
+    "shipping": "0.00",
+    "other_charges": "0.00",
+    "discount": "0.00",
+    "grand_total": "440.00",
+    "t_number": null,
+    "line_items": [
+      {
+        "line_number": 1,
+        "sku": "SKU-37-01",
+        "description": "Managed Gigabit Router Pro",
+        "quantity": "2",
+        "unit_price": "150.00",
+        "line_discount_percent": "0",
+        "line_discount": "0.00",
+        "line_total": "300.00"
+      }
+    ],
+    "verdict": "NEEDS_REVIEW",
+    "review_reason": "The only line item totals $300.00 (2 x $150.00), but the invoice shows a subtotal of $400.00. That leaves $100.00 unexplained. The $40.00 tax and $440.00 grand total are both based on the $400.00 subtotal, so the amount due may be overstated by $110.00. Please confirm with the vendor against PO-2026-3700 and receiving ref RCV-2026-37 before payment."
+  },
+  "inv_38": {
+    "document_type": "invoice",
+    "tax_mode": "exclusive",
+    "vendor_name": "Northwind Freight Logistics LLC",
+    "invoice_number": "000412",
+    "invoice_date": "2026-08-05",
+    "due_date": "2026-09-04",
+    "currency": "USD",
+    "subtotal": "1040.00",
+    "tax": "87.04",
+    "shipping": "35.00",
+    "other_charges": "0.00",
+    "discount": "20.00",
+    "grand_total": "1142.04",
+    "t_number": null,
+    "line_items": [
+      {
+        "line_number": 1,
+        "sku": "SKU-38-01",
+        "description": "Warehouse pallet storage (Zone A)",
+        "quantity": "12",
+        "unit_price": "45.00",
+        "line_discount_percent": "0",
+        "line_discount": "0.00",
+        "line_total": "540.00"
+      },
+      {
+        "line_number": 2,
+        "sku": "SKU-38-02",
+        "description": "Outbound freight handling",
+        "quantity": "4",
+        "unit_price": "125.00",
+        "line_discount_percent": "0",
+        "line_discount": "0.00",
+        "line_total": "500.00"
+      }
+    ],
+    "verdict": "VERIFIED",
+    "review_reason": null
+  },
+  "inv_39": {
+    "document_type": "invoice",
+    "tax_mode": "exclusive",
+    "vendor_name": "Cascade Cloud Hosting Inc",
+    "invoice_number": "CCH-2026-109",
+    "invoice_date": "2026-08-10",
+    "due_date": "2026-08-25",
+    "currency": "USD",
+    "subtotal": "395.00",
+    "tax": "0.00",
+    "shipping": "0.00",
+    "other_charges": "15.00",
+    "discount": "0.00",
+    "grand_total": "410.00",
+    "t_number": null,
+    "line_items": [
+      {
+        "line_number": 1,
+        "sku": "SKU-39-01",
+        "description": "Compute hours (Cluster A)",
+        "quantity": "15",
+        "unit_price": "8.00",
+        "line_discount_percent": "0",
+        "line_discount": "0.00",
+        "line_total": "120.00"
+      },
+      {
+        "line_number": 2,
+        "sku": "SKU-39-02",
+        "description": "Managed Postgres storage (TB)",
+        "quantity": "2.5",
+        "unit_price": "110.00",
+        "line_discount_percent": "0",
+        "line_discount": "0.00",
+        "line_total": "275.00"
+      }
+    ],
+    "verdict": "VERIFIED",
+    "review_reason": null
+  },
+  "inv_40": {
+    "document_type": "packing_list",
+    "tax_mode": "exclusive",
+    "vendor_name": "Meridian Warehouse Fulfillment LLC",
+    "invoice_number": "PL-2026-778",
+    "invoice_date": "2026-09-25",
+    "due_date": null,
+    "currency": "USD",
+    "subtotal": "0.00",
+    "tax": "0.00",
+    "shipping": "0.00",
+    "other_charges": "0.00",
+    "discount": "0.00",
+    "grand_total": "0.00",
+    "t_number": null,
+    "line_items": [
+      {
+        "line_number": 1,
+        "sku": "SKU-40-01",
+        "description": "Carton A — Glass Bottles 24pk",
+        "quantity": "10",
+        "unit_price": "0.00",
+        "line_discount_percent": "0",
+        "line_discount": "0.00",
+        "line_total": "0.00"
+      },
+      {
+        "line_number": 2,
+        "sku": "SKU-40-02",
+        "description": "Carton B — Metal Caps 500pk",
+        "quantity": "4",
+        "unit_price": "0.00",
+        "line_discount_percent": "0",
+        "line_discount": "0.00",
+        "line_total": "0.00"
+      }
+    ],
+    "verdict": "NEEDS_REVIEW",
+    "review_reason": "This is a packing list marked 'No Commercial Value', not a payable invoice. It has no prices or totals; unit price, discount, and line totals are all N/A, so amounts were entered as 0.00. Even so, it shows a due date of 'Upon Receipt' and gives ACH/wire payment instructions (Lone Star Commercial Bank, account 4829-1940-7712). Asking for payment on a no-value shipping document is inconsistent and could be suspicious. Do not pay from this document. Match it to the actual invoice for PO-2026-4000 and confirm the vendor's bank details through a known contact. The table columns are also misaligned: descriptions sit under QTY and quantities under Unit Price."
+  }
+}

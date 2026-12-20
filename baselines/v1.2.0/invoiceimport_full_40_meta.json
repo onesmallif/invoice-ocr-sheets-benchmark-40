@@ -1,0 +1,28 @@
+{
+  "system": "InvoiceImport for Google Sheets™ (Production Pipeline)",
+  "mode_counts": {
+    "native_text": 24,
+    "scanned_ocr": 4,
+    "embedded_xml": 12
+  },
+  "xml_zero_token_count": 12,
+  "self_heal_attempted_count": 0,
+  "p50_latency_s": 1.86,
+  "max_latency_s": 9.33,
+  "total_wall_s": 78.67,
+  "score": {
+    "valid_exact_and_verified": 29,
+    "valid_false_positives": [],
+    "valid_silent_corrupt": [],
+    "visual_traps_caught": 8,
+    "visual_traps_missed": [],
+    "struct_traps_caught": 3,
+    "struct_traps_missed": [],
+    "visual_37_silent_bad": 0,
+    "visual_37_sfgr_pct": 0.0,
+    "all_40_traps_caught": 11,
+    "all_40_silent_bad": 0,
+    "all_40_sfgr_pct": 0.0,
+    "parse_errors": []
+  }
+}

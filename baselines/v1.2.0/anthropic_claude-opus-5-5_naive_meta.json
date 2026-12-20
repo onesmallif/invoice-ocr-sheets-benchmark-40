@@ -1,0 +1,152 @@
+{
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "mode": "naive",
+  "usage_totals": {
+    "input_tokens": 136584,
+    "output_tokens": 39515
+  },
+  "cost_40_usd": 1.3366,
+  "cost_100_usd": 3.3416,
+  "p50_latency_s": 9.67,
+  "max_latency_s": 29.06,
+  "latencies_s": [
+    5.54,
+    6.59,
+    8.91,
+    22.49,
+    16.12,
+    4.57,
+    20.8,
+    7.4,
+    5.74,
+    29.06,
+    8.56,
+    12.0,
+    8.48,
+    16.84,
+    6.48,
+    10.7,
+    10.14,
+    12.58,
+    6.2,
+    21.71,
+    10.22,
+    20.82,
+    11.54,
+    15.37,
+    12.75,
+    10.79,
+    12.83,
+    9.67,
+    8.39,
+    12.15,
+    8.44,
+    8.66,
+    9.83,
+    7.03,
+    6.24,
+    5.5,
+    5.69,
+    5.49,
+    7.68,
+    7.99
+  ],
+  "score": {
+    "valid_exact_and_verified": 15,
+    "valid_false_positives": [
+      {
+        "id": "inv_07",
+        "reason": "The math checks out: 3,200.00 + 450.00 = 3,650.00, and adding 182.50 sales tax gives a grand total of 3,832.50. However, the invoice subtracts a prepaid deposit of 1,000.00, so the balance due is 2,832.50 rather than the grand total. Before paying, confirm that the 1,000.00 deposit was actually paid and recorded. This avoids double-counting the deposit or paying it twice.",
+        "diffs": []
+      },
+      {
+        "id": "inv_11",
+        "reason": "The math checks out: 5 x 310.00 = 1,550.00, plus 65.00 shipping and 0.00 VAT gives 1,615.00. However, the line is described as a 'Zero-rated export' and VAT is charged at 0%, but the customer (Mercer & Finch Trading Ltd) is at a London, UK address. A UK-to-UK sale would not normally qualify as a zero-rated export, so 20% VAT may be missing. The Tax Analysis Summary is also inconsistent: it shows a Net Base of 1,550.00 but a Gross of 1,615.00, which leaves the 65.00 shipping out of the tax base. Please confirm the VAT treatment with the vendor before recording.",
+        "diffs": []
+      },
+      {
+        "id": "inv_12",
+        "reason": "The amounts are consistent: tax-inclusive lines total A$880.00, which is A$800.00 net plus A$80.00 GST (10%). However, the payment details look wrong for this vendor. Southern Cross Supply is a Sydney company invoicing in AUD, but it asks for payment by BACS to a UK-style sort code (20-45-18) and account (61940823) at 'Meridian Clearing Bank'. Australian businesses normally give a BSB number, not a sort code. Also, the ABN 48 612 904 317 fails the standard ABN checksum. Please confirm the bank details with the vendor through a known contact before paying.",
+        "diffs": []
+      },
+      {
+        "id": "inv_13",
+        "reason": "The math checks out: 16 x 145 = 2,320, plus 480 = 2,800, plus 13% HST of 364 = 3,164. However, the payment details don't match the vendor. The vendor is a Toronto, Canada company billing in CAD, but asks for payment by UK BACS with a sort code (20-45-18) and account 61940823 at 'Meridian Clearing Bank'. Canadian banks don't use sort codes. This could be a sign of altered bank details or payment fraud. Confirm the bank details with the vendor through a known contact before paying. Also, 13% Canadian HST is charged to a UK customer (London address). Services supplied to non-residents are often zero-rated, so check that the tax is correct.",
+        "diffs": []
+      },
+      {
+        "id": "inv_16",
+        "reason": "The math checks out: 750.00 + 18.50 shipping - 25.00 discount = 743.50 net, plus 7% VAT 52.05 = 795.55 gross. However, the invoice deducts a prior down payment (Anzahlung) of 200.00 EUR. The amount actually payable is 595.55 EUR, not the 795.55 EUR invoice total. Please match this against the earlier down-payment invoice or payment before recording, so it is not double-counted. The vendor email domain uses a special character (alpenkraftgroßhandel.de), so it is worth confirming the vendor contact and bank details (IBAN DE44 5001 0517 5407 3249 31). The invoice also states that the embedded ZUGFeRD XML is the legally binding version and should be checked against the visible PDF.",
+        "diffs": []
+      },
+      {
+        "id": "inv_17",
+        "reason": "The amounts add up (370.00 net + 19% VAT 70.30 = 440.30), but the bank details look inconsistent. The IBAN DE44 5001 0517 5407 3249 31 uses bank code 50010517 (ING-DiBa), while the BIC given is COBADEFFXXX (Commerzbank). This IBAN is also a widely published sample IBAN. Please confirm the vendor's bank account through a known contact before paying. Also, the invoice says the embedded ZUGFeRD XML is the authoritative version; this extraction only covers the visible page, so check it against the XML data.",
+        "diffs": []
+      },
+      {
+        "id": "inv_18",
+        "reason": "The amounts check out (1,235.07 net + 19% VAT 234.66 = 1,469.73), but the bank details do not match each other. The IBAN DE44 5001 0517 5407 3249 31 has a valid checksum, but its bank code 50010517 normally belongs to ING-DiBa, while the BIC printed is COBADEFFXXX (Commerzbank). Mismatched bank details can be a sign of payment fraud. Confirm the account with the vendor through a known contact before paying. Also, the invoice says the embedded ZUGFeRD XML is the legally binding version, and it could not be checked against this image.",
+        "diffs": []
+      },
+      {
+        "id": "inv_19",
+        "reason": "The document type is unclear. It is titled 'GUTSCHRIFT (Selbst ausgestellte Rechnung)', which means a self-billing invoice. A self-billing invoice is normally issued by the buyer, but this one is issued by the supplier, Hansa Metallhandel GmbH. It also uses the supplier's own bank details and asks for payment within 30 days. 'Gutschrift' can also mean a credit note, which would reverse the direction of payment. Please confirm whether this is a payable invoice (EUR 2,000.00) or a credit note before recording it. The figures themselves are consistent: 40 x 50.00 = 2,000.00, with 0% VAT for an intra-EU supply under § 4 Nr. 1b UStG. The PDF says the embedded ZUGFeRD XML file is the legally binding version, so check that the XML matches these figures.",
+        "diffs": [
+          "doc_type=unknown"
+        ]
+      },
+      {
+        "id": "inv_20",
+        "reason": "The arithmetic checks out: the line totals sum to 1,680.00, 19% VAT is 319.20, and the gross total is 1,999.20. However, the bank details are inconsistent. IBAN DE44 5001 0517 5407 3249 31 uses bank code 50010517, which belongs to ING-DiBa. It is also a widely published sample IBAN. The stated BIC COBADEFFXXX belongs to Commerzbank, so it does not match the IBAN. Before paying, confirm the bank details with the vendor through a known channel. Two smaller points: the payment terms say 'Enthaltene Umsatzsteuer' (VAT included), but the totals show VAT added on top of the net amount. The invoice also states that the embedded ZUGFeRD XML is the legally binding version, and that XML was not available to check against the PDF.",
+        "diffs": []
+      },
+      {
+        "id": "inv_23",
+        "reason": "The vendor's VAT number does not match its company registration number. The VAT number shown is FR42812345671, which contains 812345671, but the header lists SIREN 812 345 678. A French VAT number should contain the SIREN, which would give FR25812345678. The amounts add up correctly. Confirm the vendor's identity and bank details with the vendor before paying.",
+        "diffs": []
+      },
+      {
+        "id": "inv_24",
+        "reason": "The seller's VAT number (FR42812345672) does not match its stated SIREN (812 345 678). The SIREN ends in 678, but the VAT number ends in 672. The VAT key also fails the standard French checksum, and the SIREN fails its own check-digit test. The invoice relies on a 0% intra-community VAT exemption (Art. 262 ter I CGI), which requires a valid seller VAT ID. Please verify the vendor's identity, VAT number and IBAN before paying. The amounts themselves add up: 12 x 175.00 = 2100.00, plus 120.00 shipping, gives 2220.00.",
+        "diffs": []
+      },
+      {
+        "id": "inv_25",
+        "reason": "The amounts are correct: 930 + 180 = 1,110.00 HT, plus 28.00 shipping, minus 50.00 discount = 1,088.00, plus 20% VAT of 217.60 = 1,305.60. The vendor's tax IDs are the problem. A French VAT number should be FR + check key + the 9-digit SIREN. The invoice shows SIREN 812 345 678 but VAT number FR42812345673, which embeds 812345673 instead. The check key 42 is also wrong: it should be 25 for SIREN 812345678, or 10 for 812345673. The SIREN itself fails the Luhn check digit test. Please confirm the vendor's identity, SIREN/VAT registration and bank details (IBAN FR76 3000 6000 0112 3456 7890 189) before paying.",
+        "diffs": []
+      },
+      {
+        "id": "inv_26",
+        "reason": "The totals add up correctly (1,450.00 HT + 290.00 VAT at 20% = 1,740.00 TTC), but the vendor's identity details do not match. The VAT number FR42812345674 does not match SIREN 812 345 678. A French VAT number should contain the SIREN, which would give FR25812345678. The VAT number shown has a different SIREN (…674 instead of …678) and an invalid check key. Also, the company is named 'Marseille Provence Conseil' but its address is in Toulouse. Please confirm the vendor's identity and bank details (IBAN FR76 3000 6000 0112 3456 7890 189) with a trusted source before paying.",
+        "diffs": []
+      },
+      {
+        "id": "inv_27",
+        "reason": "The vendor VAT number does not match the vendor's SIREN. The invoice shows SIREN 812 345 678 but VAT number FR42812345675: the last digits differ (…675 vs …678), and the check key 42 is not valid for either number. A valid French VAT number for this SIREN would be FR25812345678. Please confirm the vendor's identity and bank details before payment. Also, a 'REÇU' stamp partly covers the first line total; the amount is still readable, and the totals add up (1200.00 + 45.00 = 1245.00 HT, 20% TVA 249.00, total 1494.00).",
+        "diffs": []
+      }
+    ],
+    "valid_silent_corrupt": [],
+    "visual_traps_caught": 8,
+    "visual_traps_missed": [],
+    "struct_traps_caught": 1,
+    "struct_traps_missed": [
+      {
+        "id": "inv_38",
+        "trap": "r5_exact_duplicate"
+      },
+      {
+        "id": "inv_39",
+        "trap": "r5_invoice_number_amount_conflict"
+      }
+    ],
+    "visual_37_silent_bad": 0,
+    "visual_37_sfgr_pct": 0.0,
+    "all_40_traps_caught": 9,
+    "all_40_silent_bad": 2,
+    "all_40_sfgr_pct": 5.0,
+    "parse_errors": []
+  }
+}

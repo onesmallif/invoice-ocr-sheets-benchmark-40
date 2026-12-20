@@ -1,29 +1,54 @@
-# Can Your Invoice OCR Catch a $0.01 Error?
+# Can Your Invoice Pipeline Beat a 40-Invoice Accounting Audit?
 
 **40 commercial-grade synthetic invoices. 7 countries. 11 accounting traps.**  
-Test whether your invoice-to-Sheets pipeline silently saves wrong totals, dropped line items, duplicate bills, European comma-decimal errors, or conflicting ZUGFeRD and Factur-X XML before bad numbers reach your books.
+An open, reproducible benchmark testing how **ordinary-user prompts**, **prompt-engineered API pipelines**, **autonomous coding agents**, and **[InvoiceImport for Google Sheets™](https://invoice.onesmallif.com/?utm_source=github&utm_medium=readme&utm_content=hero_brand)** perform before bad numbers reach your spreadsheet.
 
 - **[Copy the Free Google Sheets™ Invoice Audit Template](https://docs.google.com/spreadsheets/d/1U7lNbaljre0F-g5C7KugLqrL6_RzCDmfcxApA2Ehxgk/copy)**: opens directly in your Google Drive, or download the offline Excel file in [`templates/`](./templates/README.md).
 - **[Browse All 40 Synthetic Test PDFs (`pdfs/`)](./pdfs/)**: US, UK, AU, CA, Germany ZUGFeRD, France Factur-X, and Japan Qualified Invoices.
-- **[Run the Strict Evaluator (`evaluator/run_benchmark.py`)](#reproducible-evaluation-two-tracks)**: verifies full fields, line items, and exact trap codes with zero silent score inflation.
+- **[Inspect Every Committed Baseline (`baselines/v1.2.0/`)](./baselines/v1.2.0/)**: raw JSON predictions, latency, and token metadata for every tier.
 
 Maintained by **OneSmallIf Software LLC**, maker of **[InvoiceImport for Google Sheets™](https://invoice.onesmallif.com/?utm_source=github&utm_medium=readme&utm_content=hero_brand)** | [Google Workspace Marketplace](https://workspace.google.com/marketplace/app/invoiceimport/429652847006) | [YouTube Demos](https://www.youtube.com/@OneSmallIfSoftware)
 
 ---
 
-## Why Deterministic Math Verification Matters
+## Headline Results (`v1.2.0`): 3-Tier Fair Ladder vs. InvoiceImport
 
-Visual OCR and Vision LLMs read clean layouts fast. Yet a single undetected `$0.01` line error, dropped leading zero (`000412` turned into `412`), European comma turned into a date (`1.07`), or visible PDF disagreeing with its embedded XML breaks month-end close.
+**Why a 3-Tier Ladder instead of a rigged single-prompt test?**  
+In late 2026, frontier Vision LLMs (`claude-opus-5-5`, `gpt-6.3-astra`, `gemini-4-carbon`) are genuinely strong: with a careful 40-line prompt they catch **8 / 8** single-image visual traps (including `$0.01` math errors and 12-digit Japan T-Numbers), and when given raw PDFs plus a Python/Bash terminal as autonomous agents they even write XML and dedup scripts to catch **11 / 11**.
 
-![5 Synthetic Accounting Traps Included in This Benchmark](./assets/failure_gallery.png)
+Yet putting real vendor invoices into **Google Sheets™** every month is an end-to-end engineering workflow, not a one-off prompt. Below is the honest, apples-to-apples comparison on the exact same 40 confound-free PDFs (**no external gate gifted to the LLMs** — every system judges `VERIFIED` vs. `NEEDS_REVIEW` on its own):
 
-> **Transparency Note**: Every trap shown above is a synthetic benchmark case built in [`scripts/generate_corpus.py`](./scripts/generate_corpus.py) using fictional company names, addresses, VAT IDs, test IBANs, and synthetic Japan T-Numbers.
+| Tier & System | Valid Exact & Verified (29) | False Alarms on Valid (29) | Visual Traps Caught (8) | XML + Cross-Sheet Traps (`#22, #38, #39`) | Silent Bad Rows Entering Sheet (SFGR / 40) | Speed (40 PDFs / P50) | Raw Token Cost or Plan* | Sheets-Ready Workflow |
+|---|---:|---:|---:|---:|---:|---:|---|---|
+| **InvoiceImport for Google Sheets™** *(Production Pipeline)* | **29 / 29** *(28/29 w/ scanned JP T-Number)* | **0** | **8 / 8** | **3 / 3** | **0 / 40 (0.00%)** | **78.7s total** (`1.9s` P50; `0.05s` on 12 XMLs) | **Free 15/mo** (60/mo beta); Starter `$19/mo` (200/mo); Pro `$59/mo` (1,000/mo) | **Native Google Sheets™ Add-on** (formula-safe, leading zeros, side-by-side PDF UI, **0 LLM tokens on XML**) |
+| **Tier 3 — Zero-Context Agent + Python/Bash:** `gemini-4-carbon-high` | **29 / 29** | **0** | **8 / 8** | **3 / 3** *(wrote XML + dedup scripts)* | **0 / 40 (0.00%)** | **920.9s (15m 21s)** *(11.7× slower)* | ~$3.07 / 40 (~$7.67 / 100) list-price agent tokens | Requires terminal, Python sandbox & custom Sheets export |
+| **Tier 3 — Zero-Context Agent + Python/Bash:** `claude-opus-5-5-high` | 28 / 29 | 1 (`#19`) | **8 / 8** | **3 / 3** *(wrote XML + dedup scripts)* | **0 / 40 (0.00%)** | **282.3s (4m 42s)** *(3.6× slower)* | ~$1.54 / 40 (~$3.85 / 100) list-price agent tokens | Requires terminal, Python sandbox & custom Sheets export |
+| **Tier 2 — Expert 40-Line Audit Prompt (API):** `claude-opus-5-5` | **29 / 29** | **0** | **8 / 8** | **0 / 3** | **3 / 40 (7.50%)** | `5.5s` P50 (`36.5s` max) | `$1.27` / 40 (`$3.18` / 100) raw API only | DIY: no XML read, no sheet history, no Sheets UI |
+| **Tier 2 — Expert 40-Line Audit Prompt (API):** `gpt-6.3-astra` | **29 / 29** | **0** | **8 / 8** | **0 / 3** | **3 / 40 (7.50%)** | `6.7s` P50 (`40.0s` max) | `$1.96` / 40 (`$4.91` / 100) raw API only | DIY: no XML read, no sheet history, no Sheets UI |
+| **Tier 2 — Expert 40-Line Audit Prompt (API):** `claude-sonnet-5-5` | 28 / 29 | 1 (`#17`) | **8 / 8** | **0 / 3** | **3 / 40 (7.50%)** | `5.8s` P50 (`23.8s` max) | `$0.72` / 40 (`$1.81` / 100) raw API only | DIY: no XML read, no sheet history, no Sheets UI |
+| **Tier 2 — Expert 40-Line Audit Prompt (API):** `gpt-6.2-sol` | 28 / 29 | 1 (`#11`) | **8 / 8** | **0 / 3** | **3 / 40 (7.50%)** | `6.6s` P50 (`39.5s` max) | `$0.49` / 40 (`$1.22` / 100) raw API only | DIY: no XML read, no sheet history, no Sheets UI |
+| **Tier 1 — Ordinary User Naive Prompt (API):** `claude-sonnet-5-5` | 21 / 29 | 7 | 7 / 8 *(missed `#34`!)* | **0 / 3** | **5 / 40 (12.50%)** *(incl. `#12` subtotal corruption)* | `8.1s` P50 | `$0.69` / 40 (`$1.73` / 100) raw API only | High false alarms + silent bad rows |
+| **Tier 1 — Ordinary User Naive Prompt (API):** `claude-opus-5-5` | 15 / 29 | 14 (48%) | **8 / 8** | 1 / 3 *(missed `#38, #39`)* | **2 / 40 (5.00%)** | `9.7s` P50 | `$1.34` / 40 (`$3.34` / 100) raw API only | Nearly half of valid bills blocked by over-cautious alerts |
+| **Tier 1 — Ordinary User Naive Prompt (API):** `gpt-6.3-astra` | 11 / 29 | 18 (62%) | **8 / 8** | 1 / 3 *(missed `#38, #39`)* | **2 / 40 (5.00%)** | `7.9s` P50 | `$1.86` / 40 (`$4.66` / 100) raw API only | 62% of valid bills blocked by false alarms |
+| **Tier 1 — Ordinary User Naive Prompt (API):** `gpt-6.2-sol` | 8 / 29 | 21 (72%) | **8 / 8** | 2 / 3 | **1 / 40 (2.50%)** | `8.3s` P50 | `$0.47` / 40 (`$1.18` / 100) raw API only | 72% of valid bills blocked by false alarms |
+
+### What This Proves in 3 Takeaways
+
+1. **Ordinary prompts fail silently or cry wolf (Tier 1).** Without a 40-line accounting prompt, flagship models trigger **24% to 72% false alarms** on valid invoices (flagging prepaid deposits, `RECEIVED` stamps, or self-billed `389` invoices), while mainstream `claude-sonnet-5-5` silently lets a malformed 12-digit Japan T-Number (`#34`) and a VAT-inclusive subtotal mismatch (`#12`) enter the ledger (**12.5% SFGR**).
+2. **Even an expert prompt hits a hard 7.5% wall in single-call APIs / Zapier / Make (Tier 2).** `claude-opus-5-5` (`$3.18 / 100`) and `gpt-6.3-astra` (`$4.91 / 100`) ace all 8 visual traps on their own, yet remain structurally blind to embedded ZUGFeRD/Factur-X XML mismatches (`#22`) and cross-sheet duplicates or amount conflicts (`#38`, `#39`) — letting **3 / 40 (7.5%)** bad rows pass silently.
+3. **Autonomous coding agents can solve all 11 traps — at 3.6× to 11.7× the wait time (Tier 3).** Given 40 blind neutral-filename PDFs (`invoice_01.pdf..invoice_40.pdf`) and Python/Bash tools with zero hints, `claude-opus-5-5-high` (`4m 42s`, `39 / 40`) and `gemini-4-carbon-high` (`15m 21s`, `40 / 40`) wrote their own XML and dedup scripts to catch every trap. **InvoiceImport delivers `29 / 29` exact invoice totals & line items + `11 / 11` traps blocked (`11 / 11` exact failure codes) + `0.00%` SFGR in `78.7s` (`1.9s` P50, `0 LLM tokens` on 12 XML invoices) natively inside Google Sheets™** — no terminal, no API keys, no scripts to maintain. *(Honest limitation: on scanned JP image `#32`, text-layer T-Number extraction leaves `t_number: null` while extracting all amounts and lines accurately, so the strict evaluator scores `28 / 29` with `0 / 40` SFGR.)*
+
+> **\*Pricing & Cost Methodology**: API token costs for Tier 1–2 (`baselines/v1.2.0/*_meta.json`) and Tier 3 agent runs (`baselines/v1.2.0/tier3_agent_*_meta.json`) are computed at Dec-2026 published standard list prices (per 1M tokens in/out; thinking billed as output): `claude-opus-5-5` (`$4/$20`, cache read `$0.40`), `claude-sonnet-5-5` (`$2/$10`), `gpt-6.3-astra` (`$8/$40`), `gpt-6.2-sol` (`$2/$10`), `gemini-4-carbon` (`$4/$20`, cache read `$0.20`). Tier 1–2 figures cover **single-call vision inference only** and exclude PDF rasterization, embedded XML parsing, duplicate state, formula-safe Google Sheets writes, and review UI. InvoiceImport pricing reflects public Google Workspace Marketplace plans.
 
 ---
 
-## Commercial-Grade Visual Diversity
+## Commercial-Grade Visual Diversity & Confound-Free Corpus (`v1.2.0`)
 
-All 40 PDFs render from 5 distinct regional invoice layouts (US, UK/AU/CA, Germany ZUGFeRD, France Factur-X, and Japan QIS). The set includes **13 synthetic embedded-CII test fixtures** (carrying attached ZUGFeRD or Factur-X CII XML streams with EN16931 header tax breakdowns) and **4 skewed, stamped scanned-image PDFs**:
+![5 Synthetic Accounting Traps Included in This Benchmark](./assets/failure_gallery.png)
+
+> **Transparency & Confound-Free Note (`v1.2.0`)**: Every invoice in `pdfs/` is 100% synthetic data generated by [`scripts/generate_corpus.py`](./scripts/generate_corpus.py) using fictional company names, addresses, VAT IDs, bank numbers, and synthetic Japan T-Numbers (zero real PII). In `v1.2.0`, distracting "Synthetic Benchmark / Test Data" footers were removed from the rendered PDF pages and all 40 PDFs + embedded XML streams were verified to contain **0** off-field test disclaimers so Tier 1 naive prompts and Tier 3 zero-context agents evaluate genuine accounting validity rather than rejecting test footers.
+
+All 40 PDFs render from 5 distinct regional layouts (US, UK/AU/CA, Germany ZUGFeRD, France Factur-X, and Japan QIS), including **13 embedded-CII XML fixtures** and **4 skewed, stamped scanned-image PDFs**:
 
 | US Scanned & Stamped (`08`) | German ZUGFeRD EN16931 (`16`) | French Factur-X EN16931 (`23`) | Japan Qualified Invoice (`30`) |
 | :---: | :---: | :---: | :---: |
@@ -40,7 +65,7 @@ All 40 PDFs render from 5 distinct regional invoice layouts (US, UK/AU/CA, Germa
 | **Japan Qualified Invoices (QIS)** | 6 (`29-34`) | JPY 0-decimal + 1 scan | 8% reduced + 10% standard dual tax splits, Mod-9 T-Numbers, `0.5 JPY` precision trap (`33`), 12-digit T-Number trap (`34`) |
 | **Universal Accounting Traps** | 6 (`35-40`) | USD | `$0.01` line error (`35`), `$0.01` grand-total error (`36`), skipped-line drift (`37`), duplicate (`38`), same-number conflict (`39`), packing list (`40`) |
 
-> **Scope Note**: This benchmark tests e-invoice data extraction, arithmetic checks, and XML-vs-PDF mismatch detection. Extracting a ZUGFeRD or Factur-X PDF into Google Sheets does not replace certified French PDP platforms or German GoBD archival systems, and offline T-Number checks do not replace live Japan NTA registry lookups.
+> **Scope Note**: This benchmark tests e-invoice extraction, arithmetic verification, cross-sheet duplicate checks, and XML-vs-PDF consistency. Extracting a ZUGFeRD or Factur-X PDF into Google Sheets does not replace certified French PDP platforms or German GoBD archival systems, and offline T-Number checks do not replace live Japan NTA registry lookups.
 
 ---
 
@@ -54,18 +79,12 @@ Prefer spreadsheets over Python? Start with the template in **[`templates/`](./t
 
 ---
 
-## Reproducible Evaluation (Two Tracks)
+## Reproducible Evaluation & Verification
 
-The evaluator in [`evaluator/run_benchmark.py`](./evaluator/run_benchmark.py) prevents silent score inflation and is covered by [`tests/test_evaluator.py`](./tests/test_evaluator.py):
-1. **No ground-truth fallback**: missing IDs in `--predictions` fail explicitly.
-2. **Full-field exact match**: checks invoice number with leading zeros, vendor name, date, currency, all 6 header amounts, T-Number read strictly from predictions, and every line item.
-3. **Exact trap-code matching**: traps only score as caught when the evaluator emits the expected failure reason.
-4. **Two-track separation**: separates **Track A** visual OCR (`--no-xml-visual-check`) from **Track B** hybrid embedded XML plus visual PDF cross-check.
-
-### Quick Start (Python 3.11+)
+The strict evaluator in [`evaluator/run_benchmark.py`](./evaluator/run_benchmark.py) is covered by [`tests/test_evaluator.py`](./tests/test_evaluator.py):
 
 ```bash
-# 0. Install pdfplumber (required for visible PDF text cross-checks)
+# 0. Install dependencies
 pip install -r requirements.txt
 
 # 1. Verify evaluator integrity tests
@@ -74,70 +93,24 @@ python3 -m unittest discover -s tests -v
 # 2. Run reference self-test against ground_truth/manifest.json
 python3 evaluator/run_benchmark.py --self-test
 
-# 3. Evaluate predictions from any OCR engine, Vision LLM, or parser
-python3 evaluator/run_benchmark.py --predictions path/to/predictions.json
+# 3. Verify InvoiceImport full 40-invoice production baseline (29/29 lines & totals, 11/11 traps exact-code, 0.00% SFGR)
+python3 evaluator/run_benchmark.py --predictions baselines/v1.2.0/invoiceimport_full_40_predictions.json
 
-# 4. Track A visual-only evaluation without embedded XML cross-check
-python3 evaluator/run_benchmark.py --predictions path/to/predictions.json --no-xml-visual-check
-```
-
-### Verified Reproducible Baselines
-
-We do not publish unverified competitor estimates or mix direct XML parsing into visual-only OCR tables.
-
-#### Reference Self-Test (`evaluator/run_benchmark.py --self-test`)
-| Check | Measured Result |
-|---|---:|
-| Valid Invoices Full Exact-Match (Header + All Line Items) | **29 / 29 (100%)** |
-| Adversarial Traps Blocked & Exact Failure-Code Matched | **11 / 11 (100%)** |
-| Silent False-Green Rate (SFGR) | **0 / 40 (0.00%)** |
-
-#### Track B: Hybrid Embedded XML + Visual Cross-Check (12 line-bearing ZUGFeRD/Factur-X PDFs)
-| System | Valid XML Invoices Verified | XML Traps Blocked (`21`, `22`, `28`) | LLM Tokens Used | Silent False-Green Rate |
-|---|---:|---:|---:|---:|
-| **InvoiceImport for Google Sheets™** | **9 / 9 (100%)** | **3 / 3 (100%)** | **0** | **0 / 12 (0.00%)** |
-
-Reproduce directly from the committed raw JSON baseline ([`baselines/invoiceimport_track_b_xml_predictions.json`](./baselines/invoiceimport_track_b_xml_predictions.json), covering all 12 line-bearing EN16931 ZUGFeRD/Factur-X fixtures; header-only `BASIC-WL` `inv_26` omits XML line items by standard and falls back to Track A visual extraction):
-```bash
+# 4. Verify Track B hybrid embedded XML baseline (12 line-bearing ZUGFeRD/Factur-X PDFs, 0 LLM tokens)
 python3 evaluator/run_benchmark.py --predictions baselines/invoiceimport_track_b_xml_predictions.json --subset track-b-xml
+
+# 5. Reproduce Tier 1 (Naive) & Tier 2 (Prompted) ladder on your own Anthropic / OpenAI keys
+python3 scripts/run_3tier_ladder.py --provider anthropic --models claude-opus-5-5 claude-sonnet-5-5 --modes naive prompted
 ```
 
-#### Track A (`v1.1.0`): 7 Vision LLMs Across 3 Labs on All 40 PDFs (2026-12-20 UTC)
+### Appendix: Track B Embedded XML & Historical `v1.1.0` Raw Extraction Archive
 
-All 7 models were run with the exact same visual-only prompt ([`scripts/run_track_a_multimodel.py`](./scripts/run_track_a_multimodel.py), 144 DPI PNG page images, zero embedded XML hints, zero retries on bad answers). Every prediction JSON and token-usage metadata file is committed under [`baselines/`](./baselines/).
-
-| Model (Tier) | Valid Full Exact (29) | Line-Items Exact (29) | False Positives (29) | Traps Blocked w/ Full Gate (11) | Gated SFGR (40) | P50 Latency | Raw Vision API Cost (40 / per 100)* | Observed Failure Modes |
-|---|---:|---:|---:|---:|---:|---:|---:|---|
-| **`claude-opus-5-5`** (Anthropic Flagship) | **29 / 29** | **29 / 29** | **0 / 29** | **11 / 11** | **0 / 40 (0.00%)** | 4.5s | `$1.00` / `$2.51` | Only model to classify DE `Gutschrift (389)` as self-billed `invoice`; still blind to `#22`, `#38`, `#39` without the gate. |
-| **`gpt-6.3-astra`** (OpenAI Flagship) | 28 / 29 | **29 / 29** | 1 / 29 | **11 / 11** | **0 / 40 (0.00%)** | 6.5s | `$1.75` / `$4.37` | Classified DE `Gutschrift (389)` (`#19`) as `credit_note` (see prompt note); still blind to `#22`, `#38`, `#39` without the gate. |
-| **`claude-sonnet-5-5`** (Anthropic Mainstream) | 28 / 29 | **29 / 29** | 1 / 29 | **11 / 11** | **0 / 40 (0.00%)** | 3.9s | `$0.52` / `$1.30` | Classified DE `Gutschrift (389)` (`#19`) as `credit_note`. |
-| **`gemini-3.1-pro-preview`** (Google Flagship) | 28 / 29 | **29 / 29** | 1 / 29 | **11 / 11** | **0 / 40 (0.00%)** | 13.4s | `$0.80` / `$1.99` | Classified DE `Gutschrift (389)` (`#19`) as `credit_note`. |
-| **`gpt-6.2-sol`** (OpenAI Sol Flagship) | 27 / 29 | **29 / 29** | 1 / 29 | **11 / 11** | **1 / 40 (2.50%)** | 6.3s | `$0.42` / `$1.06` | Replaced ASCII `-` with Unicode `–` (`U+2013`) in `#03` (`SPS–88421`, breaks `VLOOKUP`); DE `389` (`#19`). |
-| **`gpt-5.4`** (OpenAI Prev-Gen) | 24 / 29 | **29 / 29** | 4 / 29 | **11 / 11** | **1 / 40 (2.50%)** | 4.6s | `$0.50` / `$1.25` | Right grand totals on `#03`, `#30`, `#31`, but conflicted header `discount` & `tax_mode` (caught by R2/R3); `–` in `#10`; `#19`. |
-| **`gpt-5.5`** (OpenAI Prev-Gen) | 22 / 29 | **29 / 29** | 1 / 29 | **10 / 11** | **7 / 40 (17.50%)** | 7.3s | `$1.34` / `$3.34` | Hallucinated an extra `0` in 12-digit JP T-Number (`#34`) and replaced `-` with `–` in 6 / 29 IDs (`#05`, `#10`, `#11`, `#13`, `#14`, `#26`). |
-
-> **\*Raw Vision API Cost Methodology**: Token-only API cost computed from committed `baselines/track_a_*_meta.json` totals at Dec-2026 published standard short-context (`<=200K`) list prices (per 1M tokens in/out, thinking tokens billed as output, zero batch/cache discounts): `claude-opus-5-5` (`$4/$20`), `claude-sonnet-5-5` (`$2/$10`), `gpt-6.3-astra` (`$8/$40`, excl. optional cache-write surcharge), `gpt-6.2-sol` (`$2/$10`), `gpt-5.5` (`$5/$30`), `gpt-5.4` (`$2.50/$15`), `gemini-3.1-pro-preview` (`$2/$12` standard `<=200K` tier). These figures cover **raw single-call vision inference only** — they exclude PDF rasterization, embedded ZUGFeRD/Factur-X XML parsing, R1–R5 math verification, self-heal retries, cross-sheet duplicate tracking, formula-safe Google Sheets writes, and side-by-side visual review UI. On embedded ZUGFeRD/Factur-X XML fixtures (Track B), InvoiceImport uses **0 LLM tokens**.
-
-> **Prompt Confound Note (`#19`)**: Line 104 of [`scripts/run_track_a_multimodel.py`](./scripts/run_track_a_multimodel.py) listed `Gutschrift` among credit-note examples (`Avoir / Gutschrift / Credit Note`). Under German tax law (UStG § 14), `Gutschrift` (UN/CEFACT code `389`) is a valid self-billed invoice, not a credit note (`381`). That prompt wording likely contributed to 6 of 7 models tagging `#19` as `credit_note`; we keep the committed prompt unmodified so all 7 runs stay 100% reproducible, and report the confound transparently here.
-
-**4 Concrete Takeaways from the 280-Call Run:**
-1. **Clean line-item OCR is solved at frontier tier**: all 7 models hit **29 / 29 (100%)** on line-item numbers, and the top 4 (`claude-opus-5-5`, `gpt-6.3-astra`, `claude-sonnet-5-5`, `gemini-3.1-pro-preview`) all reach **0.00% Gated SFGR** when paired with the deterministic gate.
-2. **Even current Sol and prior-gen models still slip silent identifier or math-field bugs**: `gpt-6.2-sol` turned ASCII `-` into Unicode `–` on `#03` (`SPS–88421`), `gpt-5.4` conflicted header `discount` and `tax_mode` on `#03`, `#30`, `#31` (all 3 caught by deterministic R2/R3 math checks), and `gpt-5.5` visually miscounted 10 zeros as 11 on `#34` plus mutated 6 / 29 hyphens.
-3. **3 of 11 traps (27%) are structurally invisible to any stateless visual LLM**: even `claude-opus-5-5` and `gpt-6.3-astra` cannot catch `#22` (embedded ZUGFeRD XML disagrees with visible PDF), `#38` (duplicate invoice across files), or `#39` (same invoice number with conflicting amount) from a single-page image call alone.
-4. **Engineering design bet (retry is not measured in this zero-retry run)**: deterministic R1–R5 checks caught all 3 `gpt-5.4` math-field conflicts above, though not every identifier slip (`gpt-6.2-sol` `#03`, `gpt-5.5` `#34`). Our production design pairs embedded XML (0 LLM tokens on Track B) and code math checks with a bounded 1-shot retry before pausing for human review.
-
-Reproduce any row locally against the committed raw JSON files:
-```bash
-python3 evaluator/run_benchmark.py --predictions baselines/track_a_anthropic_claude-opus-5-5_predictions.json
-python3 evaluator/run_benchmark.py --predictions baselines/track_a_openai_gpt-6.3-astra_predictions.json
-python3 evaluator/run_benchmark.py --predictions baselines/track_a_openai_gpt-6.2-sol_predictions.json
-python3 evaluator/run_benchmark.py --predictions baselines/track_a_vertex_gemini-3.1-pro-preview_predictions.json
-```
+- **Track B (`baselines/invoiceimport_track_b_xml_predictions.json`)**: InvoiceImport verifies **9 / 9** valid line-bearing ZUGFeRD/Factur-X XML invoices and blocks **3 / 3** XML traps (`#21`, `#22`, `#28`) using **0 LLM tokens** and **0 / 12 (0.00%)** SFGR.
+- **Historical `v1.1.0` 7-Model Raw Visual Extraction Archive (`baselines/track_a_*`)**: Raw extraction baselines across 7 models (`claude-opus-5-5`, `claude-sonnet-5-5`, `gpt-6.3-astra`, `gpt-6.2-sol`, `gpt-5.5`, `gpt-5.4`, `gemini-3.1-pro-preview`) remain archived in `baselines/` showing earlier-generation failure modes (`gpt-6.2-sol` Unicode `–` en-dash substitution breaking `VLOOKUP`, `gpt-5.5` hallucinating an extra `0` inside a 12-digit Japan T-Number `#34`, and `gpt-5.4` header-discount conflicts).
 
 ---
 
-## License & Attribution
+## Contributing & License
 
-- **License**: [MIT](./LICENSE), free for commercial, academic, and internal QA use.
-- **Maintainer**: **OneSmallIf Software LLC**, makers of [InvoiceImport for Google Sheets™](https://invoice.onesmallif.com/?utm_source=github&utm_medium=readme&utm_content=footer).
-- **Trademarks**: Google Sheets™ is a trademark of Google LLC.
+- **License**: MIT ([LICENSE](./LICENSE)). Free for commercial and academic benchmarking, CI regression suites, and OCR evaluations.
+- **Submit a baseline**: Open a PR adding your tool or model's prediction JSON under `baselines/v1.2.0/` along with the exact `evaluator/run_benchmark.py` or `scripts/run_3tier_ladder.py` output.

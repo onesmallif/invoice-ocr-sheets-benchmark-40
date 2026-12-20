@@ -1,0 +1,14 @@
+{
+  "tier": "tier3_zero_context_agent",
+  "model": "claude-opus-5-5-high",
+  "status": "SUCCESS",
+  "duration_seconds": 282.26,
+  "usage": {
+    "input_tokens": 147096,
+    "output_tokens": 27273,
+    "thinking_tokens": 0,
+    "cache_read_tokens": 1012497,
+    "total_tokens": 174369
+  },
+  "note": "Evaluated on 40 blind neutral-filename PDFs (invoice_01.pdf..invoice_40.pdf) in an isolated workspace with Python/Bash tools and zero hints about traps."
+}

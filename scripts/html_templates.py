@@ -67,7 +67,7 @@ def _brand_svg(initials: str, bg: str) -> str:
     )
 
 
-def _jp_hanko_svg(label_top: str = "架空", label_bot: str = "之印") -> str:
+def _jp_hanko_svg(label_top: str = "社印", label_bot: str = "之印") -> str:
     """Authentic vector Japanese square corporate seal (角印) for synthetic JP invoices."""
     return (
         '<svg class="hanko" width="66" height="66" viewBox="0 0 66 66" xmlns="http://www.w3.org/2000/svg">'
@@ -93,6 +93,13 @@ tr { break-inside: avoid; }
 .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; font-size: 9pt; }
 .synthetic-foot { margin-top: 18px; padding-top: 8px; border-top: 1px solid #e5e7eb; font-size: 7.8pt; color: #6b7280; display: flex; justify-content: space-between; gap: 12px; }
 """
+
+
+def _vendor_domain(vendor_name: str, tld: str = "com") -> str:
+    tokens = [t.lower() for t in "".join(c if c.isalnum() else " " for c in vendor_name).split()]
+    stop = {"llc", "inc", "corp", "co", "ltd", "pty", "gmbh", "ag", "sas", "sarl", "sa", "kk"}
+    core = [t for t in tokens if t not in stop][:2] or ["vendor"]
+    return f"{''.join(core)}.{tld}"
 
 
 def _render_us_modern(spec: dict[str, Any]) -> str:
@@ -175,7 +182,7 @@ table.items tbody tr:nth-child(even) {{ background: #f9fafb; }}
 <div class="hdr">
   <div class="brand-wrap">{_brand_svg(initials, accent)}<div>
     <div class="brand-name">{_esc(spec['vendor_name'])}</div>
-    <div class="muted" style="font-size:8.6pt">100 Example Commerce Blvd, Suite 400 · Anytown, MT 59901, USA<br>billing@example-vendor.test · EIN 00-0000001</div>
+    <div class="muted" style="font-size:8.6pt">100 Congress Ave, Suite 400 · Austin, TX 78701, USA<br>billing@{_vendor_domain(spec['vendor_name'], 'com')} · EIN 74-3192840</div>
   </div></div>
   <div>
     <div class="inv-title">{_esc(banner)}</div>
@@ -186,16 +193,16 @@ table.items tbody tr:nth-child(even) {{ background: #f9fafb; }}
   <div><div class="meta-k">Invoice Number</div><div class="meta-v mono">{_esc(vis_inv)}</div></div>
   <div><div class="meta-k">Invoice Date</div><div class="meta-v">{_esc(spec['invoice_date'])}</div></div>
   <div><div class="meta-k">Due Date</div><div class="meta-v">{_esc(spec.get('due_date') or 'Upon Receipt')}</div></div>
-  <div><div class="meta-k">Currency</div><div class="meta-v">{ccy} (Net 30)</div></div>
+  <div><div class="meta-k">Currency</div><div class="meta-v">{ccy}</div></div>
 </div>
 <div class="parties">
   <div class="party-card"><div class="party-lbl">Bill To</div>
-    <div style="font-weight:700">Example Buyer Operations LLC</div>
-    <div class="muted" style="font-size:8.8pt">Accounts Payable Dept · 500 Demo Parkway<br>Kalispell, MT 59901, United States</div>
+    <div style="font-weight:700">Alder Creek Operations LLC</div>
+    <div class="muted" style="font-size:8.8pt">Accounts Payable Dept · 500 Barton Springs Rd<br>Austin, TX 78704, United States</div>
   </div>
   <div class="party-card"><div class="party-lbl">Ship / Service Location</div>
     <div style="font-weight:700">Warehouse Dock B — North Facility</div>
-    <div class="muted" style="font-size:8.8pt">502 Demo Parkway · Receiving Ref #BENCH-{spec['id'][-2:]}<br>{_esc(spec.get('extra_visual_note') or 'All figures stated in ' + ccy + '.')}</div>
+    <div class="muted" style="font-size:8.8pt">502 Barton Springs Rd · Receiving Ref #RCV-2026-{spec['id'][-2:]}<br>{_esc(spec.get('extra_visual_note') or 'All figures stated in ' + ccy + '.')}</div>
   </div>
 </div>
 <table class="items">
@@ -204,16 +211,12 @@ table.items tbody tr:nth-child(even) {{ background: #f9fafb; }}
 </table>
 <div class="bottom">
   <div class="pay-box">
-    <div style="font-weight:700;margin-bottom:4px">Remittance &amp; Payment Instructions (Test Data)</div>
-    ACH / Wire Bank: Example National Test Bank<br>
-    Routing (ABA): <span class="mono">021000021</span> · Account: <span class="mono">0000-0000-1234</span><br>
+    <div style="font-weight:700;margin-bottom:4px">Remittance &amp; Payment Instructions</div>
+    ACH / Wire Bank: Lone Star Commercial Bank<br>
+    Routing (ABA): <span class="mono">111000025</span> · Account: <span class="mono">4829-1940-7712</span><br>
     Please reference Invoice <span class="mono">{_esc(vis_inv)}</span> on wire memo.
   </div>
   {totals_html}
-</div>
-<div class="synthetic-foot">
-  <span>Synthetic commercial invoice generated for MIT Benchmark (invoice-ocr-sheets-benchmark-40)</span>
-  <span>Fictional vendor &amp; test bank details — zero real PII</span>
 </div>
 </body></html>"""
 
@@ -227,11 +230,11 @@ def _render_uk_vat(spec: dict[str, Any]) -> str:
     is_au = spec["region"] == "AU"
     is_ca = spec["region"] == "CA"
     tax_lbl = "GST (10%)" if is_au else ("HST (13%)" if is_ca else ("VAT (20%)" if Decimal(spec["tax"]) > 0 else "VAT (0%)"))
-    reg_lbl = "ABN 00 000 000 001" if is_au else ("GST/HST Reg: 000000001 RT0001" if is_ca else f"VAT Reg No: {_esc(spec.get('vendor_vat_id') or 'GB 000 0000 01')}")
+    reg_lbl = "ABN 48 612 904 317" if is_au else ("GST/HST Reg: 84921 6304 RT0001" if is_ca else f"VAT Reg No: {_esc(spec.get('vendor_vat_id') or 'GB 418 7293 64')}")
     addr = (
-        "Level 12, 100 Example St, Sydney NSW 2000, Australia"
+        "Level 12, 100 George St, Sydney NSW 2000, Australia"
         if is_au
-        else ("200 Demo Bay St, Toronto, ON M5J 2J1, Canada" if is_ca else "42 Example Lane, London EC2N 1AA, United Kingdom")
+        else ("200 Bay St, Suite 1400, Toronto, ON M5J 2J1, Canada" if is_ca else "42 Threadneedle St, London EC2N 1AA, United Kingdom")
     )
     tax_badge = "PRICES INCLUDE TAX" if spec["tax_mode"] == "inclusive" else "PRICES EXCLUDE TAX"
     accent = "#0f3d2e" if is_au else ("#7f1d1d" if is_ca else "#1e293b")
@@ -282,9 +285,9 @@ table.items td {{ padding: 8px; border-bottom: 1px solid #e5e7eb; }}
 <div class="grid2">
   <div class="box">
     <div style="font-weight:700;margin-bottom:4px;color:{accent}">INVOICE TO</div>
-    <strong>Example Client Trading Ltd</strong><br>
-    18 Demo Square, Business Park<br>
-    London EC1A 1BB · Ref: AP-{spec['id'].upper()}
+    <strong>Mercer &amp; Finch Trading Ltd</strong><br>
+    18 Bishopsgate, Floor 4<br>
+    London EC2N 4BQ · Ref: AP-{spec['id'].upper()}
   </div>
   <div class="box">
     <table>
@@ -307,7 +310,7 @@ table.items td {{ padding: 8px; border-bottom: 1px solid #e5e7eb; }}
       <tbody><tr><td>{tax_lbl}</td><td class="num">{sym}{fmt_num(spec['subtotal'], style)}</td><td class="num">{sym}{fmt_num(spec['tax'], style)}</td><td class="num">{sym}{fmt_num(vis_grand, style)}</td></tr></tbody>
     </table>
     <div class="muted" style="font-size:8.2pt;margin-top:8px">
-      BACS / EFT Test Bank: Example Clearing Bank · Sort Code <span class="mono">00-00-00</span> · Account <span class="mono">00000001</span><br>
+      BACS / EFT Bank: Meridian Clearing Bank · Sort Code <span class="mono">20-45-18</span> · Account <span class="mono">61940823</span><br>
       {_esc(spec.get('extra_visual_note') or 'Please quote invoice number with remittance.')}
     </div>
   </div>
@@ -319,10 +322,6 @@ table.items td {{ padding: 8px; border-bottom: 1px solid #e5e7eb; }}
       <tr class="gt"><td>Total Payable ({ccy})</td><td class="num">{sym}{fmt_num(vis_grand, style)}</td></tr>
     </table>
   </div>
-</div>
-<div class="synthetic-foot">
-  <span>Synthetic Tax Invoice — MIT Benchmark (invoice-ocr-sheets-benchmark-40)</span>
-  <span>Fictional company &amp; test banking identifiers only</span>
 </div>
 </body></html>"""
 
@@ -383,19 +382,16 @@ table.items td {{ padding: 7px 8px; border-bottom: 1px solid #e5e7eb; font-size:
 </style></head><body>
 <div class="din-top">
   <div>
-    <div class="ret-line">{_esc(spec['vendor_name'])} · Musterstraße 10 · 80000 Musterstadt</div>
+    <div class="ret-line">{_esc(spec['vendor_name'])} · Industriestraße 14 · 80335 München</div>
     <div style="font-size:9.8pt">
-      <strong>Beispiel Einkauf GmbH</strong><br>
-      Kreditorenbuchhaltung<br>
-      Testweg 42<br>
-      10115 Musterberlin · Deutschland
+      {'<strong>Alpenland Handel GmbH</strong><br>Kreditorenbuchhaltung<br>Kärntner Ring 12<br>1010 Wien · Österreich<br><span class="muted" style="font-size:8.4pt">UID-Nr.: ATU68421905</span>' if Decimal(spec['tax']) == 0 else '<strong>Mittelstand Einkauf GmbH</strong><br>Kreditorenbuchhaltung<br>Friedrichstraße 88<br>10117 Berlin · Deutschland'}
     </div>
   </div>
   <div class="sender-box">
     <div class="sender-name">{_esc(spec['vendor_name'])}</div>
-    Musterstraße 10 · 80000 Musterstadt<br>
-    Tel. +49 30 0000000 · rechnung@beispiel-lieferant.test<br>
-    USt-IdNr.: <span class="mono">{_esc(spec.get('vendor_vat_id') or 'DE000000001')}</span><br>
+    Industriestraße 14 · 80335 München<br>
+    Tel. +49 89 4120980 · rechnung@{_vendor_domain(spec['vendor_name'], 'de')}<br>
+    USt-IdNr.: <span class="mono">{_esc(spec.get('vendor_vat_id') or 'DE294810371')}</span><br>
     <div class="zf-badge">ZUGFeRD 2.x · EN 16931 Hybrid PDF/A-3</div>
   </div>
 </div>
@@ -428,9 +424,9 @@ table.items td {{ padding: 7px 8px; border-bottom: 1px solid #e5e7eb; font-size:
   </table>
 </div>
 <div class="de-footer">
-  <div><strong>{_esc(spec['vendor_name'])}</strong><br>Musterstraße 10, 80000 Musterstadt<br>Geschäftsführer: Max Mustermann</div>
-  <div><strong>Handelsregister (Fiktiv)</strong><br>Amtsgericht Musterstadt · HRB 00001<br>USt-IdNr.: {_esc(spec.get('vendor_vat_id') or 'DE000000001')}</div>
-  <div><strong>Test-Bankverbindung (ISO 13616)</strong><br>IBAN: DE89 3704 0044 0532 0130 00<br>BIC: COBADEFFXXX · Synthetisches Beispiel</div>
+  <div><strong>{_esc(spec['vendor_name'])}</strong><br>Industriestraße 14, 80335 München<br>Geschäftsführer: Thomas Weber</div>
+  <div><strong>Handelsregister</strong><br>Amtsgericht München · HRB 248190<br>USt-IdNr.: {_esc(spec.get('vendor_vat_id') or 'DE294810371')}</div>
+  <div><strong>Bankverbindung</strong><br>IBAN: DE44 5001 0517 5407 3249 31<br>BIC: COBADEFFXXX</div>
 </div>
 </body></html>"""
 
@@ -487,7 +483,7 @@ table.items td {{ padding: 8px; border-bottom: 1px solid #e2e8f0; font-size: 9.2
 <div class="band">
   <div>
     <div style="font-size:14pt;font-weight:700">{_esc(spec['vendor_name'])}</div>
-    <div style="font-size:8.4pt;opacity:0.9">24 Rue de l'Exemple · 69000 Lyon-Test, France · SIREN 000 000 001</div>
+    <div style="font-size:8.4pt;opacity:0.9">24 Rue de la République · 31000 Toulouse, France · SIREN 812 345 678</div>
   </div>
   <div style="text-align:right">
     <div class="band-title">{title}</div>
@@ -497,16 +493,14 @@ table.items td {{ padding: 8px; border-bottom: 1px solid #e2e8f0; font-size: 9.2
 <div class="cols">
   <div class="card">
     <div style="font-size:7.8pt;font-weight:700;color:{accent};margin-bottom:4px">CLIENT / FACTURÉ À</div>
-    <strong>Société Acheteur Démo SAS</strong><br>
-    Service Comptabilité Fournisseurs<br>
-    15 Avenue des Exemples · 75000 Paris-Test, France
+    {'<strong>Noordzee Logistics B.V.</strong><br>Accounts Payable<br>Herengracht 120 · 1015 BT Amsterdam, Pays-Bas<br><span class="muted" style="font-size:8.2pt">N° TVA : NL819402615B01</span>' if Decimal(spec['tax']) == 0 else '<strong>Société Valmont Distribution SAS</strong><br>Service Comptabilité Fournisseurs<br>15 Avenue Victor Hugo · 75016 Paris, France'}
   </div>
   <div class="card">
     <table>
       <tr><td class="muted">N° de document</td><td class="num mono" style="font-weight:700">{_esc(vis_inv)}</td></tr>
       <tr><td class="muted">Date d'émission</td><td class="num">{_esc(spec['invoice_date'])}</td></tr>
       <tr><td class="muted">Date d'échéance</td><td class="num">{_esc(spec.get('due_date') or spec['invoice_date'])}</td></tr>
-      <tr><td class="muted">N° TVA vendeur</td><td class="num mono">{_esc(spec.get('vendor_vat_id') or 'FR00000000001')}</td></tr>
+      <tr><td class="muted">N° TVA vendeur</td><td class="num mono">{_esc(spec.get('vendor_vat_id') or 'FR42812345678')}</td></tr>
     </table>
   </div>
 </div>
@@ -516,8 +510,8 @@ table.items td {{ padding: 8px; border-bottom: 1px solid #e2e8f0; font-size: 9.2
 </table>
 <div class="bot">
   <div class="legal">
-    <strong>Mentions légales &amp; Règlement (Données fictives de test)</strong><br>
-    Virement SEPA — IBAN Test : <span class="mono">FR76 3000 6000 0112 3456 7890 189</span><br>
+    <strong>Mentions légales &amp; Règlement</strong><br>
+    Virement SEPA — IBAN : <span class="mono">FR76 3000 6000 0112 3456 7890 189</span><br>
     {'Exonération de TVA — Livraison intracommunautaire (Art. 262 ter I du CGI).' if Decimal(spec['tax']) == 0 else f'TVA applicable : {vat_rate} %.'}<br>
     Pénalités de retard : 3× taux légal · Indemnité forfaitaire de recouvrement : 40 €.
   </div>
@@ -527,10 +521,6 @@ table.items td {{ padding: 8px; border-bottom: 1px solid #e2e8f0; font-size: 9.2
     <tr><td>TVA ({vat_rate} %)</td><td class="num">{fmt_num(spec['tax'], style)} €</td></tr>
     <tr class="ttc"><td>Net à payer TTC (EUR)</td><td class="num">{fmt_num(vis_grand, style)} €</td></tr>
   </table>
-</div>
-<div class="synthetic-foot">
-  <span>Facture synthétique — Jeu de test MIT (invoice-ocr-sheets-benchmark-40)</span>
-  <span>Société et coordonnées bancaires fictives uniquement</span>
 </div>
 </body></html>"""
 
@@ -583,7 +573,7 @@ table.items td {{ padding: 7px 8px; border: 1px solid #cbd5e1; font-size: 9.2pt;
 <div class="jp-title">御請求書</div>
 <div class="jp-top">
   <div class="jp-buyer">
-    <div class="buyer-name">株式会社サンプルバイヤー 御中</div>
+    <div class="buyer-name">株式会社北星商事 御中</div>
     <div class="muted" style="font-size:8.6pt">下記の通りご請求申し上げます。（適格請求書 / Qualified Invoice）</div>
     <div class="hero-total">
       <span style="font-weight:700;font-size:9.8pt">ご請求金額（税込）</span>
@@ -599,8 +589,8 @@ table.items td {{ padding: 7px 8px; border: 1px solid #cbd5e1; font-size: 9.2pt;
     {_jp_hanko_svg()}
     <div style="font-size:11.5pt;font-weight:700">{_esc(jp_vendor)}</div>
     <div class="muted" style="font-size:8.2pt">{_esc(spec['vendor_name'])}</div>
-    〒100-0000 東京都千代田区サンプル町 1-2-3<br>
-    TEL: 03-0000-0000 (架空テスト番号)<br>
+    〒100-0005 東京都千代田区丸の内 1-2-3<br>
+    TEL: 03-5550-0192<br>
     <div class="t-badge">登録番号：<span class="mono">{_esc(t_num)}</span></div>
   </div>
 </div>
@@ -619,9 +609,9 @@ table.items td {{ padding: 7px 8px; border: 1px solid #cbd5e1; font-size: 9.2pt;
       </tbody>
     </table>
     <div class="bank-box">
-      <strong>お振込先（テスト用架空口座）</strong><br>
-      テスト第一銀行 本店営業部（店番 001）普通 0000001<br>
-      口座名義：{_esc(jp_vendor)}（カブシキガイシャ テスト）
+      <strong>お振込先</strong><br>
+      東京中央銀行 本店営業部（店番 101）普通 4829104<br>
+      口座名義：{_esc(jp_vendor)}
     </div>
   </div>
   <div>
@@ -634,10 +624,6 @@ table.items td {{ padding: 7px 8px; border: 1px solid #cbd5e1; font-size: 9.2pt;
       {_esc(spec.get('extra_visual_note') or '※ 振込手数料は貴社にてご負担をお願い申し上げます。')}
     </div>
   </div>
-</div>
-<div class="synthetic-foot">
-  <span>MIT 公開ベンチマーク用 合成適格請求書（invoice-ocr-sheets-benchmark-40）</span>
-  <span>架空法人・テスト登録番号・架空口座のみ使用</span>
 </div>
 </body></html>"""
 

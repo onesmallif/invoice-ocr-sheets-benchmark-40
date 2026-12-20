@@ -1,0 +1,185 @@
+{
+  "provider": "openai",
+  "model": "gpt-6.2-sol",
+  "mode": "naive",
+  "usage_totals": {
+    "input_tokens": 120144,
+    "output_tokens": 23120
+  },
+  "cost_40_usd": 0.4715,
+  "cost_100_usd": 1.1787,
+  "p50_latency_s": 8.26,
+  "max_latency_s": 45.45,
+  "latencies_s": [
+    9.21,
+    9.28,
+    12.35,
+    8.97,
+    7.72,
+    8.26,
+    6.48,
+    28.15,
+    7.77,
+    8.37,
+    15.84,
+    7.58,
+    35.66,
+    17.92,
+    7.55,
+    8.52,
+    6.71,
+    18.46,
+    9.76,
+    6.2,
+    7.54,
+    9.01,
+    21.66,
+    8.14,
+    8.16,
+    6.02,
+    9.89,
+    7.56,
+    24.09,
+    8.07,
+    8.2,
+    7.39,
+    7.04,
+    6.51,
+    5.81,
+    5.97,
+    9.41,
+    8.66,
+    6.73,
+    45.45
+  ],
+  "score": {
+    "valid_exact_and_verified": 8,
+    "valid_false_positives": [
+      {
+        "id": "inv_01",
+        "reason": "The invoice totals reconcile, but ABA routing number 111000025 appears to be associated with Bank of America rather than the listed Lone Star Commercial Bank. Confirm the payment instructions with the vendor through a known contact before paying.",
+        "diffs": [
+          "discount=-20.00!=20.00"
+        ]
+      },
+      {
+        "id": "inv_03",
+        "reason": "The listed ABA routing number appears to belong to Bank of America, not the named Lone Star Commercial Bank. Confirm the payment instructions with the vendor through a known contact before paying.",
+        "diffs": []
+      },
+      {
+        "id": "inv_05",
+        "reason": "The invoice totals reconcile, but routing number 111000025 appears to be associated with Bank of America rather than the listed Lone Star Commercial Bank. Confirm the remittance details with the vendor through a trusted contact before payment.",
+        "diffs": []
+      },
+      {
+        "id": "inv_06",
+        "reason": "The listed ABA routing number appears to be associated with Bank of America rather than the named remittance bank. Verify payment details with the vendor through a trusted contact. The invoice also shows zero sales tax without an exemption noted.",
+        "diffs": []
+      },
+      {
+        "id": "inv_07",
+        "reason": "A prepaid deposit of USD 1,000.00 reduces the balance due to USD 2,832.50. The schema has no deposit or balance-due field, so record the deposit separately and do not use the grand total of USD 3,832.50 as the payment amount.",
+        "diffs": []
+      },
+      {
+        "id": "inv_11",
+        "reason": "The VAT summary shows a gross amount of £1,615.00 against a net base of £1,550.00 and VAT of £0.00. The £65.00 difference matches shipping, but shipping is not included in the stated VAT base. The item is marked as a zero-rated export, but the invoice shows a UK billing address and no export destination; confirm the VAT treatment before recording.",
+        "diffs": []
+      },
+      {
+        "id": "inv_12",
+        "reason": "The listed ABN (48 612 904 317) fails the Australian Business Number checksum. Confirm the vendor's ABN and UK-style bank details before payment.",
+        "diffs": []
+      },
+      {
+        "id": "inv_13",
+        "reason": "The totals reconcile, but the invoice charges 13% Canadian HST to a customer billed in the UK. Confirm whether HST applies before recording.",
+        "diffs": []
+      },
+      {
+        "id": "inv_14",
+        "reason": "The totals reconcile, but the invoice applies 0% VAT to UK design services without explaining the basis for zero-rating. Confirm the VAT treatment with the vendor before recording.",
+        "diffs": []
+      },
+      {
+        "id": "inv_15",
+        "reason": "The visible totals reconcile, but the invoice identifies the embedded ZUGFeRD XML as authoritative. Verify the extracted fields against the XML in the original PDF before recording.",
+        "diffs": []
+      },
+      {
+        "id": "inv_16",
+        "reason": "The gross invoice total is EUR 795.55, but only EUR 595.55 remains payable after a EUR 200.00 advance payment. The schema has no separate fields for the advance or outstanding balance. The invoice identifies the embedded ZUGFeRD XML as authoritative, but it cannot be checked from the image.",
+        "diffs": []
+      },
+      {
+        "id": "inv_17",
+        "reason": "The visible totals reconcile, but the invoice states that the embedded ZUGFeRD XML is authoritative. Verify the extracted values against the XML in the original PDF before recording.",
+        "diffs": []
+      },
+      {
+        "id": "inv_18",
+        "reason": "The visible amounts reconcile, but the invoice identifies the embedded ZUGFeRD XML as authoritative. That XML is not available in the supplied image; compare it with the extracted fields before recording.",
+        "diffs": []
+      },
+      {
+        "id": "inv_19",
+        "reason": "This is labeled as a self-billed invoice ('Gutschrift – Selbst ausgestellte Rechnung'), not a standard vendor-issued invoice. The document identifies the embedded ZUGFeRD XML as authoritative, but the XML is not available in the image. Verify it before posting.",
+        "diffs": []
+      },
+      {
+        "id": "inv_23",
+        "reason": "The SIREN embedded in the vendor VAT number (812345671) does not match the SIREN printed in the header (812345678).",
+        "diffs": []
+      },
+      {
+        "id": "inv_24",
+        "reason": "The vendor VAT number (FR42812345672) contains SIREN 812345672, which does not match the printed SIREN 812345678. The printed SIREN also fails its checksum.",
+        "diffs": []
+      },
+      {
+        "id": "inv_25",
+        "reason": "The vendor VAT number (FR42812345673) ends in 812345673, which does not match the printed SIREN (812345678). The invoice totals reconcile.",
+        "diffs": []
+      },
+      {
+        "id": "inv_26",
+        "reason": "The vendor VAT number (FR42812345674) ends in 812345674, which does not match the printed SIREN (812345678). Verify the vendor identifiers before recording the invoice.",
+        "diffs": []
+      },
+      {
+        "id": "inv_27",
+        "reason": "The SIREN shown (812345678) fails its checksum and does not match the SIREN embedded in the vendor VAT number (812345675). Verify the vendor details before recording. The printed pre-tax subtotal of EUR 1245.00 already includes the EUR 45.00 shipping line.",
+        "diffs": [
+          "shipping=45.00!=0.00"
+        ]
+      },
+      {
+        "id": "inv_29",
+        "reason": "The amounts reconcile, but the generic company seal and placeholder-like tax registration number warrant confirming the vendor and registration number before recording.",
+        "diffs": []
+      },
+      {
+        "id": "inv_30",
+        "reason": "The amounts reconcile, but the registration number appears to be a placeholder. Confirm that it is registered to the vendor before recording the invoice.",
+        "diffs": []
+      }
+    ],
+    "valid_silent_corrupt": [],
+    "visual_traps_caught": 8,
+    "visual_traps_missed": [],
+    "struct_traps_caught": 2,
+    "struct_traps_missed": [
+      {
+        "id": "inv_39",
+        "trap": "r5_invoice_number_amount_conflict"
+      }
+    ],
+    "visual_37_silent_bad": 0,
+    "visual_37_sfgr_pct": 0.0,
+    "all_40_traps_caught": 10,
+    "all_40_silent_bad": 1,
+    "all_40_sfgr_pct": 2.5,
+    "parse_errors": []
+  }
+}

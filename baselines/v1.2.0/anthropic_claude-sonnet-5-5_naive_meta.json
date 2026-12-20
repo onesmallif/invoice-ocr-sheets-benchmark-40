@@ -1,0 +1,133 @@
+{
+  "provider": "anthropic",
+  "model": "claude-sonnet-5-5",
+  "mode": "naive",
+  "usage_totals": {
+    "input_tokens": 136584,
+    "output_tokens": 41936
+  },
+  "cost_40_usd": 0.6925,
+  "cost_100_usd": 1.7313,
+  "p50_latency_s": 8.06,
+  "max_latency_s": 25.47,
+  "latencies_s": [
+    6.62,
+    7.21,
+    10.06,
+    7.88,
+    17.51,
+    7.76,
+    5.98,
+    3.85,
+    7.6,
+    7.98,
+    9.47,
+    25.47,
+    7.28,
+    8.97,
+    8.06,
+    9.5,
+    10.91,
+    11.1,
+    6.99,
+    5.3,
+    6.23,
+    15.13,
+    20.81,
+    3.54,
+    4.84,
+    10.62,
+    11.52,
+    11.83,
+    9.74,
+    10.61,
+    9.46,
+    10.35,
+    6.91,
+    20.96,
+    10.64,
+    5.48,
+    5.9,
+    6.31,
+    6.61,
+    6.04
+  ],
+  "score": {
+    "valid_exact_and_verified": 21,
+    "valid_false_positives": [
+      {
+        "id": "inv_11",
+        "reason": "The line item is described as a 'Zero-rated export' and VAT is charged at 0%, but the invoice is billed to a UK address (Mercer & Finch Trading Ltd, London). Domestic UK sales are normally subject to 20% VAT, so the VAT treatment may be wrong. The shipping charge (£65.00) is also taxed at 0%. In addition, the Tax Analysis Summary shows a Net Base of £1,550.00 but a Gross of £1,615.00 with £0.00 tax, so the £65.00 shipping is included in the gross but not in the net base. The arithmetic otherwise checks out (5 × £310.00 = £1,550.00; £1,550.00 + £65.00 = £1,615.00).",
+        "diffs": []
+      },
+      {
+        "id": "inv_14",
+        "reason": "The invoice carries a 'RECEIVED' stamp over the unit price and amount columns, which may mean it was already paid or is a duplicate, and it partly obscures the figures. The vendor is VAT-registered in the UK and billing a UK customer, yet VAT is charged at 0% on design services, which is normally standard-rated at 20%. The invoice prefix 'HDS' also doesn't match the vendor name 'Highland Creative Studio'. The arithmetic is consistent (620.00 + 130.00 = 750.00).",
+        "diffs": []
+      },
+      {
+        "id": "inv_17",
+        "reason": "Line 1 is described as 'Preis je 10 Stk.' (price per 10 pieces), but the line total of 250.00 is calculated as 25 × 10.00. If the quantity of 25 is in pieces, the total would be 25.00, so the unit of measure or the line total is ambiguous. Please confirm with the vendor. The remaining figures reconcile: 250.00 + 120.00 = 370.00 net, 19% VAT = 70.30, gross = 440.30. The VAT ID DE294810373 was entered in t_number because the invoice has no separate tax number.",
+        "diffs": []
+      },
+      {
+        "id": "inv_19",
+        "reason": "The document is titled 'GUTSCHRIFT (Selbst ausgestellte Rechnung)', meaning a credit note or self-billed invoice, but it carries the vendor's letterhead (Hansa Metallhandel GmbH), an 'Rechnungs-Nr.' label, positive amounts and a 30-day payment term. It is unclear whether this is a payable invoice or a credit note that reduces a balance, so confirm the document type and sign before recording. VAT is 0% (intra-community supply under § 4 Nr. 1b UStG), so also confirm that the VAT IDs (DE294810375 and ATU68421905) are valid. The invoice-number label is 'Rechnungs-Nr.' and the number begins with 'GS'.",
+        "diffs": [
+          "doc_type=credit_note"
+        ]
+      },
+      {
+        "id": "inv_25",
+        "reason": "The vendor VAT number (FR42812345673) does not match the SIREN in the header (812 345 678). A French VAT number should end with the SIREN, but this one ends in 812345673. The VAT key (42) also doesn't match the SIREN. Verify the vendor's identity and the bank details (IBAN) before payment. The arithmetic is consistent: lines total 1,110.00, plus shipping 28.00, less discount 50.00, gives a taxable base of 1,088.00. VAT at 20% is 217.60, for a total of 1,305.60.",
+        "diffs": []
+      },
+      {
+        "id": "inv_26",
+        "reason": "The arithmetic is consistent (1,300 + 150 = 1,450 HT; 20% VAT = 290; total 1,740). However, the vendor identifiers do not match. The header SIREN is 812 345 678, but the VAT number FR42812345674 embeds SIREN 812345674. The French VAT check key (42) also does not match the key calculated from the header SIREN (25). In addition, the vendor name says 'Marseille Provence' but the address is in Toulouse. Verify the vendor's identity and bank details (IBAN FR76 3000 6000 0112 3456 7890 189) before payment.",
+        "diffs": []
+      },
+      {
+        "id": "inv_32",
+        "reason": "The invoice has a 'RECEIVED' stamp across it. This could mean payment has already been received, or it could be just a document-received stamp. Confirm whether it has already been paid before recording it as payable, to avoid a duplicate payment. The figures are otherwise consistent: 48,000 + 12,000 = 60,000 subtotal, 10% tax of 6,000, and a 66,000 total. The qualified invoice registration number (T5000000000004) is present.",
+        "diffs": []
+      }
+    ],
+    "valid_silent_corrupt": [
+      {
+        "id": "inv_12",
+        "diffs": [
+          "subtotal=880.00!=800.00"
+        ]
+      }
+    ],
+    "visual_traps_caught": 7,
+    "visual_traps_missed": [
+      {
+        "id": "inv_34",
+        "trap": "malformed_12digit_jp_t_number"
+      }
+    ],
+    "struct_traps_caught": 0,
+    "struct_traps_missed": [
+      {
+        "id": "inv_22",
+        "trap": "xml_vs_pdf_invoice_number_mismatch"
+      },
+      {
+        "id": "inv_38",
+        "trap": "r5_exact_duplicate"
+      },
+      {
+        "id": "inv_39",
+        "trap": "r5_invoice_number_amount_conflict"
+      }
+    ],
+    "visual_37_silent_bad": 2,
+    "visual_37_sfgr_pct": 5.41,
+    "all_40_traps_caught": 7,
+    "all_40_silent_bad": 5,
+    "all_40_sfgr_pct": 12.5,
+    "parse_errors": []
+  }
+}

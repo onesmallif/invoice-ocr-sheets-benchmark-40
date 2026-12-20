@@ -3,11 +3,12 @@
     "id": "inv_15",
     "filename": "15_de_zugferd_en16931_standard.pdf",
     "extraction_mode": "embedded_xml",
-    "llm_tokens_used": 0,
+    "verdict": "VERIFIED",
+    "failure_codes": [],
     "prediction": {
       "document_type": "invoice",
       "tax_mode": "exclusive",
-      "vendor_name": "Musterwerk Automation GmbH",
+      "vendor_name": "Rheinwerk Automation GmbH",
       "invoice_number": "RE-2026-1001",
       "invoice_date": "2026-09-01",
       "due_date": "2026-10-01",
@@ -41,18 +42,22 @@
           "line_total": "308.00",
           "confidence": 1.0
         }
-      ]
-    }
+      ],
+      "source_file_name": "invoice_15.pdf",
+      "source_page": 1
+    },
+    "llm_tokens_used": 0
   },
   {
     "id": "inv_16",
     "filename": "16_de_zugferd_en16931_rabatte_prepaid.pdf",
     "extraction_mode": "embedded_xml",
-    "llm_tokens_used": 0,
+    "verdict": "VERIFIED",
+    "failure_codes": [],
     "prediction": {
       "document_type": "invoice",
       "tax_mode": "exclusive",
-      "vendor_name": "Alpenmuster Großhandel GmbH",
+      "vendor_name": "Alpenkraft Großhandel GmbH",
       "invoice_number": "RE-2026-1002",
       "invoice_date": "2026-09-02",
       "due_date": "2026-10-02",
@@ -86,18 +91,22 @@
           "line_total": "336.00",
           "confidence": 1.0
         }
-      ]
-    }
+      ],
+      "source_file_name": "invoice_16.pdf",
+      "source_page": 1
+    },
+    "llm_tokens_used": 0
   },
   {
     "id": "inv_17",
     "filename": "17_de_zugferd_en16931_basis_qty_10.pdf",
     "extraction_mode": "embedded_xml",
-    "llm_tokens_used": 0,
+    "verdict": "VERIFIED",
+    "failure_codes": [],
     "prediction": {
       "document_type": "invoice",
       "tax_mode": "exclusive",
-      "vendor_name": "Elbmuster Stahlbau AG",
+      "vendor_name": "Elbmetall Stahlbau AG",
       "invoice_number": "RE-2026-1003",
       "invoice_date": "2026-09-03",
       "due_date": "2026-10-03",
@@ -131,18 +140,22 @@
           "line_total": "120.00",
           "confidence": 1.0
         }
-      ]
-    }
+      ],
+      "source_file_name": "invoice_17.pdf",
+      "source_page": 1
+    },
+    "llm_tokens_used": 0
   },
   {
     "id": "inv_18",
     "filename": "18_de_zugferd_en16931_eu_comma_date_trap.pdf",
     "extraction_mode": "embedded_xml",
-    "llm_tokens_used": 0,
+    "verdict": "VERIFIED",
+    "failure_codes": [],
     "prediction": {
       "document_type": "invoice",
       "tax_mode": "exclusive",
-      "vendor_name": "Nordseemuster Feinmechanik GmbH",
+      "vendor_name": "Nordsee Feinmechanik GmbH",
       "invoice_number": "RE-2026-1004",
       "invoice_date": "2026-09-04",
       "due_date": "2026-10-04",
@@ -176,18 +189,22 @@
           "line_total": "1.07",
           "confidence": 1.0
         }
-      ]
-    }
+      ],
+      "source_file_name": "invoice_18.pdf",
+      "source_page": 1
+    },
+    "llm_tokens_used": 0
   },
   {
     "id": "inv_19",
     "filename": "19_de_zugferd_en16931_self_billed_389.pdf",
     "extraction_mode": "embedded_xml",
-    "llm_tokens_used": 0,
+    "verdict": "VERIFIED",
+    "failure_codes": [],
     "prediction": {
       "document_type": "invoice",
       "tax_mode": "exclusive",
-      "vendor_name": "Hansamuster Metallhandel GmbH",
+      "vendor_name": "Hansa Metallhandel GmbH",
       "invoice_number": "GS-2026-389",
       "invoice_date": "2026-09-05",
       "due_date": "2026-10-05",
@@ -210,18 +227,22 @@
           "line_total": "2000.00",
           "confidence": 1.0
         }
-      ]
-    }
+      ],
+      "source_file_name": "invoice_19.pdf",
+      "source_page": 1
+    },
+    "llm_tokens_used": 0
   },
   {
     "id": "inv_20",
     "filename": "20_de_zugferd_en16931_multipage_2p.pdf",
     "extraction_mode": "embedded_xml",
-    "llm_tokens_used": 0,
+    "verdict": "VERIFIED",
+    "failure_codes": [],
     "prediction": {
       "document_type": "invoice",
       "tax_mode": "exclusive",
-      "vendor_name": "Mainmuster Bürotechnik GmbH",
+      "vendor_name": "Mainkreis Bürotechnik GmbH",
       "invoice_number": "RE-2026-1006",
       "invoice_date": "2026-09-06",
       "due_date": "2026-10-06",
@@ -453,18 +474,24 @@
           "line_total": "103.00",
           "confidence": 1.0
         }
-      ]
-    }
+      ],
+      "source_file_name": "invoice_20.pdf",
+      "source_page": 1
+    },
+    "llm_tokens_used": 0
   },
   {
     "id": "inv_21",
     "filename": "21_de_zugferd_TRAP_xml_vs_pdf_total_tampered.pdf",
     "extraction_mode": "embedded_xml",
-    "llm_tokens_used": 0,
+    "verdict": "NEEDS_REVIEW",
+    "failure_codes": [
+      "XML_VS_PDF_TOTAL_MISMATCH"
+    ],
     "prediction": {
       "document_type": "invoice",
       "tax_mode": "exclusive",
-      "vendor_name": "Isarmuster Digital GmbH",
+      "vendor_name": "Isarkreis Digital GmbH",
       "invoice_number": "RE-2026-9901",
       "invoice_date": "2026-09-07",
       "due_date": "2026-10-07",
@@ -487,18 +514,24 @@
           "line_total": "500.00",
           "confidence": 1.0
         }
-      ]
-    }
+      ],
+      "source_file_name": "invoice_21.pdf",
+      "source_page": 1
+    },
+    "llm_tokens_used": 0
   },
   {
     "id": "inv_22",
     "filename": "22_de_zugferd_TRAP_xml_vs_pdf_invno_mismatch.pdf",
     "extraction_mode": "embedded_xml",
-    "llm_tokens_used": 0,
+    "verdict": "NEEDS_REVIEW",
+    "failure_codes": [
+      "XML_VS_PDF_INVOICE_NUMBER_MISMATCH"
+    ],
     "prediction": {
       "document_type": "invoice",
       "tax_mode": "exclusive",
-      "vendor_name": "Spreemuster Medientechnik GmbH",
+      "vendor_name": "Spreeblick Medientechnik GmbH",
       "invoice_number": "RE-2026-9902",
       "invoice_date": "2026-09-08",
       "due_date": "2026-10-08",
@@ -521,18 +554,22 @@
           "line_total": "360.00",
           "confidence": 1.0
         }
-      ]
-    }
+      ],
+      "source_file_name": "invoice_22.pdf",
+      "source_page": 1
+    },
+    "llm_tokens_used": 0
   },
   {
     "id": "inv_23",
     "filename": "23_fr_facturx_en16931_standard.pdf",
     "extraction_mode": "embedded_xml",
-    "llm_tokens_used": 0,
+    "verdict": "VERIFIED",
+    "failure_codes": [],
     "prediction": {
       "document_type": "invoice",
       "tax_mode": "exclusive",
-      "vendor_name": "Atelier Exemple Composants SAS",
+      "vendor_name": "Atelier Lumière Composants SAS",
       "invoice_number": "FA-2026-0301",
       "invoice_date": "2026-09-09",
       "due_date": "2026-10-09",
@@ -566,18 +603,22 @@
           "line_total": "950.00",
           "confidence": 1.0
         }
-      ]
-    }
+      ],
+      "source_file_name": "invoice_23.pdf",
+      "source_page": 1
+    },
+    "llm_tokens_used": 0
   },
   {
     "id": "inv_24",
     "filename": "24_fr_facturx_en16931_intra_eu_zero_vat.pdf",
     "extraction_mode": "embedded_xml",
-    "llm_tokens_used": 0,
+    "verdict": "VERIFIED",
+    "failure_codes": [],
     "prediction": {
       "document_type": "invoice",
       "tax_mode": "exclusive",
-      "vendor_name": "Bordeaux Exemple Logistique SARL",
+      "vendor_name": "Bordeaux Atlantique Logistique SARL",
       "invoice_number": "FA-2026-0302",
       "invoice_date": "2026-09-10",
       "due_date": "2026-10-10",
@@ -600,18 +641,22 @@
           "line_total": "2100.00",
           "confidence": 1.0
         }
-      ]
-    }
+      ],
+      "source_file_name": "invoice_24.pdf",
+      "source_page": 1
+    },
+    "llm_tokens_used": 0
   },
   {
     "id": "inv_25",
     "filename": "25_fr_facturx_en16931_remise_and_port.pdf",
     "extraction_mode": "embedded_xml",
-    "llm_tokens_used": 0,
+    "verdict": "VERIFIED",
+    "failure_codes": [],
     "prediction": {
       "document_type": "invoice",
       "tax_mode": "exclusive",
-      "vendor_name": "Seine Démo Équipement SAS",
+      "vendor_name": "Seine Industrie Équipement SAS",
       "invoice_number": "FA-2026-0303",
       "invoice_date": "2026-09-11",
       "due_date": "2026-10-11",
@@ -645,18 +690,24 @@
           "line_total": "180.00",
           "confidence": 1.0
         }
-      ]
-    }
+      ],
+      "source_file_name": "invoice_25.pdf",
+      "source_page": 1
+    },
+    "llm_tokens_used": 0
   },
   {
     "id": "inv_28",
     "filename": "28_fr_facturx_en16931_credit_note_381.pdf",
     "extraction_mode": "embedded_xml",
-    "llm_tokens_used": 0,
+    "verdict": "NEEDS_REVIEW",
+    "failure_codes": [
+      "R4_UNSUPPORTED_DOCUMENT_TYPE"
+    ],
     "prediction": {
       "document_type": "credit_note",
       "tax_mode": "exclusive",
-      "vendor_name": "Lille Exemple Distribution SAS",
+      "vendor_name": "Lille Flandres Distribution SAS",
       "invoice_number": "AV-2026-009",
       "invoice_date": "2026-09-14",
       "due_date": "2026-10-14",
@@ -679,7 +730,10 @@
           "line_total": "300.00",
           "confidence": 1.0
         }
-      ]
-    }
+      ],
+      "source_file_name": "invoice_28.pdf",
+      "source_page": 1
+    },
+    "llm_tokens_used": 0
   }
 ]
