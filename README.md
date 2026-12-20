@@ -79,7 +79,7 @@ Prefer spreadsheets over Python? Start with the template in **[`templates/`](./t
 - **[Copy the Template in Google Sheets™](https://docs.google.com/spreadsheets/d/1U7lNbaljre0F-g5C7KugLqrL6_RzCDmfcxApA2Ehxgk/copy)**: 4 live formula tabs with red, amber, and green flags.
 - **[Offline Excel Download (`templates/invoice-audit-template.xlsx`)](./templates/invoice-audit-template.xlsx)**: works in Microsoft Excel or via Google Sheets import.
 - **[`templates/google-sheets-formulas.md`](./templates/google-sheets-formulas.md)**: copy-paste formulas for line math, total checks, duplicates, European commas, and Japan `T+13` regex checks.
-- Matches the exact column layout of **[InvoiceImport for Google Sheets™](https://invoice.onesmallif.com/?utm_source=github&utm_medium=readme&utm_content=sheets_template)** so you can audit manually today and automate batch PDF imports whenever you are ready.
+- Matches the exact column layout of **[InvoiceImport for Google Sheets™](https://invoice.onesmallif.com/invoice-audit-template)** so you can audit manually today and automate batch PDF imports whenever you are ready.
 
 ---
 
