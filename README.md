@@ -102,7 +102,30 @@ Reproduce directly from the committed raw JSON baseline ([`baselines/invoiceimpo
 python3 evaluator/run_benchmark.py --predictions baselines/invoiceimport_track_b_xml_predictions.json --subset track-b-xml
 ```
 
-Track A full 40-PDF visual-only multi-model runs (with raw prediction JSON, exact model versions, prompts, latency, and per-100-invoice cost) are tracked for `v1.1.0`.
+#### Track A (`v1.1.0`): Flagship & Mainstream Vision LLMs Across All 40 PDFs (2026-12-20)
+
+All 5 models were run with the exact same visual-only prompt ([`scripts/run_track_a_multimodel.py`](./scripts/run_track_a_multimodel.py), 144 DPI PNG page images, zero embedded XML hints, zero retries on bad answers). Every prediction JSON and token-usage metadata file is committed under [`baselines/`](./baselines/).
+
+| Model (Tier) | Valid Full Exact (29) | Line-Items Exact (29) | False Positives (29) | Traps Blocked w/ Full Gate (11) | Gated SFGR (40) | P50 Latency | Observed Failure Modes |
+|---|---:|---:|---:|---:|---:|---:|---|
+| **`claude-opus-5-5`** (Anthropic Flagship) | **29 / 29** | **29 / 29** | **0 / 29** | **11 / 11** | **0 / 40 (0.00%)** | 4.5s | Only model to classify German `Gutschrift (389)` as self-billed `invoice`; still blind to XML-only (`inv_22`) & cross-batch (`inv_38`, `inv_39`) traps without the deterministic gate. |
+| **`claude-sonnet-5-5`** (Anthropic Mainstream) | 28 / 29 | 29 / 29 | 1 / 29 | 11 / 11 | **0 / 40 (0.00%)** | 3.9s | Classified German `Gutschrift (389)` (`inv_19`) as `credit_note`. |
+| **`gemini-3.1-pro-preview`** (Google Flagship) | 28 / 29 | 29 / 29 | 1 / 29 | 11 / 11 | **0 / 40 (0.00%)** | 13.4s | Classified German `Gutschrift (389)` (`inv_19`) as `credit_note`. |
+| **`gpt-5.4`** (OpenAI Mainstream) | 24 / 29 | 29 / 29 | 4 / 29 | 11 / 11 | **1 / 40 (2.50%)** | 4.6s | Double-counted header discount (`inv_03`), flipped `tax_mode` on JP dual-rate (`inv_30`, `inv_31`), turned `-` into `–` (`inv_10`), DE `389` (`inv_19`). R2/R3 math gate caught all 3 math bugs. |
+| **`gpt-5.5`** (OpenAI Flagship) | 22 / 29 | 29 / 29 | 1 / 29 | **10 / 11** | **7 / 40 (17.50%)** | 7.3s | **Hallucinated an extra `0` in malformed 12-digit Japan T-Number (`T800000000001` -> `T8000000000001`, silent false green on `inv_34`)** and replaced ASCII `-` with Unicode en-dash `–` (`U+2013`) in **6 / 29** invoice IDs (`VLOOKUP` breaks). |
+
+**4 Concrete Takeaways from the 200-Call Run:**
+1. **Clean line-item OCR is solved at flagship tier**: all 5 models hit **29 / 29 (100%)** on line-item numbers.
+2. **Visual VLMs still silently corrupt identifiers**: even when told never to fix malformed tax IDs, `gpt-5.5` visually miscounted 10 zeros as 11 zeros on `inv_34` (`T800000000001` -> `T8000000000001`), turning an invalid Japan invoice into a valid-looking 13-digit T-Number, and turned ASCII `-` into Unicode `–` in 6 of 29 invoice numbers.
+3. **Deterministic math gates catch live model errors**: `gpt-5.4` introduced 3 real accounting bugs on clean invoices (`inv_03`, `inv_30`, `inv_31`), and deterministic R2/R3 math checks blocked all 3 before bad totals could enter a sheet.
+4. **3 of 11 traps (27%) are structurally invisible to any stateless visual LLM**: `inv_22` (embedded ZUGFeRD XML invoice number disagrees with clean PDF image), `inv_38` (exact duplicate across files), and `inv_39` (same invoice number with a conflicting amount) cannot be caught from a single-page image call alone.
+
+Reproduce any row locally against the committed raw JSON files:
+```bash
+python3 evaluator/run_benchmark.py --predictions baselines/track_a_anthropic_claude-opus-5-5_predictions.json
+python3 evaluator/run_benchmark.py --predictions baselines/track_a_openai_gpt-5.5_predictions.json
+python3 evaluator/run_benchmark.py --predictions baselines/track_a_vertex_gemini-3.1-pro-preview_predictions.json
+```
 
 ---
 

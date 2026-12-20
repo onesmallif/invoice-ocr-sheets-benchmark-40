@@ -1,0 +1,24 @@
+{
+  "provider": "openai",
+  "model": "gpt-5.4",
+  "started_at": "2026-12-20T00:21:04.510443Z",
+  "finished_at": "2026-12-20T00:22:22.999313Z",
+  "completed_count": 40,
+  "target_count": 40,
+  "error_count": 0,
+  "stopped_early": false,
+  "usage_totals": {
+    "prompt_tokens": 127504,
+    "completion_tokens": 12001,
+    "total_tokens": 139505,
+    "prompt_tokens_details.cached_tokens": 0,
+    "prompt_tokens_details.audio_tokens": 0,
+    "completion_tokens_details.reasoning_tokens": 0,
+    "completion_tokens_details.audio_tokens": 0,
+    "completion_tokens_details.accepted_prediction_tokens": 0,
+    "completion_tokens_details.rejected_prediction_tokens": 0
+  },
+  "p50_latency_ms": 4582,
+  "max_latency_ms": 18887,
+  "predictions_file": "baselines/track_a_openai_gpt-5.4_predictions.json"
+}

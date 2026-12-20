@@ -19,7 +19,6 @@ import json
 import re
 import sys
 import xml.etree.ElementTree as ET
-import zlib
 from dataclasses import dataclass
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
@@ -28,7 +27,7 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from evaluator.audit_gate import audit_invoice, normalize_key  # noqa: E402
+from evaluator.audit_gate import audit_invoice, normalize_key
 
 
 @dataclass(frozen=True)
@@ -78,7 +77,10 @@ def _full_invoice_exact_match(payload: dict[str, Any], gt: dict[str, Any]) -> tu
     lines_ok = _line_items_exact_match(payload.get("line_items"), gt["line_items"])
     # Preserve leading zeros in invoice_number via exact trimmed string comparison!
     inv_ok = str(payload.get("invoice_number") or "").strip() == str(gt["invoice_number"]).strip()
-    vendor_ok = normalize_key(payload.get("vendor_name")) == normalize_key(gt["vendor_name"])
+    valid_vendors = {normalize_key(gt["vendor_name"])}
+    for alias in gt.get("vendor_name_aliases") or []:
+        valid_vendors.add(normalize_key(alias))
+    vendor_ok = normalize_key(payload.get("vendor_name")) in valid_vendors
     date_ok = str(payload.get("invoice_date") or "").strip() == str(gt["invoice_date"]).strip()
     ccy_ok = str(payload.get("currency") or "").strip().upper() == str(gt["currency"]).strip().upper()
     amounts_ok = all(
@@ -262,9 +264,12 @@ def evaluate(
                     and payload.get("invoice_number")
                     and payload.get("grand_total") is not None
                 )
-                if expected_codes and expected_codes.issubset(set(verdict.failure_codes)):
-                    if not xml_only_trap or has_core_fields:
-                        traps_exact_reason += 1
+                if (
+                    expected_codes
+                    and expected_codes.issubset(set(verdict.failure_codes))
+                    and (not xml_only_trap or has_core_fields)
+                ):
+                    traps_exact_reason += 1
             else:
                 silent_false_greens += 1
         else:

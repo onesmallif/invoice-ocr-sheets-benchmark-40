@@ -38,9 +38,11 @@ import os
 import re
 import signal
 import sys
+import threading
 import time
 import urllib.error
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import Any
 
@@ -322,11 +324,16 @@ def _to_plain_dict(obj: Any) -> dict[str, Any] | None:
     return None
 
 
+def _is_anthropic_no_temp_model(model: str) -> bool:
+    m = model.strip().lower()
+    return ("-5" in m) or ("fable" in m)
+
+
 def call_anthropic(
     *,
     model: str,
     pages_png_b64: list[str],
-    timeout_s: float = 90.0,
+    timeout_s: float = 120.0,
 ) -> tuple[dict[str, Any] | None, dict[str, Any] | None, str | None, str | None]:
     """Invoke Anthropic Messages API (honors ANTHROPIC_API_KEY + ANTHROPIC_BASE_URL; zero key validation)."""
     api_key = os.environ.get("ANTHROPIC_API_KEY", "").strip()
@@ -352,13 +359,15 @@ def call_anthropic(
     if anthropic_sdk is not None:
         try:
             client = anthropic_sdk.Anthropic(timeout=timeout_s)
-            resp = client.messages.create(
-                model=model,
-                max_tokens=8192,
-                temperature=0.0,
-                system=TRACK_A_SYSTEM_PROMPT,
-                messages=[{"role": "user", "content": content}],
-            )
+            kwargs: dict[str, Any] = {
+                "model": model,
+                "max_tokens": 8192,
+                "system": TRACK_A_SYSTEM_PROMPT,
+                "messages": [{"role": "user", "content": content}],
+            }
+            if not _is_anthropic_no_temp_model(model):
+                kwargs["temperature"] = 0.0
+            resp = client.messages.create(**kwargs)
             usage = _to_plain_dict(getattr(resp, "usage", None))
             resp_model = getattr(resp, "model", None)
             text_blocks = [b.text for b in getattr(resp, "content", []) if getattr(b, "type", None) == "text"]
@@ -369,13 +378,14 @@ def call_anthropic(
                 return None, None, None, f"HTTP_{status}"
             return None, None, None, f"SDK_ERROR:{type(exc).__name__}"
 
-    payload = {
+    payload: dict[str, Any] = {
         "model": model,
         "max_tokens": 8192,
-        "temperature": 0.0,
         "system": TRACK_A_SYSTEM_PROMPT,
         "messages": [{"role": "user", "content": content}],
     }
+    if not _is_anthropic_no_temp_model(model):
+        payload["temperature"] = 0.0
     req = urllib.request.Request(
         _resolve_anthropic_messages_url(),
         data=json.dumps(payload, separators=(",", ":")).encode("utf-8"),
@@ -510,9 +520,11 @@ def _run_single_target(
     provider: str,
     model: str,
     entries: list[dict[str, Any]],
-    scale: float,
+    rendered_pages: dict[str, list[str]],
     output: Path | None,
     call_counter_start: int = 1,
+    workers: int = 1,
+    resume: bool = False,
 ) -> tuple[int, int]:
     """Run one provider:model target across entries. Returns (exit_code, next_call_counter)."""
     out_path = output or (BASELINES_DIR / f"track_a_{_safe_slug(provider)}_{_safe_slug(model)}_predictions.json")
@@ -520,41 +532,77 @@ def _run_single_target(
     out_path.parent.mkdir(parents=True, exist_ok=True)
 
     run_started = _utc_now_iso()
-    predictions: list[dict[str, Any]] = []
-    latencies_ms: list[int] = []
-    usage_totals: dict[str, int] = {}
-    errors = 0
-    call_idx = call_counter_start
+    results_by_id: dict[str, dict[str, Any]] = {}
+    if resume and out_path.exists():
+        try:
+            existing = json.loads(out_path.read_text(encoding="utf-8"))
+            if isinstance(existing, list):
+                for rec in existing:
+                    if isinstance(rec, dict) and rec.get("id") and not rec.get("error") and isinstance(rec.get("prediction"), dict) and rec["prediction"]:
+                        results_by_id[str(rec["id"])] = rec
+        except (OSError, json.JSONDecodeError):
+            pass
 
-    for idx, entry in enumerate(entries, start=1):
+    lock = threading.Lock()
+    call_idx_box = [call_counter_start]
+    entry_order = [e["id"] for e in entries]
+
+    def _next_call_id() -> str:
+        with lock:
+            cid = f"c-{call_idx_box[0]:06d}"
+            call_idx_box[0] += 1
+            return cid
+
+    def _flush_checkpoint() -> None:
+        ordered = [results_by_id[i] for i in entry_order if i in results_by_id]
+        out_path.write_text(json.dumps(ordered, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+    def _process_entry(idx: int, entry: dict[str, Any]) -> None:
         if _STOP_REQUESTED:
-            print(
-                f"STOP_SIGNAL_RECEIVED before [{provider}:{model}] invoice #{idx} ({entry['id']}); saving partial checkpoint.",
-                file=sys.stderr,
-            )
-            break
+            return
         inv_id = entry["id"]
-        pdf_path = PDFS_DIR / entry["filename"]
-        pages_b64 = render_pdf_to_png_b64_list(pdf_path, scale=scale)
-        call_id = f"c-{call_idx:06d}"
-        call_idx += 1
+        if inv_id in results_by_id:
+            print(f"[{provider}:{model}] [{idx:02d}/{len(entries)}] {inv_id} SKIPPED (resume)")
+            return
+        pages_b64 = rendered_pages[inv_id]
 
         t0 = time.monotonic()
+        pred: dict[str, Any] | None = None
+        usage: dict[str, Any] | None = None
         resp_model: str | None = None
-        if provider == "vertex":
-            pred, usage, err = call_vertex_express(
-                model=model,
-                pages_png_b64=pages_b64,
-                call_id=call_id,
-            )
-        elif provider == "anthropic":
-            pred, usage, resp_model, err = call_anthropic(model=model, pages_png_b64=pages_b64)
-        else:
-            pred, usage, resp_model, err = call_openai(model=model, pages_png_b64=pages_b64)
-        elapsed_ms = int((time.monotonic() - t0) * 1000)
-        latencies_ms.append(elapsed_ms)
-        _accumulate_usage(usage_totals, usage)
+        err: str | None = None
 
+        max_attempts = 3
+        for attempt in range(1, max_attempts + 1):
+            if _STOP_REQUESTED:
+                return
+            call_id = _next_call_id()
+            if provider == "vertex":
+                pred, usage, err = call_vertex_express(
+                    model=model,
+                    pages_png_b64=pages_b64,
+                    call_id=call_id,
+                    timeout_s=120.0,
+                )
+                # On Vertex: retry ONLY on 429 (4xx not logged to usage file); NEVER retry 5xx/timeout.
+                if err == "HTTP_429" and attempt < max_attempts and not _STOP_REQUESTED:
+                    time.sleep(2.0 * attempt)
+                    continue
+                break
+            if provider == "anthropic":
+                pred, usage, resp_model, err = call_anthropic(
+                    model=model, pages_png_b64=pages_b64, timeout_s=120.0
+                )
+            else:
+                pred, usage, resp_model, err = call_openai(
+                    model=model, pages_png_b64=pages_b64, timeout_s=120.0
+                )
+            if err in {"HTTP_429", "HTTP_500", "HTTP_502", "HTTP_503", "HTTP_529"} and attempt < max_attempts and not _STOP_REQUESTED:
+                time.sleep(2.0 * attempt)
+                continue
+            break
+
+        elapsed_ms = int((time.monotonic() - t0) * 1000)
         record: dict[str, Any] = {
             "id": inv_id,
             "filename": entry["filename"],
@@ -568,18 +616,41 @@ def _run_single_target(
             record["response_model"] = resp_model
 
         if err or not isinstance(pred, dict):
-            errors += 1
             print(f"[{provider}:{model}] [{idx:02d}/{len(entries)}] {inv_id} ERROR={err} ({elapsed_ms}ms)")
             record["error"] = err or "EMPTY_PREDICTION"
             record["prediction"] = {}
         else:
             print(f"[{provider}:{model}] [{idx:02d}/{len(entries)}] {inv_id} OK ({elapsed_ms}ms, pages={len(pages_b64)})")
-            record["native_status"] = "VERIFIED"
             record["prediction"] = pred
 
-        predictions.append(record)
-        # Write incremental checkpoint so SIGTERM never loses completed invoices.
-        out_path.write_text(json.dumps(predictions, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        with lock:
+            results_by_id[inv_id] = record
+            _flush_checkpoint()
+
+    max_w = max(1, min(workers, 6))
+    if max_w == 1:
+        for idx, entry in enumerate(entries, start=1):
+            if _STOP_REQUESTED:
+                print(
+                    f"STOP_SIGNAL_RECEIVED before [{provider}:{model}] invoice #{idx} ({entry['id']}); saving partial checkpoint.",
+                    file=sys.stderr,
+                )
+                break
+            _process_entry(idx, entry)
+    else:
+        with ThreadPoolExecutor(max_workers=max_w) as pool:
+            futs = [pool.submit(_process_entry, idx, entry) for idx, entry in enumerate(entries, start=1)]
+            for fut in as_completed(futs):
+                fut.result()
+
+    predictions = [results_by_id[i] for i in entry_order if i in results_by_id]
+    latencies_ms = [int(r.get("latency_ms", 0)) for r in predictions]
+    usage_totals: dict[str, int] = {}
+    errors = 0
+    for r in predictions:
+        _accumulate_usage(usage_totals, r.get("usage"))
+        if r.get("error"):
+            errors += 1
 
     meta = {
         "provider": provider,
@@ -597,7 +668,7 @@ def _run_single_target(
     }
     meta_path.write_text(json.dumps(meta, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"DONE [{provider}:{model}]: {len(predictions)}/{len(entries)} invoices -> {out_path} (errors={errors})")
-    return (0 if (not _STOP_REQUESTED and errors == 0) else 1), call_idx
+    return (0 if (not _STOP_REQUESTED and errors == 0) else 1), call_idx_box[0]
 
 
 def main() -> int:
@@ -616,6 +687,8 @@ def main() -> int:
         help="Repeatable provider:model spec (e.g. --run anthropic:claude-sonnet-4-5-20250929 --run openai:gpt-4o).",
     )
     parser.add_argument("--limit", type=int, default=40, help="Max invoices to run (default: 40).")
+    parser.add_argument("--workers", type=int, default=1, help="Concurrent request workers (1-6, default: 1).")
+    parser.add_argument("--resume", action="store_true", help="Skip already-succeeded invoices in existing output JSON.")
     parser.add_argument("--scale", type=float, default=2.0, help="PDF rasterization scale (default: 2.0 = 144 DPI).")
     parser.add_argument("--output", type=Path, default=None, help="Output predictions JSON path (single-target only).")
     parser.add_argument("--dry-run", action="store_true", help="Render all PDFs & validate usage format ($0 spend).")
@@ -679,6 +752,11 @@ def main() -> int:
         )
         return 0
 
+    # Pre-render all PDFs once on the main thread (PDFium is not thread-safe!).
+    rendered_pages: dict[str, list[str]] = {}
+    for entry in entries:
+        rendered_pages[entry["id"]] = render_pdf_to_png_b64_list(PDFS_DIR / entry["filename"], scale=args.scale)
+
     overall_rc = 0
     call_counter = 1
     for prov, mod in targets:
@@ -689,9 +767,11 @@ def main() -> int:
             provider=prov,
             model=mod,
             entries=entries,
-            scale=args.scale,
+            rendered_pages=rendered_pages,
             output=args.output,
             call_counter_start=call_counter,
+            workers=args.workers,
+            resume=args.resume,
         )
         if rc != 0:
             overall_rc = rc

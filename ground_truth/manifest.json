@@ -2289,6 +2289,9 @@
             "line_discount_percent": "0",
             "line_total": "7000"
           }
+        ],
+        "vendor_name_aliases": [
+          "関東サンプル精密株式会社"
         ]
       }
     },
@@ -2342,6 +2345,9 @@
             "line_discount_percent": "0",
             "line_total": "8500"
           }
+        ],
+        "vendor_name_aliases": [
+          "大阪サンプル食品包材株式会社"
         ]
       }
     },
@@ -2395,6 +2401,9 @@
             "line_discount_percent": "0",
             "line_total": "1245"
           }
+        ],
+        "vendor_name_aliases": [
+          "京都サンプル茶業株式会社"
         ]
       }
     },
@@ -2448,6 +2457,9 @@
             "line_discount_percent": "0",
             "line_total": "12000"
           }
+        ],
+        "vendor_name_aliases": [
+          "渋谷サンプルクラウド株式会社"
         ]
       }
     },
@@ -2493,6 +2505,9 @@
             "line_discount_percent": "0",
             "line_total": "16666.5"
           }
+        ],
+        "vendor_name_aliases": [
+          "名古屋サンプル部品株式会社"
         ]
       }
     },
@@ -2538,6 +2553,9 @@
             "line_discount_percent": "0",
             "line_total": "25000"
           }
+        ],
+        "vendor_name_aliases": [
+          "福岡サンプル貿易株式会社"
         ]
       }
     },

@@ -1,0 +1,22 @@
+{
+  "provider": "anthropic",
+  "model": "claude-sonnet-5-5",
+  "started_at": "2026-12-20T00:17:08.039829Z",
+  "finished_at": "2026-12-20T00:18:32.616120Z",
+  "completed_count": 40,
+  "target_count": 40,
+  "error_count": 0,
+  "stopped_early": false,
+  "usage_totals": {
+    "input_tokens": 148824,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation.ephemeral_5m_input_tokens": 0,
+    "cache_creation.ephemeral_1h_input_tokens": 0,
+    "output_tokens": 22242,
+    "output_tokens_details.thinking_tokens": 3279
+  },
+  "p50_latency_ms": 3880,
+  "max_latency_ms": 18218,
+  "predictions_file": "baselines/track_a_anthropic_claude-sonnet-5-5_predictions.json"
+}

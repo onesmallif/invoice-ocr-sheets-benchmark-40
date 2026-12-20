@@ -1,0 +1,19 @@
+{
+  "provider": "vertex",
+  "model": "gemini-3.1-pro-preview",
+  "started_at": "2026-12-20T00:18:47.928836Z",
+  "finished_at": "2026-12-20T00:19:40.044585Z",
+  "completed_count": 40,
+  "target_count": 40,
+  "error_count": 0,
+  "stopped_early": false,
+  "usage_totals": {
+    "promptTokenCount": 72568,
+    "candidatesTokenCount": 23324,
+    "totalTokenCount": 126965,
+    "thoughtsTokenCount": 31073
+  },
+  "p50_latency_ms": 13438,
+  "max_latency_ms": 53586,
+  "predictions_file": "baselines/track_a_vertex_gemini-3.1-pro-preview_predictions.json"
+}
